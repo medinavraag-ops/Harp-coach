@@ -263,15 +263,20 @@ test('les nouveaux composants React se rendent sans erreur', () => {
   assert.match(text(appTree), /Sons synthétisés/);
 });
 
-test('la configuration Netlify publie le bon point d’entrée', () => {
+test('le workflow GitHub Pages publie le bon dossier', () => {
   const root = path.join(__dirname, '..');
-  const config = fs.readFileSync(path.join(root, 'netlify.toml'), 'utf8');
-  assert.match(config, /command = "node --test tests\/\*\.test\.cjs"/);
-  assert.match(config, /publish = "public"/);
-  assert.match(config, /NODE_VERSION = "22"/);
-  assert.match(config, /from = "\/harmonica\.html"/);
-  assert.match(config, /to = "\/"/);
-  assert.match(config, /status = 301/);
+  const workflow = fs.readFileSync(path.join(root, '.github', 'workflows', 'pages.yml'), 'utf8');
+  assert.match(workflow, /branches: \[main\]/);
+  assert.match(workflow, /node-version: 22/);
+  assert.match(workflow, /node --test tests\/\*\.test\.cjs/);
+  assert.match(workflow, /actions\/configure-pages@v5/);
+  assert.match(workflow, /enablement: true/);
+  assert.match(workflow, /actions\/upload-pages-artifact@v3/);
+  assert.match(workflow, /path: public/);
+  assert.match(workflow, /actions\/deploy-pages@v4/);
+  assert.match(workflow, /pages: write/);
+  assert.match(workflow, /id-token: write/);
   assert.ok(fs.existsSync(path.join(root, 'public', 'index.html')));
   assert.ok(!fs.existsSync(path.join(root, 'harmonica.html')));
+  assert.ok(!fs.existsSync(path.join(root, 'netlify.toml')));
 });
