@@ -1,0 +1,11 @@
+[build]
+  command = "node --test tests/*.test.cjs"
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/harmonica.html"
+  to = "/"
+  status = 301

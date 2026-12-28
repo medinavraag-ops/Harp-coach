@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const html = fs.readFileSync(path.join(__dirname, '..', 'harmonica.html'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
 const inlineScript = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]).find(script => script.includes('const PHASES'));
 
 function extract(start, end, from = 0) {
@@ -261,4 +261,17 @@ test('les nouveaux composants React se rendent sans erreur', () => {
   assert.match(text(appTree), /Avant de commencer/);
   assert.match(text(appTree), /Arpège de Do en legato/);
   assert.match(text(appTree), /Sons synthétisés/);
+});
+
+test('la configuration Netlify publie le bon point d’entrée', () => {
+  const root = path.join(__dirname, '..');
+  const config = fs.readFileSync(path.join(root, 'netlify.toml'), 'utf8');
+  assert.match(config, /command = "node --test tests\/\*\.test\.cjs"/);
+  assert.match(config, /publish = "public"/);
+  assert.match(config, /NODE_VERSION = "22"/);
+  assert.match(config, /from = "\/harmonica\.html"/);
+  assert.match(config, /to = "\/"/);
+  assert.match(config, /status = 301/);
+  assert.ok(fs.existsSync(path.join(root, 'public', 'index.html')));
+  assert.ok(!fs.existsSync(path.join(root, 'harmonica.html')));
 });
