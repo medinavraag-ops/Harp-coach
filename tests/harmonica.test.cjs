@@ -20,13 +20,13 @@ const executable = [
   extract('const PHASES =', 'const SONGS ='),
   extract('const SONGS =', 'const STATUS ='),
   extract('const STATUS =', '// ============================================================'),
-  extract('const HARMONICA_BLOW_MIDI', 'let activeTabAudioStop'),
+  extract('const HARMONICA_BLOW_MIDI', 'function TabNote({'),
   extract('function parseTab', 'function SongEditor'),
   extract('function shuffle', '// ===== CHRONO PAR EXERCICE')
 ].join('\n');
 
 const context = vm.createContext({ console });
-vm.runInContext(executable + '\nthis.api = { LEXIQUE, PHASES, SONGS, STATUS, HARMONICA_BLOW_MIDI, HARMONICA_DRAW_MIDI, MAX_BEND_SEMITONES, BLUES_12_BARS, midiForNote, tabNoteMidins, getTabAudioEvents, parseTab, computeSession };', context);
+vm.runInContext(executable + '\nthis.api = { LEXIQUE, PHASES, SONGS, STATUS, HARMONICA_BLOW_MIDI, HARMONICA_DRAW_MIDI, MAX_BEND_SEMITONES, BLUES_12_BARS, midiForNote, tabNoteMidins, parseTab, computeSession };', context);
 const api = context.api;
 const plain = value => JSON.parse(JSON.stringify(value));
 const exercises = api.PHASES.flatMap(phase => phase.exercises);
@@ -154,14 +154,22 @@ test('le parseur signale les saisies invalides avec leurs vraies lignes', () => 
   assert.equal(withLyrics[1].lyric, 'Troisième');
 });
 
-test('les événements audio respectent les accords et les durées', () => {
-  const tab = api.parseTab('4 -4 123 4x2', '')[0];
-  const audio = api.getTabAudioEvents(tab);
-  assert.equal(audio.totalBeats, 5);
-  assert.equal(audio.events.length, 4);
-  assert.deepEqual(plain(audio.events.map(event => event.start)), [0, 1, 2, 3]);
-  assert.deepEqual(plain(audio.events[2].midins), [60, 64, 67]);
-  assert.equal(audio.events[3].duration, 2);
+test('les paroles disponibles sont associées à leurs phrases', () => {
+  const expectedCounts = { s3: 5, s4: 2, s8: 4, s10: 4 };
+  for (const [songId, count] of Object.entries(expectedCounts)) {
+    const song = api.SONGS.find(item => item.id === songId);
+    assert.equal(song.tabs.filter(tab => tab.lyric).length, count, song.title);
+  }
+  assert.equal(api.SONGS.find(song => song.id === 's3').tabs[0].lyric, 'Oh when the saints');
+  assert.match(api.SONGS.find(song => song.id === 's4').tabs[0].lyric, /\n/);
+  assert.match(api.SONGS.find(song => song.id === 's8').tabs[3].lyric, /Was blind, but now I see/);
+  assert.equal(api.SONGS.find(song => song.id === 's10').tabs[4].lyric, undefined);
+  const brotherJohn = exercises.find(exercise => exercise.id === 'p3e2');
+  assert.equal(brotherJohn.tabs.filter(tab => tab.lyric).length, 4);
+  assert.ok(brotherJohn.tabs.every(tab => tab.lyric.includes('\n')));
+  for (const tab of allTabs) {
+    if (tab.lyric) assert.ok(tab.lyric.trim().length > 0, tab.label);
+  }
 });
 
 test('la grille blues utilise les douze mesures standard', () => {
@@ -204,15 +212,15 @@ test('le niveau avancé et les morceaux personnels sont pris en compte', () => {
   assert.ok(customSession.percentLevel < 100);
 });
 
-test('les contrôles audio et accessibles sont présents', () => {
-  assert.match(html, /Sons synthétisés · harmonica en Do · rythme simplifié/);
+test('les tablatures sont sans lecteur et les contrôles accessibles sont présents', () => {
+  assert.doesNotMatch(html, /function TabAudioPlayer|Sons synthétisés|audio: true|lectures audio/);
   assert.match(html, /className: "app-header"/);
   assert.match(html, /className: "app-main"/);
   assert.match(html, /role: "progressbar"/);
   assert.match(html, /"aria-pressed": tab === k/);
   assert.match(html, /Matériel : un harmonica diatonique 10 trous en Do/);
   const tabDisplay = extract('function TabDisplay({', 'function HarmonicaMap()');
-  assert.match(tabDisplay, /audio: true/);
+  assert.doesNotMatch(tabDisplay, /audio|defaultBpm/);
 });
 
 test('les nouveaux composants React se rendent sans erreur', () => {
@@ -263,11 +271,16 @@ test('les nouveaux composants React se rendent sans erreur', () => {
     return findClass(node.children, className);
   }
   const tab = api.parseTab("4 -4 10 8' 5o", '')[0];
-  const tabTree = render(components.TabDisplay({ tabs: [tab], defaultBpm: 70 }));
-  assert.match(text(tabTree), /Sons synthétisés/);
+  tab.lyric = 'Parole de test\nDeuxième ligne';
+  const tabTree = render(components.TabDisplay({ tabs: [tab] }));
+  assert.doesNotMatch(text(tabTree), /Sons synthétisés|▶ Lent|▶ Tempo|▶ Rapide/);
   assert.match(text(tabTree), /overblow/);
-  assert.ok(find(tabTree, 'input'));
-  const compactTabTree = render(components.TabDisplay({ tabs: [tab], defaultBpm: 70, size: 'sm' }));
+  assert.ok(!find(tabTree, 'input'));
+  const lyricNode = findClass(tabTree, 'tab-lyric');
+  assert.ok(lyricNode);
+  assert.equal(lyricNode.props.style.whiteSpace, 'pre-line');
+  assert.match(text(lyricNode), /Parole de test/);
+  const compactTabTree = render(components.TabDisplay({ tabs: [tab], size: 'sm' }));
   const compactNote = findClass(compactTabTree, 'tab-note');
   assert.equal(compactNote.props.style.padding, '2px 4px');
   assert.equal(compactNote.props.style.minWidth, 22);
@@ -296,7 +309,7 @@ test('les nouveaux composants React se rendent sans erreur', () => {
   assert.ok(find(appTree, 'nav'));
   assert.match(text(appTree), /Avant de commencer/);
   assert.match(text(appTree), /Arpège de Do en legato/);
-  assert.match(text(appTree), /Sons synthétisés/);
+  assert.doesNotMatch(text(appTree), /Sons synthétisés|▶ Lent|▶ Tempo|▶ Rapide/);
 });
 
 test('le workflow GitHub Pages publie le bon dossier', () => {
