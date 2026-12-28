@@ -8,6 +8,7 @@ import { ToolsView } from './components/ToolsView'
 import { parseBackup, serializeBackup } from './lib/backup'
 import { hashForView, viewFromHash, type View } from './lib/navigation'
 import { clearData, loadData, readLegacyData, saveData } from './lib/storage'
+import { updateSongInData } from './lib/songs'
 import type { AppData, Song } from './types'
 
 const navigation: { id: View; label: string; icon: string }[] = [
@@ -159,6 +160,10 @@ export default function App() {
     commit(current => ({ ...current, customSongs: [...current.customSongs, song] }))
   }
 
+  const updateSong = (id: string, updates: Partial<Song>) => {
+    commit(current => updateSongInData(current, id, updates))
+  }
+
   const deleteSong = (id: string) => {
     commit(current => ({ ...current, customSongs: current.customSongs.filter(song => song.id !== id) }))
   }
@@ -239,6 +244,7 @@ export default function App() {
               onSelect={setSelectedSong}
               onStatusChange={updateStatus}
               onAddSong={addSong}
+              onUpdateSong={updateSong}
               onDeleteSong={deleteSong}
             />
           )}

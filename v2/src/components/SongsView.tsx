@@ -1,6 +1,8 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { SONGS } from '../data'
+import { safeYoutubeUrl } from '../lib/youtube'
 import type { AppData, Song } from '../types'
+import { Metronome } from './Metronome'
 import { SongEditor } from './SongEditor'
 import { StatusBadge, StatusPicker } from './StatusPicker'
 import { TabList } from './TabList'
@@ -11,15 +13,18 @@ interface SongsViewProps {
   onSelect: (id: string | null) => void
   onStatusChange: (id: string, status: number) => void
   onAddSong: (song: Song) => void
+  onUpdateSong: (id: string, updates: Partial<Song>) => void
   onDeleteSong: (id: string) => void
 }
 
+type EditorMode = 'closed' | 'create' | 'edit'
+
 const levels = ['Tous', 'Débutant', 'Intermédiaire', 'Avancé']
 
-export function SongsView({ data, selectedId, onSelect, onStatusChange, onAddSong, onDeleteSong }: SongsViewProps) {
+export function SongsView({ data, selectedId, onSelect, onStatusChange, onAddSong, onUpdateSong, onDeleteSong }: SongsViewProps) {
   const [level, setLevel] = useState('Tous')
   const [query, setQuery] = useState('')
-  const [editing, setEditing] = useState(false)
+  const [editorMode, setEditorMode] = useState<EditorMode>('closed')
   const songs = useMemo(() => [
     ...SONGS.map(song => ({ ...song, ...data.songOverrides[song.id] })),
     ...data.customSongs,
@@ -34,10 +39,15 @@ export function SongsView({ data, selectedId, onSelect, onStatusChange, onAddSon
     return matchesLevel && matchesQuery
   })
   const isCustomSong = selected ? data.customSongs.some(song => song.id === selected.id) : false
+  const youtubeUrl = selected ? safeYoutubeUrl(selected.youtubeUrl) : null
+  const tutorialUrl = selected?.tutoUrl?.startsWith('https://') ? selected.tutoUrl : null
+
+  useEffect(() => setEditorMode('closed'), [selectedId])
 
   const saveSong = (song: Song) => {
-    onAddSong(song)
-    setEditing(false)
+    if (editorMode === 'edit' && selected) onUpdateSong(selected.id, song)
+    else onAddSong(song)
+    setEditorMode('closed')
     onSelect(song.id)
   }
 
@@ -52,16 +62,45 @@ export function SongsView({ data, selectedId, onSelect, onStatusChange, onAddSon
   return (
     <div className="view">
       <div className="view-header with-action">
-        <div><span className="eyebrow">Jouer et prendre plaisir</span><h2>Chansons</h2><p>Des tablatures compactes, tes paroles et ta progression.</p></div>
-        <button type="button" className="button primary" onClick={() => setEditing(value => !value)}>+ Ajouter</button>
+        <div><span className="eyebrow">Jouer et prendre plaisir</span><h2>Chansons</h2><p>Des tablatures compactes, ton métronome et tes liens YouTube.</p></div>
+        <button type="button" className="button primary" onClick={() => setEditorMode(current => current === 'create' ? 'closed' : 'create')}>
+          {editorMode === 'create' ? 'Fermer' : '+ Ajouter'}
+        </button>
       </div>
 
-      {editing && <SongEditor onSave={saveSong} onCancel={() => setEditing(false)} />}
+      {(editorMode === 'create' || (editorMode === 'edit' && selected)) && (
+        <SongEditor
+          key={editorMode === 'edit' ? selected?.id : 'create'}
+          initialSong={editorMode === 'edit' ? selected ?? undefined : undefined}
+          onSave={saveSong}
+          onCancel={() => setEditorMode('closed')}
+        />
+      )}
 
       {selected && (
         <article className="detail-card song-detail">
           <button type="button" className="close-button" onClick={() => onSelect(null)} aria-label="Fermer le détail">×</button>
           <div className="detail-title"><span aria-hidden="true">{selected.icon ?? '🎵'}</span><div><span className="eyebrow">{selected.style ?? selected.niveau}</span><h3>{selected.title}</h3><p>{selected.artist}{selected.year ? ` · ${selected.year}` : ''}</p></div></div>
+          <div className="song-head-tools">
+            <Metronome
+              key={selected.id}
+              compact
+              initialBpm={selected.suggestedBpm ?? 80}
+              title={`Métronome · ${selected.title}`}
+              onBpmChange={bpm => onUpdateSong(selected.id, { suggestedBpm: bpm })}
+            />
+            <section className="tool-card song-links-panel">
+              <span className="eyebrow">Ressources</span>
+              <h3>Écouter & modifier</h3>
+              {youtubeUrl ? (
+                <a className="button youtube-button" href={youtubeUrl} target="_blank" rel="noreferrer">▶ Ouvrir YouTube</a>
+              ) : (
+                <p>Ajoute un lien YouTube pour retrouver facilement ta vidéo de référence.</p>
+              )}
+              {tutorialUrl && <a className="text-link" href={tutorialUrl} target="_blank" rel="noreferrer">Tutoriel externe <span aria-hidden="true">↗</span></a>}
+              <button type="button" className="button primary" onClick={() => setEditorMode('edit')}>Modifier la chanson</button>
+            </section>
+          </div>
           <div className="song-meta">
             {selected.niveau && <span className="tag">{selected.niveau}</span>}
             {selected.position && <span className="tag">{selected.position} position</span>}

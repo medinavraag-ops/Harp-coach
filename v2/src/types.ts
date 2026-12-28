@@ -55,6 +55,8 @@ export interface Song {
   tips?: string
   tempoInfo?: string
   suggestedBpm?: number
+  tutoUrl?: string
+  youtubeUrl?: string
   tabs?: Tab[]
   [key: string]: unknown
 }
