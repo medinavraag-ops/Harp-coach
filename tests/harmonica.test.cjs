@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const html = fs.readFileSync(path.join(__dirname, '..', 'harmonica.html'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
 const inlineScript = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]).find(script => script.includes('const PHASES'));
 
 function extract(start, end, from = 0) {
@@ -261,4 +261,22 @@ test('les nouveaux composants React se rendent sans erreur', () => {
   assert.match(text(appTree), /Avant de commencer/);
   assert.match(text(appTree), /Arpège de Do en legato/);
   assert.match(text(appTree), /Sons synthétisés/);
+});
+
+test('le workflow GitHub Pages publie le bon dossier', () => {
+  const root = path.join(__dirname, '..');
+  const workflow = fs.readFileSync(path.join(root, '.github', 'workflows', 'pages.yml'), 'utf8');
+  assert.match(workflow, /branches: \[main\]/);
+  assert.match(workflow, /node-version: 22/);
+  assert.match(workflow, /node --test tests\/\*\.test\.cjs/);
+  assert.match(workflow, /actions\/configure-pages@v5/);
+  assert.match(workflow, /enablement: true/);
+  assert.match(workflow, /actions\/upload-pages-artifact@v3/);
+  assert.match(workflow, /path: public/);
+  assert.match(workflow, /actions\/deploy-pages@v4/);
+  assert.match(workflow, /pages: write/);
+  assert.match(workflow, /id-token: write/);
+  assert.ok(fs.existsSync(path.join(root, 'public', 'index.html')));
+  assert.ok(!fs.existsSync(path.join(root, 'harmonica.html')));
+  assert.ok(!fs.existsSync(path.join(root, 'netlify.toml')));
 });
