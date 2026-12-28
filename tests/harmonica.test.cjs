@@ -314,20 +314,28 @@ test('les nouveaux composants React se rendent sans erreur', () => {
   assert.doesNotMatch(text(appTree), /Sons synthétisés|▶ Lent|▶ Tempo|▶ Rapide/);
 });
 
-test('le workflow GitHub Pages publie le bon dossier', () => {
+test('le workflow GitHub Pages assemble la V1 intacte et la V2', () => {
   const root = path.join(__dirname, '..');
   const workflow = fs.readFileSync(path.join(root, '.github', 'workflows', 'pages.yml'), 'utf8');
+  const buildScript = fs.readFileSync(path.join(root, 'scripts', 'build-pages.mjs'), 'utf8');
   assert.match(workflow, /branches: \[main\]/);
   assert.match(workflow, /node-version: 22/);
   assert.match(workflow, /node --test tests\/\*\.test\.cjs/);
+  assert.match(workflow, /npm --prefix v2 test/);
+  assert.match(workflow, /npm --prefix v2 run build/);
+  assert.match(workflow, /node scripts\/build-pages\.mjs/);
   assert.match(workflow, /actions\/configure-pages@v5/);
   assert.match(workflow, /enablement: true/);
   assert.match(workflow, /actions\/upload-pages-artifact@v3/);
-  assert.match(workflow, /path: public/);
+  assert.match(workflow, /path: \.pages/);
   assert.match(workflow, /actions\/deploy-pages@v4/);
   assert.match(workflow, /pages: write/);
   assert.match(workflow, /id-token: write/);
+  assert.match(buildScript, /cpSync\(source, output, \{ recursive: true \}\)/);
+  assert.match(buildScript, /cpSync\(v2Build, join\(output, 'v2'\), \{ recursive: true \}\)/);
+  assert.match(buildScript, /La copie V1 diffère de la source/);
   assert.ok(fs.existsSync(path.join(root, 'public', 'index.html')));
+  assert.ok(fs.existsSync(path.join(root, 'v2', 'package.json')));
   assert.ok(!fs.existsSync(path.join(root, 'harmonica.html')));
   assert.ok(!fs.existsSync(path.join(root, 'netlify.toml')));
 });

@@ -1,0 +1,41 @@
+# HarpCoach V2 Vibe
+
+Version expérimentale de HarpCoach, déployée sous `/Harp-coach/v2/`. La version actuelle reste à la racine du site et son fichier `public/index.html` n’est pas modifié.
+
+## Fonctions
+
+- Les 13 phases, 48 exercices et 13 chansons de la V1, extraits au build depuis le fichier existant.
+- Progression et notes personnelles stockées dans IndexedDB, avec repli local.
+- Import automatique des données V1 du même navigateur au premier lancement.
+- Export et import JSON compatibles avec les champs `progress`, `customSongs`, `customLicks`, `customRiffs` et `songOverrides` de la V1.
+- Création de morceaux personnels avec tablatures et paroles facultatives.
+- Métronome Web Audio, repère des notes et grille de blues en 3 lignes × 4 colonnes.
+- Manifeste et service worker pour l’installation et le fonctionnement hors ligne après la première visite.
+
+## Développement
+
+```bash
+npm ci
+npm run dev
+npm test
+npm run build
+```
+
+Le script `predev`, `pretest` et `prebuild` génère `src/data/legacy.json` depuis `../public/index.html`. Ce fichier généré ne doit pas être commité.
+
+## Déploiement GitHub Pages
+
+Depuis la racine du dépôt :
+
+```bash
+npm --prefix v2 ci
+npm --prefix v2 test
+npm --prefix v2 run build
+node scripts/build-pages.mjs
+```
+
+Le dossier `.pages` contient la copie strictement identique de `public`, puis le build V2 dans `.pages/v2`. Le workflow Pages publie ce dossier.
+
+## Sauvegarde multi-appareils
+
+La V2 ne contient aucun jeton GitHub et ne demande aucun compte. Pour transférer les données, exporter le JSON, le conserver dans un dépôt GitHub privé via le site GitHub, puis le télécharger et l’importer sur l’autre appareil. Éviter les modifications simultanées sur deux appareils.

@@ -25,8 +25,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Auditer l’application
+          cache: npm
+          cache-dependency-path: v2/package-lock.json
+      - name: Auditer la V1
         run: node --test tests/*.test.cjs
+      - name: Installer la V2
+        run: npm --prefix v2 ci
+      - name: Tester la V2
+        run: npm --prefix v2 test
+      - name: Compiler la V2
+        run: npm --prefix v2 run build
+      - name: Assembler et tester la V1 et la V2
+        run: node scripts/build-pages.mjs && node scripts/smoke-pages.mjs
       - name: Configurer Pages
         uses: actions/configure-pages@v5
         with:
@@ -34,7 +44,7 @@ jobs:
       - name: Préparer le site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: public
+          path: .pages
       - name: Publier
         id: deployment
         uses: actions/deploy-pages@v4

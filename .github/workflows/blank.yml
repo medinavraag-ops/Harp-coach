@@ -14,5 +14,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Auditer l’application
+          cache: npm
+          cache-dependency-path: v2/package-lock.json
+      - name: Auditer la V1
         run: node --test tests/*.test.cjs
+      - name: Installer la V2
+        run: npm --prefix v2 ci
+      - name: Tester la V2
+        run: npm --prefix v2 test
+      - name: Compiler la V2
+        run: npm --prefix v2 run build
+      - name: Vérifier le site Pages complet
+        run: node scripts/build-pages.mjs && node scripts/smoke-pages.mjs
