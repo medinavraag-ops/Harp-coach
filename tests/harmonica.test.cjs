@@ -168,11 +168,26 @@ test('la grille blues utilise les douze mesures standard', () => {
   assert.equal(api.BLUES_12_BARS.length, 12);
   assert.equal(api.BLUES_12_BARS.map(bar => bar.degree).join(' '), 'I I I I IV IV I I V IV I V');
   assert.equal(api.BLUES_12_BARS.map(bar => bar.key).join(' '), 'G G G G C C G G D C G D');
-  assert.match(api.BLUES_12_BARS[11].home, /turnaround/);
+  assert.equal(api.BLUES_12_BARS[11].home, 'Draw 4');
+  assert.equal(api.BLUES_12_BARS[11].turnaround, true);
   const bluesView = extract('function BluesView({', 'function BendTrainer()');
   assert.ok(bluesView.indexOf('React.createElement(TwelveBarDiagram') < bluesView.indexOf('Theorie blues'));
   const backingTrack = extract('function BackingTrack()', 'function getEffectiveSong');
   assert.match(backingTrack, /const PROG = \["G", "G", "G", "G", "C", "C", "G", "G", "D", "C", "G", "D"\]/);
+});
+
+test('la grille et les tablatures ont une mise en page compacte', () => {
+  const diagram = extract('function TwelveBarDiagram()', 'function ThreeRhythmsSchema()');
+  assert.match(diagram, /slice\(row \* 4, row \* 4 \+ 4\)/);
+  assert.doesNotMatch(diagram, /overflowX|thead/);
+  assert.match(html, /table-layout: fixed/);
+  assert.doesNotMatch(html, /min-width: 900px/);
+  assert.match(html, /#print-export \.tab-note/);
+  const printSongs = extract('function PrintAllSongs', 'function SongsView');
+  assert.match(printSongs, /size: "sm"/);
+  assert.doesNotMatch(printSongs, /breakBefore: "page"|pageBreakBefore: "always"/);
+  assert.match(printSongs, /fontSize: "16pt"/);
+  assert.match(printSongs, /marginBottom: "2mm"/);
 });
 
 test('le niveau avancé et les morceaux personnels sont pris en compte', () => {
@@ -238,11 +253,24 @@ test('les nouveaux composants React se rendent sans erreur', () => {
     if (node.type === type) return node;
     return find(node.children, type);
   }
+  function flatten(node) {
+    return Array.isArray(node) ? node.flatMap(flatten) : [node];
+  }
+  function findClass(node, className) {
+    if (Array.isArray(node)) return node.map(item => findClass(item, className)).find(Boolean);
+    if (!node || typeof node !== 'object') return null;
+    if (node.props && node.props.className === className) return node;
+    return findClass(node.children, className);
+  }
   const tab = api.parseTab("4 -4 10 8' 5o", '')[0];
   const tabTree = render(components.TabDisplay({ tabs: [tab], defaultBpm: 70 }));
   assert.match(text(tabTree), /Sons synthétisés/);
   assert.match(text(tabTree), /overblow/);
   assert.ok(find(tabTree, 'input'));
+  const compactTabTree = render(components.TabDisplay({ tabs: [tab], defaultBpm: 70, size: 'sm' }));
+  const compactNote = findClass(compactTabTree, 'tab-note');
+  assert.equal(compactNote.props.style.padding, '2px 4px');
+  assert.equal(compactNote.props.style.minWidth, 22);
   const bluesTree = render(components.BluesView({
     progress: {},
     customLicks: [],
@@ -250,9 +278,17 @@ test('les nouveaux composants React se rendent sans erreur', () => {
     onStatusChange: () => {},
     onNoteChange: () => {}
   }));
-  assert.ok(find(bluesTree, 'table'));
+  const bluesTable = find(bluesTree, 'table');
+  assert.ok(bluesTable);
+  const bluesBody = find(bluesTable, 'tbody');
+  const bluesRows = flatten(bluesBody.children).filter(node => node && node.type === 'tr');
+  assert.equal(bluesRows.length, 3);
+  for (const row of bluesRows) {
+    assert.equal(flatten(row.children).filter(node => node && node.type === 'td').length, 4);
+  }
+  assert.ok(!find(bluesTable, 'thead'));
   assert.match(text(bluesTree), /Blues 12 mesures · 4 temps par mesure/);
-  assert.match(text(bluesTree), /turnaround/);
+  assert.match(text(bluesTree), /Turnaround/);
   falseValue = true;
   const appTree = render(components.App({}));
   assert.ok(find(appTree, 'header'));
