@@ -14,10 +14,9 @@
   button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible, [role="button"]:focus-visible { outline: 3px solid #4a5fa0; outline-offset: 3px; }
   .loading { display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; color:#8a7f70; font-family:monospace; gap:12px; padding:20px; text-align:center; }
   .err { color:#c84a6f; font-size:13px; max-width:340px; line-height:1.6; }
-  .blues-table { border-collapse: collapse; width: 100%; min-width: 900px; font-size: 11px; }
-  .blues-table th, .blues-table td { padding: 8px 6px; border: 1px solid #d8d0c0; text-align: center; }
-  .blues-table thead th { background: #2a2520; color: #fff; }
-  .blues-table tbody th { background: #f0ece4; color: #4a4038; text-align: left; min-width: 92px; }
+  .blues-table { border-collapse: collapse; table-layout: fixed; width: 100%; min-width: 0; font-size: 10px; }
+  .blues-table td { padding: 4px; border: 1px solid #d8d0c0; text-align: center; vertical-align: top; overflow-wrap: anywhere; }
+  .blues-diagram { break-inside: avoid; page-break-inside: avoid; }
   .audio-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .audio-controls button { min-height: 36px; }
   #print-export { display: none; }
@@ -32,8 +31,15 @@
   @media print {
     body { background: #fff; }
     #root { display: none !important; }
-    #print-export { display: block !important; }
-    @page { margin: 15mm; }
+    #print-export { display: block !important; font-size: 9pt; line-height: 1.25; }
+    #print-export .tab-note { padding: 2px 3px !important; min-width: 18px !important; gap: 0 !important; border-width: 1px !important; }
+    #print-export .tab-note span { font-size: 7pt !important; line-height: 1.1 !important; }
+    #print-export .tab-notes { gap: 2px !important; padding: 3px 4px !important; }
+    #print-export .tab-bar { margin-bottom: 2mm !important; }
+    #print-export .tab-label { margin-bottom: 1mm !important; font-size: 7pt !important; }
+    #print-export .tab-lyric, #print-export .tab-hint { margin-top: 1mm !important; font-size: 7pt !important; }
+    .blues-table { font-size: 8pt; }
+    @page { size: A4; margin: 10mm; }
   }
 </style>
 </head>
@@ -4394,7 +4400,8 @@ const BLUES_12_BARS = [{
   degree: "V",
   chord: "Ré",
   key: "D",
-  home: "Draw 4 · turnaround"
+  home: "Draw 4",
+  turnaround: true
 }];
 function midiForNote(hole, direction, bend = 0) {
   if (!Number.isInteger(hole) || hole < 1 || hole > 10 || !Number.isInteger(bend) || bend < 0) return null;
@@ -4618,7 +4625,7 @@ function TabNote({
     style: {
       width: 2,
       background: "#d0c8b8",
-      margin: "0 5px",
+      margin: size === "sm" ? "0 2px" : "0 5px",
       alignSelf: "stretch",
       borderRadius: 1
     }
@@ -4629,9 +4636,9 @@ function TabNote({
       flexDirection: "column",
       alignItems: "center",
       justifyContent: "center",
-      padding: "0 2px",
+      padding: size === "sm" ? "0 1px" : "0 2px",
       color: "#7a40a0",
-      fontSize: size === "lg" ? 20 : 16,
+      fontSize: size === "sm" ? 12 : size === "lg" ? 16 : 14,
       fontWeight: 700,
       lineHeight: 1,
       alignSelf: "stretch"
@@ -4682,42 +4689,44 @@ function TabNote({
   const consecutive = isChord && note.h.every((hole, i) => i === 0 || hole === note.h[i - 1] + 1);
   const hLabel = isChord ? consecutive ? note.h[0] + "-" + note.h[note.h.length - 1] : note.h.join(",") : note.h;
   const lg = size === "lg";
+  const sm = size === "sm";
   return /*#__PURE__*/React.createElement("div", {
     role: "img",
+    className: "tab-note",
     "aria-label": tabNoteLabel(note),
     style: {
       display: "flex",
       flexDirection: "column",
       alignItems: "center",
-      gap: 2,
-      padding: lg ? "7px 10px" : "5px 7px",
+      gap: sm ? 0 : 2,
+      padding: sm ? "2px 4px" : lg ? "5px 8px" : "3px 5px",
       background: col.bg,
-      border: "1.5px solid " + col.border,
-      borderRadius: isChord ? 8 : 6,
-      minWidth: isChord ? lg ? 52 : 42 : lg ? 36 : 30,
+      border: (sm ? "1px solid " : "1.5px solid ") + col.border,
+      borderRadius: sm ? 3 : isChord ? 8 : 6,
+      minWidth: isChord ? sm ? 34 : lg ? 46 : 36 : sm ? 22 : lg ? 32 : 26,
       position: "relative"
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: lg ? 18 : 15,
+      fontSize: sm ? 11 : lg ? 16 : 13,
       lineHeight: 1,
       color: col.text,
       fontWeight: 700
     }
   }, col.arrow, apos, obMark), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: isChord ? 12 : 11,
+      fontSize: sm ? 9 : isChord ? 11 : 10,
       fontFamily: "monospace",
       color: col.text,
       fontWeight: 700
     }
-  }, hLabel), isChord && /*#__PURE__*/React.createElement("span", {
+  }, hLabel), isChord && !sm && /*#__PURE__*/React.createElement("span", {
     style: {
       fontSize: 8,
       color: col.text,
       opacity: 0.7
     }
-  }, "accord"), (note.d === "ob" || note.d === "od") && /*#__PURE__*/React.createElement("span", {
+  }, "accord"), (note.d === "ob" || note.d === "od") && !sm && /*#__PURE__*/React.createElement("span", {
     style: {
       fontSize: 8,
       color: col.text,
@@ -4726,14 +4735,14 @@ function TabNote({
   }, note.d === "ob" ? "overblow" : "overdraw"), note.beats > 1 && /*#__PURE__*/React.createElement("span", {
     style: {
       position: "absolute",
-      top: -7,
-      right: -4,
-      fontSize: 9,
+      top: sm ? -5 : -7,
+      right: sm ? -2 : -4,
+      fontSize: sm ? 7 : 9,
       background: col.border,
       color: "#fff",
       borderRadius: "50%",
-      width: 14,
-      height: 14,
+      width: sm ? 10 : 14,
+      height: sm ? 10 : 14,
       display: "flex",
       alignItems: "center",
       justifyContent: "center",
@@ -4748,6 +4757,7 @@ function TabBar({
   defaultBpm = 80
 }) {
   const lg = size === "lg";
+  const sm = size === "sm";
   const SECTION = {
     couplet: {
       label: "Couplet",
@@ -4768,43 +4778,46 @@ function TabBar({
   };
   const sec = SECTION[tab.section];
   return /*#__PURE__*/React.createElement("div", {
+    className: "tab-bar",
     style: {
-      marginBottom: 12
+      marginBottom: sm ? 4 : lg ? 10 : 8
     }
   }, /*#__PURE__*/React.createElement("div", {
+    className: "tab-label",
     style: {
       display: "flex",
       alignItems: "center",
-      gap: 8,
-      marginBottom: 6
+      gap: sm ? 4 : 8,
+      marginBottom: sm ? 2 : lg ? 5 : 4
     }
   }, tab.label && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: sm ? 8 : lg ? 10 : 9,
       fontFamily: "monospace",
       color: "#8a7f70",
       textTransform: "uppercase",
-      letterSpacing: "0.1em"
+      letterSpacing: sm ? "0.05em" : "0.1em"
     }
   }, tab.label), sec && /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: 9,
+      fontSize: sm ? 7 : 9,
       fontFamily: "monospace",
       fontWeight: 700,
-      padding: "2px 8px",
+      padding: sm ? "1px 4px" : "2px 8px",
       borderRadius: 10,
       background: sec.col + "18",
       color: sec.col
     }
   }, sec.label)), /*#__PURE__*/React.createElement("div", {
+    className: "tab-notes",
     style: {
       display: "flex",
       flexWrap: "wrap",
-      gap: lg ? 6 : 4,
+      gap: sm ? 2 : lg ? 5 : 3,
       alignItems: "center",
-      padding: lg ? "12px 14px" : "10px 12px",
+      padding: sm ? "4px 5px" : lg ? "9px 11px" : "6px 8px",
       background: "#f8f5f0",
-      borderRadius: 8,
+      borderRadius: sm ? 4 : 8,
       border: "1px solid #e0d8cc"
     }
   }, tab.notes.map((n, i) => /*#__PURE__*/React.createElement(TabNote, {
@@ -4812,30 +4825,35 @@ function TabBar({
     note: n,
     size: size
   }))), tab.lyric && /*#__PURE__*/React.createElement("div", {
+    className: "tab-lyric",
     style: {
-      fontSize: 12,
+      fontSize: sm ? 8 : 12,
       color: "#4a5fa0",
-      marginTop: 5,
+      marginTop: sm ? 2 : 5,
       fontStyle: "italic",
+      lineHeight: sm ? 1.25 : 1.5,
       paddingLeft: 2
     }
   }, tab.lyric), tab.hint && /*#__PURE__*/React.createElement("div", {
+    className: "tab-hint",
     style: {
-      fontSize: 11,
+      fontSize: sm ? 8 : 11,
       color: "#8a7f70",
-      marginTop: 5,
+      marginTop: sm ? 2 : 5,
       fontStyle: "italic",
+      lineHeight: sm ? 1.25 : 1.5,
       paddingLeft: 2
     }
   }, tab.hint), tab.sourceUrl && /*#__PURE__*/React.createElement("a", {
+    className: "tab-source",
     href: tab.sourceUrl,
     target: "_blank",
     rel: "noreferrer",
     style: {
       display: "inline-block",
       color: "#4a5fa0",
-      fontSize: 11,
-      marginTop: 6
+      fontSize: sm ? 8 : 11,
+      marginTop: sm ? 2 : 6
     }
   }, "Source de la tablature"), audio && /*#__PURE__*/React.createElement(TabAudioPlayer, {
     tab: tab,
@@ -5119,74 +5137,83 @@ function TwelveBarDiagram() {
     IV: "#4a5fa0",
     V: "#c85a20"
   };
-  const rows = [{
-    label: "Degré",
-    value: bar => bar.degree
-  }, {
-    label: "Accord",
-    value: bar => bar.chord + " (" + bar.key + ")"
-  }, {
-    label: "Note repère",
-    value: bar => bar.home
-  }];
+  const rows = [0, 1, 2].map(row => BLUES_12_BARS.slice(row * 4, row * 4 + 4));
+  const renderBar = bar => {
+    const color = colors[bar.degree];
+    return /*#__PURE__*/React.createElement("td", {
+      key: bar.n,
+      style: {
+        width: "25%",
+        padding: "6px 4px",
+        background: color + "12",
+        border: "1px solid " + color + "55",
+        color: color,
+        textAlign: "center",
+        verticalAlign: "top"
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        fontSize: 10,
+        fontFamily: "monospace",
+        fontWeight: 700
+      }
+    }, "M", bar.n, " · ", bar.degree), /*#__PURE__*/React.createElement("div", {
+      style: {
+        fontSize: 14,
+        fontWeight: 700,
+        lineHeight: 1.2
+      }
+    }, bar.chord, " (", bar.key, ")"), /*#__PURE__*/React.createElement("div", {
+      style: {
+        fontSize: 9,
+        marginTop: 2
+      }
+    }, bar.home), bar.turnaround && /*#__PURE__*/React.createElement("div", {
+      style: {
+        fontSize: 8,
+        marginTop: 2,
+        fontStyle: "italic"
+      }
+    }, "Turnaround"));
+  };
   return /*#__PURE__*/React.createElement("section", {
+    className: "blues-diagram",
     "aria-labelledby": titleId,
     style: {
-      margin: "0 0 16px",
-      padding: "14px",
+      margin: "0 0 12px",
+      padding: 10,
       background: "#fff",
       border: "1px solid #d8d0c0",
-      borderRadius: 12
+      borderRadius: 10
     }
   }, /*#__PURE__*/React.createElement("h2", {
     id: titleId,
     style: {
       fontFamily: "Georgia,serif",
-      fontSize: 18,
+      fontSize: 16,
       color: "#2a2520",
-      marginBottom: 5
+      marginBottom: 4
     }
   }, "Blues 12 mesures · 4 temps par mesure"), /*#__PURE__*/React.createElement("p", {
     style: {
-      fontSize: 12,
-      color: "#6a6060",
-      marginBottom: 10,
-      lineHeight: 1.6
-    }
-  }, "En Sol avec un harmonica en Do, en 2e position. Fais défiler le tableau horizontalement sur mobile."), /*#__PURE__*/React.createElement("div", {
-    style: {
-      overflowX: "auto",
-      marginBottom: 9
-    }
-  }, /*#__PURE__*/React.createElement("table", {
-    className: "blues-table",
-    "aria-label": "Grille du blues en Sol sur douze mesures"
-  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
-    scope: "col"
-  }, "Mesure"), BLUES_12_BARS.map(bar => /*#__PURE__*/React.createElement("th", {
-    key: bar.n,
-    scope: "col"
-  }, bar.n)))), /*#__PURE__*/React.createElement("tbody", null, rows.map(row => /*#__PURE__*/React.createElement("tr", {
-    key: row.label
-  }, /*#__PURE__*/React.createElement("th", {
-    scope: "row"
-  }, row.label), BLUES_12_BARS.map(bar => {
-    const color = colors[bar.degree];
-    return /*#__PURE__*/React.createElement("td", {
-      key: bar.n,
-      style: {
-        background: color + "12",
-        color: color,
-        fontWeight: 700
-      }
-    }, row.value(bar));
-  })))))), /*#__PURE__*/React.createElement("p", {
-    style: {
       fontSize: 11,
       color: "#6a6060",
-      lineHeight: 1.6
+      marginBottom: 6,
+      lineHeight: 1.4
     }
-  }, "I = tonique · IV = sous-dominante · V = dominante. La mesure 12 est un turnaround ; pour terminer le morceau, tu peux rester sur Sol (I)."));
+  }, "En Sol avec un harmonica en Do, en 2e position · 3 lignes × 4 colonnes"), /*#__PURE__*/React.createElement("table", {
+    className: "blues-table",
+    "aria-label": "Grille du blues en Sol sur douze mesures, trois lignes et quatre colonnes"
+  }, /*#__PURE__*/React.createElement("tbody", null, rows.map((bars, rowIndex) => /*#__PURE__*/React.createElement("tr", {
+    key: rowIndex
+  }, bars.map(renderBar))))), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontSize: 10,
+      color: "#6a6060",
+      lineHeight: 1.4,
+      marginTop: 6
+    }
+  }, "I = tonique · IV = sous-dominante · V = dominante. Pour terminer, tu peux remplacer le V final par I."));
 }
 function ThreeRhythmsSchema() {
   const drCol = {
@@ -6472,7 +6499,7 @@ function SongCard({
   }, "4 = trou 4 \xA0 1-3 = accord trous 1 a 3")), song.tabs.map((tab, i) => /*#__PURE__*/React.createElement(TabBar, {
     key: i,
     tab: tab,
-    size: "lg",
+    size: "md",
     audio: true,
     defaultBpm: song.suggestedBpm || 80
   })), /*#__PURE__*/React.createElement("div", {
@@ -6518,57 +6545,59 @@ function PrintAllSongs({
       fontFamily: "system-ui, sans-serif",
       color: "#111"
     }
-  }, songs.map((song, i) => /*#__PURE__*/React.createElement("div", {
+  }, songs.map(song => /*#__PURE__*/React.createElement("div", {
     key: song.id,
     style: {
-      padding: "4mm",
-      pageBreakBefore: i === 0 ? "avoid" : "always",
-      breakBefore: i === 0 ? "avoid" : "page",
+      padding: "2mm",
+      marginBottom: "3mm",
+      pageBreakBefore: "auto",
+      breakBefore: "auto",
       pageBreakInside: "auto"
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "24pt",
+      fontSize: "16pt",
       fontWeight: 700,
-      marginBottom: "2mm"
+      marginBottom: "1mm"
     }
   }, song.title), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "12pt",
+      fontSize: "9pt",
       color: "#333",
-      marginBottom: "4mm"
+      marginBottom: "2mm",
+      lineHeight: 1.3
     }
   }, song.artist, song.year ? " · " + song.year : "", " — ", song.style, " — ", song.niveau, " — ", song.position, " position — ", song.suggestedBpm, " BPM", song.bends ? " — bends requis" : ""), song.desc && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "11.5pt",
+      fontSize: "9pt",
       fontStyle: "italic",
       color: "#444",
-      marginBottom: "4mm",
-      lineHeight: 1.5
+      marginBottom: "2mm",
+      lineHeight: 1.3
     }
   }, song.desc), song.tempoInfo && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "11.5pt",
+      fontSize: "9pt",
       color: "#444",
-      marginBottom: "4mm",
-      lineHeight: 1.5
+      marginBottom: "2mm",
+      lineHeight: 1.3
     }
   }, /*#__PURE__*/React.createElement("strong", null, "Tempo/depart :"), " ", song.tempoInfo), song.tabs.map((tab, ti) => /*#__PURE__*/React.createElement("div", {
     key: ti,
     style: {
-      marginBottom: "5mm",
+      marginBottom: "2mm",
       pageBreakInside: "avoid",
       breakInside: "avoid"
     }
   }, /*#__PURE__*/React.createElement(TabBar, {
     tab: tab,
-    size: "lg"
+    size: "sm"
   }))), song.tips && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: "11pt",
+      fontSize: "9pt",
       color: "#555",
-      marginTop: "3mm",
-      lineHeight: 1.5
+      marginTop: "2mm",
+      lineHeight: 1.3
     }
   }, /*#__PURE__*/React.createElement("strong", null, "Conseil :"), " ", song.tips))));
 }
@@ -10648,7 +10677,7 @@ function SongEditor({
     }
   }, label))), /*#__PURE__*/React.createElement(TabBar, {
     tab: tab,
-    size: "lg",
+    size: "md",
     audio: true,
     defaultBpm: bpm
   })))), /*#__PURE__*/React.createElement("button", {
