@@ -212,8 +212,10 @@ test('le niveau avancé et les morceaux personnels sont pris en compte', () => {
   assert.ok(customSession.percentLevel < 100);
 });
 
-test('les tablatures sont sans lecteur et les contrôles accessibles sont présents', () => {
-  assert.doesNotMatch(html, /function TabAudioPlayer|Sons synthétisés|audio: true|lectures audio/);
+test('les fiches chanson sont sans lecteur et les contrôles accessibles sont présents', () => {
+  assert.doesNotMatch(html, /function TabAudioPlayer|function Metronome\(|React\.createElement\(Metronome|Sons synthétisés|audio: true|lectures audio|defaultBpm/);
+  assert.match(html, /function SimpleMetronome/);
+  assert.match(html, /function BackingTrack/);
   assert.match(html, /className: "app-header"/);
   assert.match(html, /className: "app-main"/);
   assert.match(html, /role: "progressbar"/);
