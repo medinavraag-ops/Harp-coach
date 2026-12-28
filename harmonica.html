@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Harmonica - Mon carnet</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='20' width='56' height='24' rx='4' fill='%23c85a20'/%3E%3Crect x='4' y='20' width='56' height='8' rx='3' fill='%23e8d8c0'/%3E%3Crect x='4' y='36' width='56' height='8' rx='3' fill='%23e8d8c0'/%3E%3Cg fill='%232a2520'%3E%3Crect x='9' y='23' width='4' height='18'/%3E%3Crect x='16' y='23' width='4' height='18'/%3E%3Crect x='23' y='23' width='4' height='18'/%3E%3Crect x='30' y='23' width='4' height='18'/%3E%3Crect x='37' y='23' width='4' height='18'/%3E%3Crect x='44' y='23' width='4' height='18'/%3E%3Crect x='51' y='23' width='4' height='18'/%3E%3C/g%3E%3C/svg%3E">
 <style>
@@ -10,9 +10,25 @@
   body { font-family: system-ui, sans-serif; background: #f5f0e8; }
   #root { min-height: 100vh; }
   textarea, input, button { font-family: inherit; }
+  button { touch-action: manipulation; }
+  button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible, [role="button"]:focus-visible { outline: 3px solid #4a5fa0; outline-offset: 3px; }
   .loading { display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; color:#8a7f70; font-family:monospace; gap:12px; padding:20px; text-align:center; }
   .err { color:#c84a6f; font-size:13px; max-width:340px; line-height:1.6; }
+  .blues-table { border-collapse: collapse; width: 100%; min-width: 900px; font-size: 11px; }
+  .blues-table th, .blues-table td { padding: 8px 6px; border: 1px solid #d8d0c0; text-align: center; }
+  .blues-table thead th { background: #2a2520; color: #fff; }
+  .blues-table tbody th { background: #f0ece4; color: #4a4038; text-align: left; min-width: 92px; }
+  .audio-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .audio-controls button { min-height: 36px; }
   #print-export { display: none; }
+  @media (max-width: 600px) {
+    .app-header { padding: 16px 14px 12px !important; }
+    .app-main { padding: 14px 12px 40px !important; }
+    .app-tabs button { min-height: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
   @media print {
     body { background: #fff; }
     #root { display: none !important; }
@@ -119,7 +135,7 @@ const LEXIQUE = [{
     def: "Faire descendre la hauteur d'une note en modifiant la forme de la cavité buccale via le K-spot. Pas souffler plus fort - réaccorder l'intérieur de la bouche. Le son caractéristique du blues harmonica."
   }, {
     word: "Bend draw / Bend blow",
-    def: "Trous 1-6 : les bends se font en aspirant. Trous 7-10 : les bends se font en soufflant. Dans chaque trou, c'est la note la plus haute qui peut bender vers le bas."
+    def: "Trous 1 à 4 et 6 : les bends se font en aspirant. Trous 8 à 10 : ils se font en soufflant. Les trous 5 et 7 ne permettent pas de bend d'un demi-ton en accordage Richter standard."
   }, {
     word: "Overblow / Overdraw",
     def: "La note monte au-dessus de sa hauteur naturelle - l'opposé du bend. Rend l'harmonica diatonique capable de toutes les notes chromatiques. Nécessite un harmonica bien réglé."
@@ -141,7 +157,7 @@ const LEXIQUE = [{
     def: "Jouer dans la tonalité de l'harmonica. Sur un harmonica en Do, on joue en Do. Utilisé pour le folk, les hymnes, les chansons populaires."
   }, {
     word: "2ème position (cross harp)",
-    def: "Jouer 5 tons au-dessus. Sur un harmonica en Do, on joue en Sol. C'est LA position du blues. Le draw chord des trous 1-4 devient la note 'maison'."
+    def: "Jouer une quinte au-dessus, soit 7 demi-tons. Sur un harmonica en Do, on joue en Sol. C'est LA position du blues. Le draw chord des trous 1-4 devient l'accord 'maison'."
   }, {
     word: "Blue note",
     def: "Note légèrement en dehors de la gamme, caractéristique du blues. Sur harmonica en Do joué en 2ème position, le Do soufflé crée une tension blues contre la tonalité de Sol."
@@ -207,9 +223,9 @@ const PHASES = [{
     title: "Legato - connecter les notes",
     tag: "son fluide",
     why: "Au debut, presque tout le monde sonne hache : chaque note separee par un petit arret. En gardant le souffle continu quand tu changes de trou, tu sonnes deja mieux que 90% des debutants. C est la difference entre legato (connecte) et staccato (hache).",
-    steps: ["Garder la bouche sur l harmonica en permanence - ne jamais la retirer entre les notes.", "Au lieu de : souffler trou 5, ARRETER, retirer la bouche, repositionner sur trou 6, souffler - fais plutot : souffler trou 5, glisser la bouche vers trou 6 SANS arreter le souffle.", "Le souffle doit etre un courant continu pendant tout le glissement, comme une seule respiration qui traverse plusieurs notes.", "S exercer sur une gamme simple (trous 4-5-6-7) en gardant l air qui coule sans interruption du debut a la fin."],
+    steps: ["Garder la bouche sur l harmonica en permanence - ne jamais la retirer entre les notes.", "Au lieu de : souffler trou 5, ARRETER, retirer la bouche, repositionner sur trou 6, souffler - fais plutot : souffler trou 5, glisser la bouche vers trou 6 SANS arreter le souffle.", "Le souffle doit etre un courant continu pendant tout le glissement, comme une seule respiration qui traverse plusieurs notes.", "S exercer sur l arpège de Do (trous 4-5-6-7 soufflés) en gardant l air qui coule sans interruption du debut a la fin."],
     tabs: [{
-      label: "Gamme en legato (souffle continu)",
+      label: "Arpège de Do en legato (souffle continu)",
       notes: [{
         h: 4,
         d: "b"
@@ -334,90 +350,177 @@ const PHASES = [{
     title: "Frère Jacques",
     tag: "mélodie",
     why: "Mélodie connue de tous : si ce qu'on joue correspond à ce qu'on entend dans sa tête, on est sur la bonne voie - sans lire de partition.",
-    steps: ["Apprendre phrase 1 seule, puis phrase 2, puis enchaîner.", "La 3ème phrase (les cloches) est plus rapide - la travailler séparément."],
-    tabs: [{
-      label: "Phrase 1 (×2)",
-      notes: [{
-        h: 4,
-        d: 'b'
-      }, {
-        h: 4,
-        d: 'd'
-      }, {
-        h: 5,
-        d: 'b'
-      }, {
-        h: 4,
-        d: 'b'
-      }, {
-        sep: true
-      }, {
-        h: 4,
-        d: 'b'
-      }, {
-        h: 4,
-        d: 'd'
-      }, {
-        h: 5,
-        d: 'b'
-      }, {
-        h: 4,
-        d: 'b'
-      }]
-    }, {
-      label: "Phrase 2 (×2)",
-      notes: [{
-        h: 5,
-        d: 'b'
-      }, {
-        h: 5,
-        d: 'd'
-      }, {
-        h: 6,
-        d: 'b'
-      }, {
-        sep: true
-      }, {
-        h: 5,
-        d: 'b'
-      }, {
-        h: 5,
-        d: 'd'
-      }, {
-        h: 6,
-        d: 'b'
-      }]
-    }, {
-      label: "Phrase 3 - les cloches (×2)",
-      notes: [{
-        h: 6,
-        d: 'b'
-      }, {
-        h: 5,
-        d: 'd'
-      }, {
-        h: 5,
-        d: 'b'
-      }, {
-        h: 4,
-        d: 'd'
-      }, {
-        sep: true
-      }, {
-        h: 6,
-        d: 'b'
-      }, {
-        h: 5,
-        d: 'd'
-      }, {
-        h: 5,
-        d: 'b'
-      }, {
-        h: 4,
-        d: 'd'
-      }],
-      hint: "Cette phrase est plus rapide"
-    }]
+    steps: ["Apprendre une phrase à la fois, puis enchaîner deux phrases.", "Travailler séparément Sonnez les matines, qui contient six notes.", "Terminer par Ding, dang, dong en gardant un tempo régulier."],
+    tabs: [
+      {
+        label: "Frère Jacques (×2)",
+        notes: [
+          {
+            h: 4,
+            d: "b"
+          },
+          {
+            h: 4,
+            d: "d"
+          },
+          {
+            h: 5,
+            d: "b"
+          },
+          {
+            h: 4,
+            d: "b"
+          },
+          {
+            sep: true
+          },
+          {
+            h: 4,
+            d: "b"
+          },
+          {
+            h: 4,
+            d: "d"
+          },
+          {
+            h: 5,
+            d: "b"
+          },
+          {
+            h: 4,
+            d: "b"
+          }
+        ],
+        sourceUrl: "https://www.learntheharmonica.com/free-kids-harmonica-tabs/frere-jacques",
+        lyric: "Frère Jacques · Frère Jacques"
+      },
+      {
+        label: "Dormez-vous (×2)",
+        notes: [
+          {
+            h: 5,
+            d: "b"
+          },
+          {
+            h: 5,
+            d: "d"
+          },
+          {
+            h: 6,
+            d: "b"
+          },
+          {
+            sep: true
+          },
+          {
+            h: 5,
+            d: "b"
+          },
+          {
+            h: 5,
+            d: "d"
+          },
+          {
+            h: 6,
+            d: "b"
+          }
+        ],
+        sourceUrl: "https://www.learntheharmonica.com/free-kids-harmonica-tabs/frere-jacques",
+        lyric: "Dormez-vous · Dormez-vous"
+      },
+      {
+        label: "Sonnez les matines (×2)",
+        notes: [
+          {
+            h: 6,
+            d: "b"
+          },
+          {
+            h: 6,
+            d: "d"
+          },
+          {
+            h: 6,
+            d: "b"
+          },
+          {
+            h: 5,
+            d: "d"
+          },
+          {
+            h: 5,
+            d: "b"
+          },
+          {
+            h: 4,
+            d: "b"
+          },
+          {
+            sep: true
+          },
+          {
+            h: 6,
+            d: "b"
+          },
+          {
+            h: 6,
+            d: "d"
+          },
+          {
+            h: 6,
+            d: "b"
+          },
+          {
+            h: 5,
+            d: "d"
+          },
+          {
+            h: 5,
+            d: "b"
+          },
+          {
+            h: 4,
+            d: "b"
+          }
+        ],
+        sourceUrl: "https://www.learntheharmonica.com/free-kids-harmonica-tabs/frere-jacques",
+        lyric: "Sonnez les matines · Sonnez les matines"
+      },
+      {
+        label: "Ding, dang, dong (×2)",
+        notes: [
+          {
+            h: 4,
+            d: "b"
+          },
+          {
+            h: 3,
+            d: "b"
+          },
+          {
+            h: 4,
+            d: "b"
+          },
+          {
+            sep: true
+          },
+          {
+            h: 4,
+            d: "b"
+          },
+          {
+            h: 3,
+            d: "b"
+          },
+          {
+            h: 4,
+            d: "b"
+          }
+        ],
+        sourceUrl: "https://www.learntheharmonica.com/free-kids-harmonica-tabs/frere-jacques",
+        lyric: "Ding, dang, dong · Ding, dang, dong"
+      }
+    ]
   }, {
     id: "p3e3",
     icon: "⏱️",
@@ -747,7 +850,7 @@ const PHASES = [{
         h: 4,
         d: 'd'
       }],
-      hint: "Penser : Eee → Ooh → Eee . Faire ×3 avec les trous 5 et 6"
+      hint: "Penser : Eee → Ooh → Eee. Refaire ensuite l'exercice sur les trous 1 et 6."
     }]
   }, {
     id: "p8e4",
@@ -1292,7 +1395,7 @@ const PHASES = [{
     title: "Prérequis - harmonica et oreille",
     tag: "avant de commencer",
     why: "Les overbends nécessitent un instrument bien réglé ET une oreille capable d'entendre si la note est juste. Sans ça, on peut passer des heures sans résultat.",
-    steps: ["Maîtriser les 4 étapes de contrôle du bend sur trous 1-5.", "Être capable d'entendre si une note est juste ou fausse.", "Idéalement : harmonica dédié avec gap serré."]
+    steps: ["Maîtriser les 4 étapes de contrôle du bend sur les trous 1 à 4 et le trou 6.", "Être capable d'entendre si une note est juste ou fausse.", "Idéalement : harmonica dédié avec gap serré."]
   }, {
     id: "p12e2",
     icon: "⬆️",
@@ -1307,8 +1410,7 @@ const PHASES = [{
         d: "b"
       }, {
         h: 6,
-        d: "bd",
-        b: 1
+        d: "ob"
       }],
       hint: "Blow 6 normal, puis souffler avec la langue en position de bend - chercher le saut vers le haut."
     }]
@@ -1341,7 +1443,7 @@ const SONGS = [{
   desc: "Le riff fondateur du blues de Chicago. Aucun bend requis  -  que des accords naturels de l'harmonica. En 2ème position, le draw chord (aspirer) est l'accord 'maison' (Sol). Le blow chord (souffler) est l'accord 'milieu' (Do).",
   tips: "Jouer fort et sec. L'espace entre les accords compte autant que les accords eux-mêmes. Utiliser le cup wah sur les draw chords.",
   tabs: [{
-    label: "Riff principal  -  notation de Damien",
+    label: "Riff principal",
     notes: [{
       h: [1, 2, 3],
       d: 'd'
@@ -1433,6 +1535,7 @@ const SONGS = [{
 }, {
   id: "s2",
   yt: "Ode to Joy harmonica tutorial",
+  tutoUrl: "https://www.learntheharmonica.com/free-classical-tabs/ode-to-joy-",
   icon: "🎻",
   title: "Ode à la joie",
   artist: "Beethoven",
@@ -1444,124 +1547,483 @@ const SONGS = [{
   suggestedBpm: 70,
   bpmRange: [40, 140],
   timeSignature: 4,
-  masteryLevels: ["Lis la tablature et reconnais la melodie", "Joues les notes dans le bon ordre lentement", "Joues proprement a 70 BPM avec le metronome", "Joues fluide a 100 BPM sans regarder la tab", "Joues de memoire a 120 BPM avec expression"],
+  masteryLevels: ["Lis la tablature et reconnais la mélodie", "Joues les notes dans le bon ordre lentement", "Joues proprement à 70 BPM avec le métronome", "Joues fluide à 100 BPM sans regarder la tablature", "Joues de mémoire à 120 BPM avec expression"],
   color: "#2a7a52",
   bg: "#e8f5ee",
-  desc: "Mélodie universellement connue. En 1ère position, registre médian (trous 4-6). Aucun bend. Parfaite pour travailler les changements de trou propres et le contrôle du souffle.",
-  tips: "Tenir les notes longues vraiment longues. Ne pas se presser. La mélodie doit se reconnaître même jouée très lentement.",
-  tabs: [{
-    label: "Thème principal (×2)",
-    notes: [{
-      h: 5,
-      d: 'b'
-    }, {
-      h: 5,
-      d: 'b'
-    }, {
-      h: 5,
-      d: 'd'
-    }, {
-      h: 6,
-      d: 'b'
-    }, {
-      sep: true
-    }, {
-      h: 6,
-      d: 'b'
-    }, {
-      h: 5,
-      d: 'd'
-    }, {
-      h: 5,
-      d: 'b'
-    }, {
-      h: 4,
-      d: 'd'
-    }, {
-      sep: true
-    }, {
-      h: 4,
-      d: 'b'
-    }, {
-      h: 4,
-      d: 'b'
-    }, {
-      h: 5,
-      d: 'b'
-    }, {
-      h: 5,
-      d: 'b'
-    }, {
-      sep: true
-    }, {
-      h: 5,
-      d: 'b'
-    }, {
-      h: 4,
-      d: 'd',
-      beats: 2
-    }],
-    hint: "Mi Mi Fa Sol | Sol Fa Mi Re | Do Do Re Mi | Mi Re(long)"
-  }, {
-    label: "Deuxième phrase",
-    notes: [{
-      h: 4,
-      d: 'd'
-    }, {
-      h: 4,
-      d: 'd'
-    }, {
-      h: 5,
-      d: 'b'
-    }, {
-      h: 4,
-      d: 'b'
-    }, {
-      sep: true
-    }, {
-      h: 4,
-      d: 'd'
-    }, {
-      h: 5,
-      d: 'b'
-    }, {
-      h: 5,
-      d: 'd'
-    }, {
-      h: 5,
-      d: 'b'
-    }, {
-      sep: true
-    }, {
-      h: 4,
-      d: 'b'
-    }, {
-      h: 4,
-      d: 'd'
-    }, {
-      h: 5,
-      d: 'b'
-    }, {
-      h: 5,
-      d: 'd'
-    }, {
-      sep: true
-    }, {
-      h: 5,
-      d: 'b'
-    }, {
-      h: 4,
-      d: 'd'
-    }, {
-      h: 4,
-      d: 'b'
-    }, {
-      h: 4,
-      d: 'b',
-      beats: 2
-    }],
-    hint: "Re Re Mi Do | Re Mi Fa Mi | Do Re Mi Fa | Mi Re Do Do(long)"
-  }]
+  desc: "Mélodie universellement connue. En 1ère position sur un harmonica en Do, registre médian. Aucun bend. Les six phrases A à F suivent la tablature de référence liée ci-dessous.",
+  tips: "Tenir les notes longues vraiment longues. Ne pas se presser. La mélodie doit rester reconnaissable même jouée très lentement.",
+  tabs: [
+    {
+      label: "A — Thème principal",
+      notes: [
+        {
+          h: 5,
+          d: "b"
+        },
+        {
+          h: 5,
+          d: "b"
+        },
+        {
+          h: 5,
+          d: "d"
+        },
+        {
+          h: 6,
+          d: "b"
+        },
+        {
+          sep: true
+        },
+        {
+          h: 6,
+          d: "b"
+        },
+        {
+          h: 5,
+          d: "d"
+        },
+        {
+          h: 5,
+          d: "b"
+        },
+        {
+          h: 4,
+          d: "d"
+        },
+        {
+          sep: true
+        },
+        {
+          h: 4,
+          d: "b"
+        },
+        {
+          h: 4,
+          d: "b"
+        },
+        {
+          h: 4,
+          d: "d"
+        },
+        {
+          h: 5,
+          d: "b"
+        },
+        {
+          sep: true
+        },
+        {
+          h: 5,
+          d: "b"
+        },
+        {
+          h: 4,
+          d: "d"
+        },
+        {
+          h: 4,
+          d: "d"
+        }
+      ],
+      sourceUrl: "https://www.learntheharmonica.com/free-classical-tabs/ode-to-joy-"
+    },
+    {
+      label: "B — Réponse du thème",
+      notes: [
+        {
+          h: 5,
+          d: "b"
+        },
+        {
+          h: 5,
+          d: "b"
+        },
+        {
+          h: 5,
+          d: "d"
+        },
+        {
+          h: 6,
+          d: "b"
+        },
+        {
+          sep: true
+        },
+        {
+          h: 6,
+          d: "b"
+        },
+        {
+          h: 5,
+          d: "d"
+        },
+        {
+          h: 5,
+          d: "b"
+        },
+        {
+          h: 4,
+          d: "d"
+        },
+        {
+          sep: true
+        },
+        {
+          h: 4,
+          d: "b"
+        },
+        {
+          h: 4,
+          d: "b"
+        },
+        {
+          h: 4,
+          d: "d"
+        },
+        {
+          h: 5,
+          d: "b"
+        },
+        {
+          sep: true
+        },
+        {
+          h: 4,
+          d: "d"
+        },
+        {
+          h: 4,
+          d: "b"
+        },
+        {
+          h: 4,
+          d: "b"
+        }
+      ],
+      sourceUrl: "https://www.learntheharmonica.com/free-classical-tabs/ode-to-joy-"
+    },
+    {
+      label: "C — Phrase centrale",
+      notes: [
+        {
+          h: 4,
+          d: "d"
+        },
+        {
+          h: 4,
+          d: "d"
+        },
+        {
+          h: 5,
+          d: "b"
+        },
+        {
+          h: 4,
+          d: "b"
+        },
+        {
+          sep: true
+        },
+        {
+          h: 4,
+          d: "d"
+        },
+        {
+          h: 5,
+          d: "b"
+        },
+        {
+          h: 5,
+          d: "d"
+        },
+        {
+          h: 5,
+          d: "b"
+        },
+        {
+          h: 4,
+          d: "b"
+        },
+        {
+          sep: true
+        },
+        {
+          h: 4,
+          d: "d"
+        },
+        {
+          h: 5,
+          d: "b"
+        },
+        {
+          h: 5,
+          d: "d"
+        },
+        {
+          h: 5,
+          d: "b"
+        },
+        {
+          h: 4,
+          d: "d"
+        },
+        {
+          sep: true
+        },
+        {
+          h: 4,
+          d: "b"
+        },
+        {
+          h: 4,
+          d: "d"
+        },
+        {
+          h: 3,
+          d: "b"
+        },
+        {
+          h: 5,
+          d: "b",
+          beats: 2
+        }
+      ],
+      hint: "Dernière note tenue : 5-- dans la tablature source, deux temps dans la lecture simplifiée.",
+      sourceUrl: "https://www.learntheharmonica.com/free-classical-tabs/ode-to-joy-"
+    },
+    {
+      label: "D — Retour du thème",
+      notes: [
+        {
+          h: 5,
+          d: "b"
+        },
+        {
+          h: 5,
+          d: "d"
+        },
+        {
+          h: 6,
+          d: "b"
+        },
+        {
+          h: 6,
+          d: "b"
+        },
+        {
+          sep: true
+        },
+        {
+          h: 5,
+          d: "d"
+        },
+        {
+          h: 5,
+          d: "b"
+        },
+        {
+          h: 4,
+          d: "d"
+        },
+        {
+          h: 4,
+          d: "b"
+        },
+        {
+          sep: true
+        },
+        {
+          h: 4,
+          d: "b"
+        },
+        {
+          h: 4,
+          d: "d"
+        },
+        {
+          h: 5,
+          d: "b"
+        },
+        {
+          h: 4,
+          d: "d"
+        },
+        {
+          sep: true
+        },
+        {
+          h: 4,
+          d: "b"
+        },
+        {
+          h: 4,
+          d: "b"
+        }
+      ],
+      sourceUrl: "https://www.learntheharmonica.com/free-classical-tabs/ode-to-joy-"
+    },
+    {
+      label: "E — Phrase centrale, reprise",
+      notes: [
+        {
+          h: 4,
+          d: "d"
+        },
+        {
+          h: 4,
+          d: "d"
+        },
+        {
+          h: 5,
+          d: "b"
+        },
+        {
+          h: 4,
+          d: "b"
+        },
+        {
+          sep: true
+        },
+        {
+          h: 4,
+          d: "d"
+        },
+        {
+          h: 5,
+          d: "b"
+        },
+        {
+          h: 5,
+          d: "d"
+        },
+        {
+          h: 5,
+          d: "b"
+        },
+        {
+          h: 4,
+          d: "b"
+        },
+        {
+          sep: true
+        },
+        {
+          h: 4,
+          d: "d"
+        },
+        {
+          h: 5,
+          d: "b"
+        },
+        {
+          h: 5,
+          d: "d"
+        },
+        {
+          h: 5,
+          d: "b"
+        },
+        {
+          h: 4,
+          d: "d"
+        },
+        {
+          sep: true
+        },
+        {
+          h: 4,
+          d: "b"
+        },
+        {
+          h: 4,
+          d: "d"
+        },
+        {
+          h: 3,
+          d: "b"
+        },
+        {
+          h: 5,
+          d: "b",
+          beats: 2
+        }
+      ],
+      hint: "Dernière note tenue : 5-- dans la tablature source, deux temps dans la lecture simplifiée.",
+      sourceUrl: "https://www.learntheharmonica.com/free-classical-tabs/ode-to-joy-"
+    },
+    {
+      label: "F — Final",
+      notes: [
+        {
+          h: 5,
+          d: "b"
+        },
+        {
+          h: 5,
+          d: "d"
+        },
+        {
+          h: 6,
+          d: "b"
+        },
+        {
+          h: 6,
+          d: "b"
+        },
+        {
+          sep: true
+        },
+        {
+          h: 5,
+          d: "d"
+        },
+        {
+          h: 5,
+          d: "b"
+        },
+        {
+          h: 4,
+          d: "d"
+        },
+        {
+          h: 4,
+          d: "b"
+        },
+        {
+          sep: true
+        },
+        {
+          h: 4,
+          d: "b"
+        },
+        {
+          h: 4,
+          d: "d"
+        },
+        {
+          h: 5,
+          d: "b"
+        },
+        {
+          h: 4,
+          d: "d"
+        },
+        {
+          sep: true
+        },
+        {
+          h: 4,
+          d: "b"
+        },
+        {
+          h: 4,
+          d: "b"
+        }
+      ],
+      sourceUrl: "https://www.learntheharmonica.com/free-classical-tabs/ode-to-joy-"
+    }
+  ]
 }, {
   id: "s3",
   yt: "When the Saints harmonica tutorial",
@@ -2871,7 +3333,7 @@ const SONGS = [{
   masteryLevels: ["Reconnais le theme et lis la tablature", "Joues l intro (accords) + phrase 1 lentement", "Joues le theme complet lentement avec les bends", "Joues appel + reponse a tempo moyen", "Joues vite en accelerant, de memoire"],
   color: "#7a5a30",
   bg: "#f5f0e6",
-  desc: "Le celebre duel du film Deliverance (1972), en 2eme position (cross harp) - la bonne facon de le jouer. Transcription complete et fidele (merci a la lecon de Jason). AVANCE : nombreux bends du trou 3 (-3''), un overblow trou 5 a la toute fin, registre large.",
+  desc: "Le célèbre duel du film Deliverance (1972), en 2e position sur harmonica en Do. Version avancée de travail : nombreux bends du trou 3, un overblow du trou 5 à la fin et un registre large. Compare cette transcription avec ta source vidéo de référence.",
   tips: "⚠ Morceau AVANCE. Il utilise beaucoup le bend -3'' (trou 3 aspire, 2 demi-tons) - travaille ce bend dans l onglet Bends avant. La toute derniere phrase (Shave and a Haircut) contient un OVERBLOW trou 5, technique tres avancee - tu peux l ignorer au debut. Joue avec le backing track de Dave Warren (lien dans la recherche YouTube). Commence tres lentement.",
   tabs: [{
     label: "Intro - accords",
@@ -3855,6 +4317,299 @@ const STATUS = [{
 // COMPOSANTS UI
 // ============================================================
 
+const HARMONICA_BLOW_MIDI = [60, 64, 67, 72, 76, 79, 84, 88, 91, 96];
+const HARMONICA_DRAW_MIDI = [62, 67, 71, 74, 77, 81, 83, 86, 89, 93];
+const MAX_BEND_SEMITONES = {
+  bd: [1, 2, 3, 1, 0, 1, 0, 0, 0, 0],
+  bb: [0, 0, 0, 0, 0, 0, 0, 1, 1, 2]
+};
+const BLUES_12_BARS = [{
+  n: 1,
+  degree: "I",
+  chord: "Sol",
+  key: "G",
+  home: "Draw 2"
+}, {
+  n: 2,
+  degree: "I",
+  chord: "Sol",
+  key: "G",
+  home: "Draw 2"
+}, {
+  n: 3,
+  degree: "I",
+  chord: "Sol",
+  key: "G",
+  home: "Draw 2"
+}, {
+  n: 4,
+  degree: "I",
+  chord: "Sol",
+  key: "G",
+  home: "Draw 2"
+}, {
+  n: 5,
+  degree: "IV",
+  chord: "Do",
+  key: "C",
+  home: "Blow 4"
+}, {
+  n: 6,
+  degree: "IV",
+  chord: "Do",
+  key: "C",
+  home: "Blow 4"
+}, {
+  n: 7,
+  degree: "I",
+  chord: "Sol",
+  key: "G",
+  home: "Draw 2"
+}, {
+  n: 8,
+  degree: "I",
+  chord: "Sol",
+  key: "G",
+  home: "Draw 2"
+}, {
+  n: 9,
+  degree: "V",
+  chord: "Ré",
+  key: "D",
+  home: "Draw 4"
+}, {
+  n: 10,
+  degree: "IV",
+  chord: "Do",
+  key: "C",
+  home: "Blow 4"
+}, {
+  n: 11,
+  degree: "I",
+  chord: "Sol",
+  key: "G",
+  home: "Draw 2"
+}, {
+  n: 12,
+  degree: "V",
+  chord: "Ré",
+  key: "D",
+  home: "Draw 4 · turnaround"
+}];
+function midiForNote(hole, direction, bend = 0) {
+  if (!Number.isInteger(hole) || hole < 1 || hole > 10 || !Number.isInteger(bend) || bend < 0) return null;
+  const blow = HARMONICA_BLOW_MIDI[hole - 1];
+  const draw = HARMONICA_DRAW_MIDI[hole - 1];
+  if (direction === "b") return blow;
+  if (direction === "d") return draw;
+  if (direction === "bd") return draw - bend;
+  if (direction === "bb") return blow - bend;
+  if (direction === "ob") return draw + 1;
+  if (direction === "od") return blow + 1;
+  return null;
+}
+function tabNoteMidins(note) {
+  if (note.sep || note.gliss) return [];
+  const holes = Array.isArray(note.h) ? note.h : [note.h];
+  return holes.map(hole => midiForNote(hole, note.d, note.b || 0));
+}
+function tabNoteLabel(note) {
+  if (note.sep) return "Barre de mesure";
+  if (note.gliss) return "Glissé";
+  const holes = Array.isArray(note.h) ? note.h.join("-") : note.h;
+  const directions = {
+    b: "souffler",
+    d: "aspirer",
+    bd: "bend aspiré",
+    bb: "bend soufflé",
+    ob: "overblow",
+    od: "overdraw"
+  };
+  return (directions[note.d] || "note") + " · trou " + holes + (note.b ? " · " + note.b + " demi-ton(s)" : "");
+}
+function getTabAudioEvents(tab) {
+  const events = [];
+  let beat = 0;
+  tab.notes.forEach(note => {
+    if (note.sep || note.gliss) return;
+    const duration = note.beats || 1;
+    const midins = tabNoteMidins(note);
+    if (midins.length && midins.every(midi => Number.isInteger(midi))) events.push({
+      midins,
+      start: beat,
+      duration
+    });
+    beat += duration;
+  });
+  return {
+    events,
+    totalBeats: beat
+  };
+}
+let activeTabAudioStop = null;
+function TabAudioPlayer({
+  tab,
+  defaultBpm = 80
+}) {
+  const [bpm, setBpm] = useState(defaultBpm);
+  const [playing, setPlaying] = useState(null);
+  const [error, setError] = useState("");
+  const ctxRef = useRef(null);
+  const timerRef = useRef(null);
+  const stop = useCallback(() => {
+    clearTimeout(timerRef.current);
+    if (ctxRef.current) {
+      ctxRef.current.close();
+      ctxRef.current = null;
+    }
+    if (activeTabAudioStop === stop) activeTabAudioStop = null;
+    setPlaying(null);
+  }, []);
+  useEffect(() => () => {
+    clearTimeout(timerRef.current);
+    if (ctxRef.current) ctxRef.current.close();
+    if (activeTabAudioStop === stop) activeTabAudioStop = null;
+  }, [stop]);
+  const play = async rate => {
+    if (activeTabAudioStop) activeTabAudioStop();
+    stop();
+    setError("");
+    const audio = getTabAudioEvents(tab);
+    if (!audio.events.length) {
+      setError("Aucune note jouable dans cette tablature.");
+      return;
+    }
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) {
+        setError("La lecture audio n'est pas supportée par ce navigateur.");
+        return;
+      }
+      const ctx = new AudioContextClass();
+      ctxRef.current = ctx;
+      if (ctx.state === "suspended") await ctx.resume();
+      const master = ctx.createGain();
+      const filter = ctx.createBiquadFilter();
+      master.gain.value = 0.25;
+      filter.type = "lowpass";
+      filter.frequency.value = 3200;
+      filter.connect(master);
+      master.connect(ctx.destination);
+      const beat = 60 / (bpm * rate);
+      const start = ctx.currentTime + 0.06;
+      audio.events.forEach(event => event.midins.forEach(midi => {
+        const frequency = 440 * Math.pow(2, (midi - 69) / 12);
+        const time = start + event.start * beat;
+        const duration = Math.max(0.08, event.duration * beat * 0.88);
+        [1, 2, 3].forEach((harmonic, index) => {
+          const oscillator = ctx.createOscillator();
+          const gain = ctx.createGain();
+          oscillator.type = index === 0 ? "sawtooth" : "sine";
+          oscillator.frequency.value = frequency * harmonic;
+          gain.gain.setValueAtTime(0.0001, time);
+          gain.gain.exponentialRampToValueAtTime(0.18 / harmonic, time + 0.018);
+          gain.gain.setValueAtTime(0.18 / harmonic, time + Math.max(0.02, duration - 0.05));
+          gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+          oscillator.connect(gain);
+          gain.connect(filter);
+          oscillator.start(time);
+          oscillator.stop(time + duration + 0.03);
+        });
+      }));
+      activeTabAudioStop = stop;
+      setPlaying(rate);
+      timerRef.current = setTimeout(stop, (audio.totalBeats * beat + 0.35) * 1000);
+    } catch (_) {
+      setError("La lecture audio a échoué. Vérifie le son et les autorisations du navigateur.");
+      stop();
+    }
+  };
+  const rates = [{
+    rate: 0.75,
+    label: "▶ Lent"
+  }, {
+    rate: 1,
+    label: "▶ Tempo"
+  }, {
+    rate: 1.25,
+    label: "▶ Rapide"
+  }];
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      margin: "-4px 0 12px",
+      padding: "9px 10px",
+      background: "#f0f5f2",
+      border: "1px solid #c8d8ce",
+      borderRadius: 8
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 10,
+      color: "#4a6a58",
+      marginBottom: 7,
+      lineHeight: 1.5
+    }
+  }, "Sons synthétisés · harmonica en Do · rythme simplifié"), /*#__PURE__*/React.createElement("div", {
+    className: "audio-controls"
+  }, rates.map(item => /*#__PURE__*/React.createElement("button", {
+    key: item.rate,
+    type: "button",
+    onClick: () => play(item.rate),
+    "aria-pressed": playing === item.rate,
+    "aria-label": item.label.replace("▶ ", "") + " : " + (tab.label || "tablature"),
+    style: {
+      padding: "6px 10px",
+      borderRadius: 6,
+      border: "1px solid " + (playing === item.rate ? "#2a7a52" : "#a8b8ae"),
+      background: playing === item.rate ? "#d8eee0" : "#fff",
+      color: "#2a5a40",
+      cursor: "pointer",
+      fontSize: 11,
+      fontWeight: 700
+    }
+  }, item.label)), playing !== null && /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: stop,
+    style: {
+      padding: "6px 10px",
+      borderRadius: 6,
+      border: "1px solid #c85a20",
+      background: "#fff4ec",
+      color: "#a84a18",
+      cursor: "pointer",
+      fontSize: 11
+    }
+  }, "■ Stop"), /*#__PURE__*/React.createElement("label", {
+    style: {
+      display: "flex",
+      alignItems: "center",
+      gap: 5,
+      fontSize: 10,
+      color: "#4a6a58"
+    }
+  }, "BPM", /*#__PURE__*/React.createElement("input", {
+    type: "range",
+    min: 40,
+    max: 160,
+    value: bpm,
+    "aria-label": "Tempo de la synthèse pour " + (tab.label || "tablature"),
+    onChange: e => {
+      stop();
+      setBpm(Number(e.target.value));
+    },
+    style: {
+      width: 90,
+      accentColor: "#2a7a52"
+    }
+  }), bpm)), error && /*#__PURE__*/React.createElement("div", {
+    role: "alert",
+    style: {
+      color: "#a83a4a",
+      fontSize: 11,
+      marginTop: 6
+    }
+  }, error));
+}
 function TabNote({
   note,
   size = "md"
@@ -3901,20 +4656,35 @@ function TabNote({
       text: "#7a40a0",
       arrow: "↓"
     },
+    bb: {
+      bg: "#f0eaf8",
+      border: "#c0a0d8",
+      text: "#7a40a0",
+      arrow: "↑"
+    },
     ob: {
       bg: "#fde8f0",
       border: "#e090b8",
       text: "#b02870",
       arrow: "↑"
+    },
+    od: {
+      bg: "#fde8f0",
+      border: "#e090b8",
+      text: "#b02870",
+      arrow: "↓"
     }
   };
   const col = C[note.d] || C.d;
-  const apos = note.d === "bd" && note.b ? "'".repeat(note.b) : "";
-  const obMark = note.d === "ob" ? "°" : "";
+  const apos = (note.d === "bd" || note.d === "bb") && note.b ? "'".repeat(note.b) : "";
+  const obMark = note.d === "ob" || note.d === "od" ? "°" : "";
   const isChord = Array.isArray(note.h);
-  const hLabel = isChord ? note.h[0] + "-" + note.h[note.h.length - 1] : note.h;
+  const consecutive = isChord && note.h.every((hole, i) => i === 0 || hole === note.h[i - 1] + 1);
+  const hLabel = isChord ? consecutive ? note.h[0] + "-" + note.h[note.h.length - 1] : note.h.join(",") : note.h;
   const lg = size === "lg";
   return /*#__PURE__*/React.createElement("div", {
+    role: "img",
+    "aria-label": tabNoteLabel(note),
     style: {
       display: "flex",
       flexDirection: "column",
@@ -3947,13 +4717,13 @@ function TabNote({
       color: col.text,
       opacity: 0.7
     }
-  }, "accord"), note.d === "ob" && /*#__PURE__*/React.createElement("span", {
+  }, "accord"), (note.d === "ob" || note.d === "od") && /*#__PURE__*/React.createElement("span", {
     style: {
       fontSize: 8,
       color: col.text,
       opacity: 0.7
     }
-  }, "overblow"), note.beats > 1 && /*#__PURE__*/React.createElement("span", {
+  }, note.d === "ob" ? "overblow" : "overdraw"), note.beats > 1 && /*#__PURE__*/React.createElement("span", {
     style: {
       position: "absolute",
       top: -7,
@@ -3973,7 +4743,9 @@ function TabNote({
 }
 function TabBar({
   tab,
-  size = "md"
+  size = "md",
+  audio = false,
+  defaultBpm = 80
 }) {
   const lg = size === "lg";
   const SECTION = {
@@ -4055,11 +4827,43 @@ function TabBar({
       fontStyle: "italic",
       paddingLeft: 2
     }
-  }, tab.hint));
+  }, tab.hint), tab.sourceUrl && /*#__PURE__*/React.createElement("a", {
+    href: tab.sourceUrl,
+    target: "_blank",
+    rel: "noreferrer",
+    style: {
+      display: "inline-block",
+      color: "#4a5fa0",
+      fontSize: 11,
+      marginTop: 6
+    }
+  }, "Source de la tablature"), audio && /*#__PURE__*/React.createElement(TabAudioPlayer, {
+    tab: tab,
+    defaultBpm: defaultBpm
+  }));
 }
 function TabDisplay({
-  tabs
+  tabs,
+  defaultBpm = 80,
+  size = "md"
 }) {
+  const legend = [{
+    symbol: "↑",
+    label: "souffler",
+    color: "#2a7a52"
+  }, {
+    symbol: "↓",
+    label: "aspirer",
+    color: "#c85a20"
+  }, {
+    symbol: "↓' / ↑'",
+    label: "bend aspiré / soufflé",
+    color: "#7a40a0"
+  }, {
+    symbol: "°",
+    label: "overbend",
+    color: "#b02870"
+  }];
   return /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 12
@@ -4068,34 +4872,23 @@ function TabDisplay({
     style: {
       fontSize: 10,
       fontFamily: "monospace",
-      textTransform: "uppercase",
-      letterSpacing: "0.1em",
       color: "#4a5fa0",
       marginBottom: 8,
       display: "flex",
       gap: 10,
       flexWrap: "wrap"
     }
-  }, /*#__PURE__*/React.createElement("span", null, "Tablature"), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", null, "Tablature"), legend.map(item => /*#__PURE__*/React.createElement("span", {
+    key: item.label,
     style: {
-      color: "#b0a090",
-      fontWeight: 400
+      color: item.color
     }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#2a7a52"
-    }
-  }, "↑"), " souffler \xA0", /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#c85a20"
-    }
-  }, "↓"), " aspirer \xA0", /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#7a40a0"
-    }
-  }, "↓'"), " bend")), tabs.map((t, i) => /*#__PURE__*/React.createElement(TabBar, {
+  }, item.symbol, " ", item.label))), tabs.map((t, i) => /*#__PURE__*/React.createElement(TabBar, {
     key: i,
-    tab: t
+    tab: t,
+    size: size,
+    audio: true,
+    defaultBpm: defaultBpm
   })));
 }
 function HarmonicaMap() {
@@ -4133,7 +4926,7 @@ function HarmonicaMap() {
     t: 6,
     bl: "Sol",
     dr: "La",
-    db: ["Lab*"],
+    db: ["Lab"],
     bb: []
   }, {
     t: 7,
@@ -4317,142 +5110,83 @@ function HarmonicaMap() {
       color: "#7a40a0",
       lineHeight: 1.6
     }
-  }, "Trous 1-6 : bend en aspirant. Trous 8-10 : bend en soufflant. * = micro-bend (expression seulement)."));
+  }, "Bends aspirés : trous 1 à 4 et 6. Bends soufflés : trous 8 à 10. * = simple inflexion expressive, pas un bend d'un demi-ton."));
 }
 function TwelveBarDiagram() {
-  const bars = [{
-    n: 1,
-    r: "A",
-    chord: "Sol",
-    sub: "draw 1-4"
-  }, {
-    n: 2,
-    r: "A",
-    chord: "Sol",
-    sub: "draw 1-4"
-  }, {
-    n: 3,
-    r: "A",
-    chord: "Sol",
-    sub: "draw 1-4"
-  }, {
-    n: 4,
-    r: "A",
-    chord: "Sol",
-    sub: "draw 1-4"
-  }, {
-    n: 5,
-    r: "B",
-    chord: "Do",
-    sub: "blow 1-4"
-  }, {
-    n: 6,
-    r: "B",
-    chord: "Do",
-    sub: "blow 1-4"
-  }, {
-    n: 7,
-    r: "A",
-    chord: "Sol",
-    sub: "draw 1-4"
-  }, {
-    n: 8,
-    r: "A",
-    chord: "Sol",
-    sub: "draw 1-4"
-  }, {
-    n: 9,
-    r: "C",
-    chord: "Re",
-    sub: "draw 2-5"
-  }, {
-    n: 10,
-    r: "C",
-    chord: "Re",
-    sub: "draw 2-5"
-  }, {
-    n: 11,
-    r: "A",
-    chord: "Sol",
-    sub: "draw 1-4"
-  }, {
-    n: 12,
-    r: "A",
-    chord: "Sol",
-    sub: "draw 1-4"
-  }];
-  const cols = {
-    A: {
-      bg: "#e8f5ee",
-      border: "#80c8a0",
-      text: "#2a7a52"
-    },
-    B: {
-      bg: "#eeeef8",
-      border: "#9090d0",
-      text: "#4a5fa0"
-    },
-    C: {
-      bg: "#fdf0e8",
-      border: "#f0a070",
-      text: "#c85a20"
-    }
+  const titleId = React.useId();
+  const colors = {
+    I: "#2a7a52",
+    IV: "#4a5fa0",
+    V: "#c85a20"
   };
-  return /*#__PURE__*/React.createElement("div", {
+  const rows = [{
+    label: "Degré",
+    value: bar => bar.degree
+  }, {
+    label: "Accord",
+    value: bar => bar.chord + " (" + bar.key + ")"
+  }, {
+    label: "Note repère",
+    value: bar => bar.home
+  }];
+  return /*#__PURE__*/React.createElement("section", {
+    "aria-labelledby": titleId,
     style: {
-      marginTop: 12
+      margin: "0 0 16px",
+      padding: "14px",
+      background: "#fff",
+      border: "1px solid #d8d0c0",
+      borderRadius: 12
     }
-  }, /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("h2", {
+    id: titleId,
     style: {
-      fontSize: 10,
-      fontFamily: "monospace",
-      textTransform: "uppercase",
-      letterSpacing: "0.1em",
-      color: "#8a7f70",
-      marginBottom: 8
+      fontFamily: "Georgia,serif",
+      fontSize: 18,
+      color: "#2a2520",
+      marginBottom: 5
     }
-  }, "Structure 12 mesures"), /*#__PURE__*/React.createElement("div", {
+  }, "Blues 12 mesures · 4 temps par mesure"), /*#__PURE__*/React.createElement("p", {
     style: {
-      display: "grid",
-      gridTemplateColumns: "repeat(4,1fr)",
-      gap: 5
+      fontSize: 12,
+      color: "#6a6060",
+      marginBottom: 10,
+      lineHeight: 1.6
     }
-  }, bars.map(b => {
-    const c = cols[b.r];
-    return /*#__PURE__*/React.createElement("div", {
-      key: b.n,
+  }, "En Sol avec un harmonica en Do, en 2e position. Fais défiler le tableau horizontalement sur mobile."), /*#__PURE__*/React.createElement("div", {
+    style: {
+      overflowX: "auto",
+      marginBottom: 9
+    }
+  }, /*#__PURE__*/React.createElement("table", {
+    className: "blues-table",
+    "aria-label": "Grille du blues en Sol sur douze mesures"
+  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
+    scope: "col"
+  }, "Mesure"), BLUES_12_BARS.map(bar => /*#__PURE__*/React.createElement("th", {
+    key: bar.n,
+    scope: "col"
+  }, bar.n)))), /*#__PURE__*/React.createElement("tbody", null, rows.map(row => /*#__PURE__*/React.createElement("tr", {
+    key: row.label
+  }, /*#__PURE__*/React.createElement("th", {
+    scope: "row"
+  }, row.label), BLUES_12_BARS.map(bar => {
+    const color = colors[bar.degree];
+    return /*#__PURE__*/React.createElement("td", {
+      key: bar.n,
       style: {
-        background: c.bg,
-        border: "1.5px solid " + c.border,
-        borderRadius: 6,
-        padding: "6px 8px",
-        textAlign: "center"
+        background: color + "12",
+        color: color,
+        fontWeight: 700
       }
-    }, /*#__PURE__*/React.createElement("div", {
-      style: {
-        fontSize: 9,
-        color: c.text,
-        fontFamily: "monospace"
-      }
-    }, "Mesure ", b.n), /*#__PURE__*/React.createElement("div", {
-      style: {
-        fontSize: 16,
-        fontWeight: 700,
-        color: c.text
-      }
-    }, b.r), /*#__PURE__*/React.createElement("div", {
-      style: {
-        fontSize: 12,
-        fontWeight: 700,
-        color: "#2a2520"
-      }
-    }, b.chord), /*#__PURE__*/React.createElement("div", {
-      style: {
-        fontSize: 9,
-        color: "#8a7f70"
-      }
-    }, b.sub));
-  })));
+    }, row.value(bar));
+  })))))), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontSize: 11,
+      color: "#6a6060",
+      lineHeight: 1.6
+    }
+  }, "I = tonique · IV = sous-dominante · V = dominante. La mesure 12 est un turnaround ; pour terminer le morceau, tu peux rester sur Sol (I)."));
 }
 function ThreeRhythmsSchema() {
   const drCol = {
@@ -4577,12 +5311,21 @@ const RIFFS_KEY = "hm-damien-riffs-v1";
 const OVERRIDES_KEY = "hm-damien-overrides-v1";
 const allExoIds = PHASES.flatMap(p => p.exercises.map(e => e.id));
 const totalExos = allExoIds.length;
+function accordionKeyDown(event, toggle) {
+  if (event.target !== event.currentTarget) return;
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    toggle();
+  }
+}
 function StatusBtn({
   status,
   onChange
 }) {
   const s = STATUS[status];
   return /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    "aria-label": "Statut actuel : " + s.label + ". Cliquer pour changer.",
     onClick: onChange,
     style: {
       display: "flex",
@@ -4682,6 +5425,11 @@ function ExoCard({
       background: "#fff"
     }
   }, /*#__PURE__*/React.createElement("div", {
+    role: "button",
+    tabIndex: 0,
+    "aria-expanded": open,
+    "aria-label": (open ? "Fermer " : "Ouvrir ") + exo.title,
+    onKeyDown: e => accordionKeyDown(e, () => setOpen(o => !o)),
     onClick: () => setOpen(o => !o),
     style: {
       display: "flex",
@@ -4760,8 +5508,11 @@ function ExoCard({
       marginBottom: 12,
       flexWrap: "wrap"
     }
-  }, STATUS.map((s, i) => /*#__PURE__*/React.createElement("div", {
+  }, STATUS.map((s, i) => /*#__PURE__*/React.createElement("button", {
     key: i,
+    type: "button",
+    "aria-pressed": (progress.status ?? 0) === i,
+    "aria-label": "Définir le statut : " + s.label,
     onClick: () => onStatusChange(i),
     style: {
       display: "flex",
@@ -4888,6 +5639,11 @@ function PhaseBlock({
       marginBottom: 14
     }
   }, /*#__PURE__*/React.createElement("div", {
+    role: "button",
+    tabIndex: 0,
+    "aria-expanded": open,
+    "aria-label": (open ? "Fermer la phase " : "Ouvrir la phase ") + phase.num + " : " + phase.title,
+    onKeyDown: e => accordionKeyDown(e, () => setOpen(o => !o)),
     onClick: () => setOpen(o => !o),
     style: {
       display: "flex",
@@ -5381,6 +6137,11 @@ function SongCard({
       marginBottom: 14
     }
   }, /*#__PURE__*/React.createElement("div", {
+    role: "button",
+    tabIndex: 0,
+    "aria-expanded": open,
+    "aria-label": (open ? "Fermer " : "Ouvrir ") + song.title,
+    onKeyDown: e => accordionKeyDown(e, () => setOpen(o => !o)),
     onClick: () => setOpen(o => !o),
     style: {
       padding: "18px 20px",
@@ -5611,11 +6372,16 @@ function SongCard({
       cur = progress.status ?? 0,
       reached = cur > i,
       active = cur === i;
-    return /*#__PURE__*/React.createElement("div", {
+    return /*#__PURE__*/React.createElement("button", {
       key: i,
+      type: "button",
+      "aria-pressed": cur === i,
+      "aria-label": "Niveau " + (i + 1) + " : " + crit,
       onClick: () => onStatusChange(i),
       style: {
         display: "flex",
+        width: "100%",
+        textAlign: "left",
         alignItems: "flex-start",
         gap: 10,
         padding: "9px 12px",
@@ -5699,14 +6465,16 @@ function SongCard({
       color: "#7a40a0",
       fontWeight: 700
     }
-  }, "↓' bend"), /*#__PURE__*/React.createElement("span", {
+  }, "↓' / ↑' bends · ° overbend"), /*#__PURE__*/React.createElement("span", {
     style: {
       color: "#6a6060"
     }
   }, "4 = trou 4 \xA0 1-3 = accord trous 1 a 3")), song.tabs.map((tab, i) => /*#__PURE__*/React.createElement(TabBar, {
     key: i,
     tab: tab,
-    size: "lg"
+    size: "lg",
+    audio: true,
+    defaultBpm: song.suggestedBpm || 80
   })), /*#__PURE__*/React.createElement("div", {
     style: {
       borderTop: "1px solid #ede8e0",
@@ -6199,6 +6967,11 @@ function BluesView({
       marginBottom: 14
     }
   }, /*#__PURE__*/React.createElement("div", {
+    role: "button",
+    tabIndex: 0,
+    "aria-expanded": openSection === id,
+    "aria-label": (openSection === id ? "Fermer " : "Ouvrir ") + title,
+    onKeyDown: e => accordionKeyDown(e, () => toggle(id)),
     onClick: () => toggle(id),
     style: {
       display: "flex",
@@ -6361,7 +7134,7 @@ function BluesView({
       lineHeight: 1.65
     }
   }, text)));
-  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(TwelveBarDiagram, null), /*#__PURE__*/React.createElement("div", {
     style: {
       background: "#fff",
       border: "1px solid #d8d0c0",
@@ -6497,7 +7270,7 @@ function BluesView({
       color: "#6a4a20",
       lineHeight: 1.7
     }
-  }, /*#__PURE__*/React.createElement("strong", null, "Regle d or :"), " dans un blues 12 mesures, tu entends toujours I (4 fois), IV (2 fois), I (2 fois), V (1 fois), IV (1 fois), I (2 fois). Meme structure depuis 100 ans, dans tous les styles.")), /*#__PURE__*/React.createElement(Section, {
+  }, /*#__PURE__*/React.createElement("strong", null, "Règle d'or :"), " dans un blues 12 mesures, la grille courante est I (4 fois), IV (2), I (2), V (1), IV (1), I (1), V (1). Pour une fin posée, remplace le dernier V par I.")), /*#__PURE__*/React.createElement(Section, {
     id: "notes",
     icon: "🎵",
     title: "Les notes importantes",
@@ -7892,7 +8665,7 @@ function BluesView({
       color: "#e8d8c0",
       lineHeight: 1.7
     }
-  }, /*#__PURE__*/React.createElement("strong", null, "Pour integrer un lick precis dans l app :"), " copie le texte de la tab depuis une de ces sources et colle-le ici en me le donnant. Je le transcris proprement dans le systeme de l app, avec renvoi vers le backing track ci-dessus (section jams) pour t entrainer dessus. Je ne transcris pas de licks attribues a un artiste de memoire - trop de risque d erreur. Tu peux aussi ajouter tes propres licks toi-meme via l onglet ➕ Ajouter, en choisissant \"Lick\"."), customLicks && customLicks.length > 0 && /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("strong", null, "Pour intégrer un lick précis :"), " ouvre l'onglet ➕ Ajouter, choisis « Lick », saisis sa tablature et vérifie chaque note avec la lecture synthétisée. Entraîne-toi ensuite avec le backing track ci-dessus. Pour les licks attribués à un artiste, compare toujours la transcription avec une source fiable."), customLicks && customLicks.length > 0 && /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 18
     }
@@ -9275,12 +10048,11 @@ function getEffectiveSong(song, overrides) {
     ...ov
   } : song;
 }
-function parseTab(text, lyricText) {
-  // Retourne un tableau de tabs {label, notes, lyric?}
-  const lines = text.split("\n").filter(l => l.trim());
+function parseTab(text, lyricText, errors = []) {
+  const lines = text.split("\n").map((content, index) => ({ content, index })).filter(line => line.content.trim());
   const lyricLines = (lyricText || "").split("\n");
   return lines.map((line, idx) => {
-    const tokens = line.trim().split(/\s+/);
+    const tokens = line.content.trim().split(/\s+/);
     const notes = [];
     tokens.forEach(tok => {
       if (tok === "|") {
@@ -9289,58 +10061,58 @@ function parseTab(text, lyricText) {
         });
         return;
       }
-      // duree : Nx2
+      let t = tok.replace(/’/g, "'").replace(/″/g, "''").replace(/°/g, "o");
       let beats = 1;
-      let t = tok;
-      const xm = t.match(/x(\d+)$/);
+      const xm = t.match(/x([1-9]\d*)$/);
       if (xm) {
         beats = parseInt(xm[1]);
-        t = t.replace(/x\d+$/, "");
+        t = t.replace(/x[1-9]\d*$/, "");
       }
-      // bend : apostrophes
-      let bend = 0;
-      const apos = (t.match(/'/g) || []).length;
-      if (apos > 0) {
-        bend = apos;
-        t = t.replace(/'/g, "");
-      }
-      // aspirer si commence par -
       let draw = false;
       if (t.startsWith("-")) {
         draw = true;
         t = t.slice(1);
+      } else if (t.startsWith("+")) {
+        t = t.slice(1);
       }
-      // accord si plusieurs chiffres colles (ex 123)
-      const digits = t.replace(/[^0-9]/g, "");
-      if (!digits) return;
-      let h;
-      if (digits.length > 1) {
-        h = digits.split("").map(Number);
-      } else {
-        h = parseInt(digits);
+      const over = /o$/i.test(t);
+      if (over) t = t.slice(0, -1);
+      const bend = (t.match(/'/g) || []).length;
+      t = t.replace(/'/g, "");
+      let holes;
+      if (/^\d+$/.test(t)) {
+        if (t === "10" || t.length <= 2) holes = [Number(t)];
+        else holes = t.split("").map(Number);
+      } else if (/^\d{1,2}(?:[,.-]\d{1,2})+$/.test(t)) {
+        holes = t.split(/[,.-]/).map(Number);
+      }
+      if (!holes || holes.some(hole => !Number.isInteger(hole) || hole < 1 || hole > 10)) {
+        errors.push({
+          line: line.index + 1,
+          token: tok,
+          message: "Note invalide : " + tok
+        });
+        return;
       }
       const note = {
-        h
+        h: holes.length === 1 ? holes[0] : holes
       };
-      if (bend > 0) {
-        note.d = "bd";
+      if (over) note.d = draw ? "od" : "ob";
+      else if (bend > 0) {
+        note.d = draw ? "bd" : "bb";
         note.b = bend;
-      } else if (draw) {
-        note.d = "d";
-      } else {
-        note.d = "b";
-      }
+      } else note.d = draw ? "d" : "b";
       if (beats > 1) note.beats = beats;
       notes.push(note);
     });
-    const lyric = (lyricLines[idx] || "").trim();
-    const t = {
+    const lyric = (lyricLines[line.index] || "").trim();
+    const tab = {
       label: lines.length > 1 ? "Phrase " + (idx + 1) : "Tablature",
       notes
     };
-    if (lyric) t.lyric = lyric;
-    return t;
-  }).filter(t => t.notes.length > 0);
+    if (lyric) tab.lyric = lyric;
+    return tab;
+  }).filter(tab => tab.notes.length > 0);
 }
 function SongEditor({
   customSongs,
@@ -9368,7 +10140,8 @@ function SongEditor({
   const [editId, setEditId] = useState(null);
   const [editType, setEditType] = useState(null);
   const [editIsBuiltin, setEditIsBuiltin] = useState(false);
-  const preview = tabText.trim() ? parseTab(tabText, lyricText) : [];
+  const previewErrors = [];
+  const preview = tabText.trim() ? parseTab(tabText, lyricText, previewErrors) : [];
   const setSection = (i, val) => {
     setSectionTags(prev => {
       const next = [...prev];
@@ -9398,12 +10171,14 @@ function SongEditor({
   };
   const allChansons = [...SONGS.map(s => getEffectiveSong(s, songOverrides)), ...customSongs];
   const handleSave = () => {
-    if (!title.trim() || !tabText.trim()) {
-      alert("Il faut au moins un titre et une tablature.");
+    const errors = [];
+    const parsedTabs = tabText.trim() ? parseTab(tabText, lyricText, errors) : [];
+    if (!title.trim() || !parsedTabs.length || errors.length) {
+      alert(errors.length ? errors.map(error => "Ligne " + error.line + " : " + error.message).join("\n") : "Il faut au moins un titre et une tablature valide.");
       return;
     }
     const type = editType || itemType;
-    const tabs = parseTab(tabText, lyricText).map((t, i) => sectionTags[i] ? {
+    const tabs = parsedTabs.map((t, i) => sectionTags[i] ? {
       ...t,
       section: sectionTags[i]
     } : t);
@@ -9579,7 +10354,7 @@ function SongEditor({
       display: "grid",
       gap: 6
     }
-  }, [["4", "souffler le trou 4"], ["-5", "aspirer le trou 5 (le tiret = aspirer)"], ["-3'", "aspirer trou 3 avec bend ( ' = 1 demi-ton, '' = 2)"], ["123", "accord souffle trous 1-2-3 (chiffres colles)"], ["-123", "accord aspire trous 1-2-3"], ["4x2", "tenir le trou 4 pendant 2 temps"], ["|", "barre de mesure"]].map((r, i) => /*#__PURE__*/React.createElement("div", {
+  }, [["4", "souffler le trou 4"], ["-5", "aspirer le trou 5"], ["10", "souffler le trou 10"], ["-10", "aspirer le trou 10"], ["-3'", "bend aspiré d'un demi-ton"], ["8'", "bend soufflé d'un demi-ton"], ["5o", "overblow du trou 5"], ["-7o", "overdraw du trou 7"], ["123", "accord soufflé trous 1-2-3"], ["1,2,10", "accord avec le trou 10 (virgules recommandées)"], ["4x2", "tenir le trou 4 pendant 2 temps"], ["|", "barre de mesure"]].map((r, i) => /*#__PURE__*/React.createElement("div", {
     key: i,
     style: {
       display: "flex",
@@ -9819,7 +10594,21 @@ function SongEditor({
       background: "#f8f5f0",
       outline: "none"
     }
-  })), preview.length > 0 && /*#__PURE__*/React.createElement("div", {
+  })), previewErrors.length > 0 && /*#__PURE__*/React.createElement("div", {
+    role: "alert",
+    style: {
+      padding: "10px 12px",
+      marginBottom: 12,
+      borderRadius: 8,
+      background: "#fde8ec",
+      border: "1px solid #e0a0aa",
+      color: "#8a2a3a",
+      fontSize: 12,
+      lineHeight: 1.6
+    }
+  }, previewErrors.map((error, i) => /*#__PURE__*/React.createElement("div", {
+    key: i
+  }, "Ligne ", error.line, " : ", error.message))), preview.length > 0 && /*#__PURE__*/React.createElement("div", {
     style: {
       marginBottom: 14
     }
@@ -9859,7 +10648,9 @@ function SongEditor({
     }
   }, label))), /*#__PURE__*/React.createElement(TabBar, {
     tab: tab,
-    size: "lg"
+    size: "lg",
+    audio: true,
+    defaultBpm: bpm
   })))), /*#__PURE__*/React.createElement("button", {
     onClick: handleSave,
     style: {
@@ -10130,7 +10921,8 @@ function shuffle(arr) {
   }
   return a;
 }
-function computeSession(progress) {
+function computeSession(progress, customSongs = []) {
+  const allSongs = [...SONGS, ...customSongs];
   const NIVEAU_WEIGHT = {
     debutant: 1,
     intermediaire: 2,
@@ -10177,7 +10969,7 @@ function computeSession(progress) {
     weightedSum += w * (e.status / 4);
     weightMax += w;
   });
-  SONGS.forEach(s => {
+  allSongs.forEach(s => {
     const w = NIVEAU_WEIGHT[normNiveau(s.niveau)] || 1;
     const st = progress[s.id]?.status ?? 0;
     weightedSum += w * (st / 4);
@@ -10197,9 +10989,12 @@ function computeSession(progress) {
   } else if (solidCount <= 9) {
     niveauLabel = "Intermediaire debutant";
     niveauDesc = "Techniques avancees en cours d acquisition.";
-  } else {
+  } else if (solidCount < phaseStats.length) {
     niveauLabel = "Intermediaire";
     niveauDesc = "La majorite du programme est acquise.";
+  } else {
+    niveauLabel = "Avance";
+    niveauDesc = "Toutes les phases sont solides. Continue à consolider le répertoire et l'improvisation.";
   }
 
   // Echauffement : la meilleure competence deja acquise (aleatoire parmi les ex-aequo)
@@ -10250,7 +11045,7 @@ function computeSession(progress) {
 
   // Application : un morceau adapte au niveau (aleatoire parmi les ex-aequo)
   const norm = s => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  let songPool = SONGS.filter(s => {
+  let songPool = allSongs.filter(s => {
     const n = norm(s.niveau);
     if (solidCount < 3) return n === "debutant";
     if (solidCount < 9) return n === "debutant" || n === "intermediaire";
@@ -10419,10 +11214,11 @@ function ExerciseTimer({
   }, "↺"));
 }
 function SessionGenerator({
-  progress
+  progress,
+  customSongs
 }) {
   const [session, setSession] = useState(null);
-  const generate = () => setSession(computeSession(progress));
+  const generate = () => setSession(computeSession(progress, customSongs));
   return /*#__PURE__*/React.createElement("div", {
     style: {
       background: "#fff",
@@ -11131,7 +11927,8 @@ function App() {
       minHeight: "100vh",
       fontFamily: "system-ui,sans-serif"
     }
-  }, /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("header", {
+    className: "app-header",
     style: {
       background: "#fff",
       borderBottom: "2px solid #d8d0c0",
@@ -11148,7 +11945,7 @@ function App() {
       textTransform: "uppercase",
       marginBottom: 7
     }
-  }, "Harmonica - Suivi de progression"), /*#__PURE__*/React.createElement("div", {
+  }, "Harmonica - Suivi de progression"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: "Georgia,serif",
       fontSize: 24,
@@ -11156,7 +11953,28 @@ function App() {
       color: "#2a2520",
       marginBottom: 12
     }
-  }, "Mon carnet d'exercices"), /*#__PURE__*/React.createElement("div", {
+  }, "Mon carnet d'exercices"), /*#__PURE__*/React.createElement("details", {
+    style: {
+      marginBottom: 12,
+      padding: "10px 12px",
+      background: "#f8f5f0",
+      border: "1px solid #d8d0c0",
+      borderRadius: 8,
+      fontSize: 12,
+      color: "#4a4038",
+      lineHeight: 1.6
+    }
+  }, /*#__PURE__*/React.createElement("summary", {
+    style: {
+      cursor: "pointer",
+      fontWeight: 700,
+      color: "#2a5a40"
+    }
+  }, "Avant de commencer"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 8
+    }
+  }, /*#__PURE__*/React.createElement("p", null, "Matériel : un harmonica diatonique 10 trous en Do, accordage Richter. Les tablatures et les sons supposent cet instrument."), /*#__PURE__*/React.createElement("p", null, "Commence par les phases 01 à 04. ↑ signifie souffler et ↓ aspirer. Les lectures audio sont des synthèses indicatives au rythme simplifié, pas des enregistrements de harmonica."))), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "grid",
       gridTemplateColumns: "1fr 1fr 1fr",
@@ -11164,7 +11982,7 @@ function App() {
       marginBottom: 12
     }
   }, [{
-    label: "Maitrisés",
+    label: "Maîtrisés",
     value: mastered,
     color: "#2a7a52",
     bg: "#e8f5ee"
@@ -11207,6 +12025,11 @@ function App() {
       marginBottom: 14
     }
   }, /*#__PURE__*/React.createElement("div", {
+    role: "progressbar",
+    "aria-label": "Progression des exercices",
+    "aria-valuemin": 0,
+    "aria-valuemax": 100,
+    "aria-valuenow": pct,
     style: {
       flex: 1,
       height: 6,
@@ -11236,7 +12059,9 @@ function App() {
       color: "#8a7f70",
       fontFamily: "monospace"
     }
-  }, "💾")), /*#__PURE__*/React.createElement("div", {
+  }, "💾")), /*#__PURE__*/React.createElement("nav", {
+    className: "app-tabs",
+    "aria-label": "Sections de l'application",
     style: {
       display: "flex",
       gap: 6,
@@ -11244,6 +12069,8 @@ function App() {
     }
   }, [["exercices", "🎵 Exercices"], ["morceaux", "🎸 Morceaux"], ["ajouter", "➕ Ajouter"], ["blues", "🎶 Blues"], ["bend", "🎯 Bends"], ["lexique", "📖 Lexique"]].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
     key: k,
+    type: "button",
+    "aria-pressed": tab === k,
     onClick: () => setTab(k),
     style: {
       padding: "7px 14px",
@@ -11266,7 +12093,8 @@ function App() {
     onCreate: createNewFile,
     bundle: buildBundle(),
     onRestore: handleRestore
-  }), /*#__PURE__*/React.createElement(SimpleMetronome, null)), /*#__PURE__*/React.createElement("div", {
+  }), /*#__PURE__*/React.createElement(SimpleMetronome, null)), /*#__PURE__*/React.createElement("main", {
+    className: "app-main",
     style: {
       maxWidth: 720,
       margin: "0 auto",
@@ -11298,7 +12126,8 @@ function App() {
     onStatusChange: handleStatus,
     onNoteChange: handleNote
   }) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(SessionGenerator, {
-    progress: progress
+    progress: progress,
+    customSongs: customSongs
   }), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
