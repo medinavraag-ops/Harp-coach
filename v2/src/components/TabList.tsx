@@ -1,5 +1,5 @@
 import type { Tab } from '../types'
-import { formatNote, noteDescription } from '../lib/tabs'
+import { formatNote, noteDescription, noteTone } from '../lib/tabs'
 
 export function TabList({ tabs }: { tabs: Tab[] }) {
   if (tabs.length === 0) {
@@ -8,6 +8,15 @@ export function TabList({ tabs }: { tabs: Tab[] }) {
 
   return (
     <div className="tab-list">
+      <div className="tab-legend" aria-label="Légende des tablatures">
+        <span className="legend-blow">↑ Souffler</span>
+        <span className="legend-draw">↓ Aspirer</span>
+        <span className="legend-bend-draw">↓♭ Bend aspiré</span>
+        <span className="legend-bend-blow">↑♭ Bend soufflé</span>
+        <span className="legend-over">° Overblow / overdraw</span>
+        <span className="legend-chord">1-3 Accord</span>
+        <span className="legend-duration">² Temps long</span>
+      </div>
       {tabs.map((tab, tabIndex) => (
         <section className="tab-card" key={`${tab.label}-${tabIndex}`}>
           <div className="tab-card-header">
@@ -20,7 +29,7 @@ export function TabList({ tabs }: { tabs: Tab[] }) {
                 <span className="tab-separator" key={noteIndex} role="img" aria-label={noteDescription(note)}>|</span>
               ) : (
                 <span
-                  className={note.gliss ? 'tab-note gliss' : 'tab-note'}
+                  className={`tab-note ${noteTone(note)}${Array.isArray(note.h) && note.h.length > 1 ? ' chord' : ''}`}
                   key={noteIndex}
                   role="img"
                   aria-label={noteDescription(note)}

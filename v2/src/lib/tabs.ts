@@ -6,6 +6,74 @@ export interface TabError {
   message: string
 }
 
+export type NoteTone = 'separator' | 'gliss' | 'blow' | 'draw' | 'bend-draw' | 'bend-blow' | 'overblow' | 'overdraw'
+
+const superscriptDigits: Record<string, string> = {
+  '0': '⁰',
+  '1': '¹',
+  '2': '²',
+  '3': '³',
+  '4': '⁴',
+  '5': '⁵',
+  '6': '⁶',
+  '7': '⁷',
+  '8': '⁸',
+  '9': '⁹'
+}
+
+const normalDigits: Record<string, string> = Object.fromEntries(
+  Object.entries(superscriptDigits).map(([digit, superscript]) => [superscript, digit])
+)
+
+export function toSuperscript(value: number): string {
+  return String(value).split('').map(digit => superscriptDigits[digit] ?? digit).join('')
+}
+
+export function fromSuperscript(value: string): number {
+  const digits = [...value].map(character => normalDigits[character] ?? '').join('')
+  return Number(digits) || 1
+}
+
+export function formatHoles(holes: number | number[] | undefined): string {
+  if (!Array.isArray(holes)) return String(holes ?? '?')
+  if (holes.length === 0) return '?'
+  const consecutive = holes.length > 1 && holes.every((hole, index) => index === 0 || hole === holes[index - 1] + 1)
+  return consecutive ? `${holes[0]}-${holes[holes.length - 1]}` : holes.join('-')
+}
+
+export function noteTone(note: TabNote): NoteTone {
+  if (note.sep) return 'separator'
+  if (note.gliss) return 'gliss'
+  if (note.d === 'd') return 'draw'
+  if (note.d === 'bd') return 'bend-draw'
+  if (note.d === 'bb') return 'bend-blow'
+  if (note.d === 'ob') return 'overblow'
+  if (note.d === 'od') return 'overdraw'
+  return 'blow'
+}
+
+function parseHoles(value: string): number[] | undefined {
+  if (/^\d+$/.test(value)) {
+    return value === '10' || value.length <= 2
+      ? [Number(value)]
+      : value.split('').map(Number)
+  }
+
+  const range = value.match(/^(\d{1,2})-(\d{1,2})$/)
+  if (range) {
+    const start = Number(range[1])
+    const end = Number(range[2])
+    if (start < end && start >= 1 && end <= 10) {
+      return Array.from({ length: end - start + 1 }, (_, index) => start + index)
+    }
+  }
+
+  if (/^\d{1,2}(?:[,.-]\d{1,2})+$/.test(value)) {
+    return value.split(/[,.-]/).map(Number)
+  }
+  return undefined
+}
+
 export function parseTab(text: string, lyricText = ''): { tabs: Tab[]; errors: TabError[] } {
   const lines = text.split('\n')
     .map((content, index) => ({ content, index }))
@@ -25,12 +93,26 @@ export function parseTab(text: string, lyricText = ''): { tabs: Tab[]; errors: T
         continue
       }
 
-      let value = token.replace(/’/g, "'").replace(/″/g, "''").replace(/°/g, 'o').replace(/−/g, '-')
+      let value = token
+        .replace(/↑/g, '+')
+        .replace(/↓/g, '-')
+        .replace(/♭/g, "'")
+        .replace(/’/g, "'")
+        .replace(/″/g, "''")
+        .replace(/°/g, 'o')
+        .replace(/−/g, '-')
+
       let beats = 1
-      const repeat = value.match(/x([1-9]\d*)$/)
-      if (repeat) {
-        beats = Number(repeat[1])
-        value = value.replace(/x[1-9]\d*$/, '')
+      const superscript = value.match(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+$/)
+      if (superscript) {
+        beats = fromSuperscript(superscript[0])
+        value = value.slice(0, -superscript[0].length)
+      } else {
+        const repeat = value.match(/x([1-9]\d*)$/)
+        if (repeat) {
+          beats = Number(repeat[1])
+          value = value.replace(/x[1-9]\d*$/, '')
+        }
       }
 
       let draw = false
@@ -46,15 +128,7 @@ export function parseTab(text: string, lyricText = ''): { tabs: Tab[]; errors: T
       const bend = (value.match(/'/g) || []).length
       value = value.replace(/'/g, '')
 
-      let holes: number[] | undefined
-      if (/^\d+$/.test(value)) {
-        holes = value === '10' || value.length <= 2
-          ? [Number(value)]
-          : value.split('').map(Number)
-      } else if (/^\d{1,2}(?:[,.-]\d{1,2})+$/.test(value)) {
-        holes = value.split(/[,.-]/).map(Number)
-      }
-
+      const holes = parseHoles(value)
       if (!holes || holes.some(hole => !Number.isInteger(hole) || hole < 1 || hole > 10)) {
         errors.push({ line: line.index + 1, token, message: `Note invalide : ${token}` })
         continue
@@ -86,12 +160,12 @@ export function parseTab(text: string, lyricText = ''): { tabs: Tab[]; errors: T
 export function formatNote(note: TabNote): string {
   if (note.sep) return '|'
   if (note.gliss) return '↝'
-  const holes = Array.isArray(note.h) ? note.h.join('-') : String(note.h ?? '?')
-  const prefix = note.d === 'd' || note.d === 'bd' || note.d === 'od' ? '−' : ''
-  const suffix = note.d === 'bd' || note.d === 'bb'
-    ? "'".repeat(note.b ?? 1)
-    : note.d === 'ob' || note.d === 'od' ? 'o' : ''
-  return `${prefix}${holes}${suffix}${note.beats && note.beats > 1 ? `×${note.beats}` : ''}`
+  const arrow = note.d === 'd' || note.d === 'bd' || note.d === 'od' ? '↓' : '↑'
+  const technique = note.d === 'bd' || note.d === 'bb'
+    ? '♭'.repeat(note.b ?? 1)
+    : note.d === 'ob' || note.d === 'od' ? '°' : ''
+  const beats = note.beats && note.beats > 1 ? toSuperscript(note.beats) : ''
+  return `${arrow}${formatHoles(note.h)}${technique}${beats}`
 }
 
 export function noteToInput(note: TabNote): string {
@@ -135,5 +209,8 @@ export function noteDescription(note: TabNote): string {
     ob: 'overblow',
     od: 'overdraw'
   }
-  return `${directions[note.d ?? 'b']} · trou ${holes}${note.b ? ` · ${note.b} demi-ton${note.b > 1 ? 's' : ''}` : ''}`
+  const chord = Array.isArray(note.h) && note.h.length > 1 ? 'accord · ' : ''
+  const bend = note.b ? ` · ${note.b} demi-ton${note.b > 1 ? 's' : ''}` : ''
+  const beats = note.beats && note.beats > 1 ? ` · ${note.beats} temps` : ''
+  return `${directions[note.d ?? 'b']} · ${chord}trou ${holes}${bend}${beats}`
 }
