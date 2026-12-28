@@ -32,7 +32,7 @@ describe('rendu des écrans', () => {
 
   it('affiche les chansons intégrées et personnelles', () => {
     const html = renderToString(
-      <SongsView data={data} selectedId={null} onSelect={noop} onStatusChange={noop} onAddSong={noop} onDeleteSong={noop} />
+      <SongsView data={data} selectedId={null} onSelect={noop} onStatusChange={noop} onAddSong={noop} onUpdateSong={noop} onDeleteSong={noop} />
     )
     expect(html).toContain('Mannish Boy')
     expect(html).toContain('Mon morceau')

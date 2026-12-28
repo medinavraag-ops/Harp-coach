@@ -3102,3 +3102,177 @@ p {
     font-size: 8px;
   }
 }
+
+.song-head-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(250px, 0.75fr);
+  gap: 14px;
+  align-items: stretch;
+  margin: 18px 0 20px;
+}
+
+.song-head-tools > .tool-card {
+  min-width: 0;
+  margin: 0;
+}
+
+.metronome-compact {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px;
+}
+
+.compact-metronome-header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.compact-metronome-header > strong {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--forest);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.compact-metronome-header .beat-lights {
+  flex-shrink: 0;
+  min-height: 24px;
+  margin: 0;
+}
+
+.compact-metronome-controls {
+  display: grid;
+  grid-template-columns: auto auto minmax(74px, 1fr) auto auto;
+  gap: 7px;
+  align-items: center;
+}
+
+.compact-metronome-controls .button {
+  min-height: 40px;
+  padding: 8px 10px;
+}
+
+.compact-metronome-controls .compact-play {
+  width: 42px;
+  padding: 8px 0;
+}
+
+.compact-tempo {
+  display: flex;
+  gap: 5px;
+  align-items: baseline;
+  justify-content: center;
+  color: var(--forest);
+}
+
+.compact-tempo > strong {
+  font-family: ui-monospace, monospace;
+  font-size: 30px;
+  letter-spacing: -0.05em;
+}
+
+.compact-tempo > span {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.compact-metronome-controls > select {
+  min-height: 40px;
+  max-width: 92px;
+  padding: 6px;
+  color: var(--forest);
+  background: var(--paper);
+  border: 1px solid #cfd6ce;
+  border-radius: 9px;
+  font-size: 10px;
+}
+
+.compact-metronome-range {
+  width: 100%;
+  margin: 14px 0 0;
+  accent-color: var(--orange);
+}
+
+.song-links-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 18px;
+}
+
+.song-links-panel h3 {
+  margin: 0;
+  color: var(--forest);
+  font-size: 17px;
+}
+
+.song-links-panel p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.song-links-panel .button {
+  width: 100%;
+}
+
+.song-links-panel .text-link {
+  margin-top: 0;
+}
+
+.youtube-button {
+  color: white;
+  background: #c4302b;
+  border-color: #c4302b;
+}
+
+.youtube-button:hover {
+  background: #a3231f;
+}
+
+#song-editor {
+  scroll-margin-top: 100px;
+}
+
+@media (max-width: 900px) {
+  .song-head-tools {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .compact-metronome-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .compact-metronome-header .beat-lights {
+    align-self: center;
+  }
+
+  .compact-metronome-controls {
+    grid-template-columns: auto auto minmax(64px, 1fr) auto;
+  }
+
+  .compact-metronome-controls > select {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: none;
+  }
+}
+
+@media print {
+  .song-head-tools {
+    display: none !important;
+  }
+}

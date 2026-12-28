@@ -1,11 +1,24 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 
-export function Metronome() {
-  const [bpm, setBpm] = useState(80)
+interface MetronomeProps {
+  initialBpm?: number
+  onBpmChange?: (bpm: number) => void
+  compact?: boolean
+  title?: string
+}
+
+function clampBpm(value: number): number {
+  if (!Number.isFinite(value)) return 80
+  return Math.min(240, Math.max(30, Math.round(value)))
+}
+
+export function Metronome({ initialBpm = 80, onBpmChange, compact = false, title = 'Métronome' }: MetronomeProps) {
+  const [bpm, setBpm] = useState(() => clampBpm(initialBpm))
   const [beats, setBeats] = useState(4)
   const [playing, setPlaying] = useState(false)
   const [currentBeat, setCurrentBeat] = useState(-1)
   const [error, setError] = useState('')
+  const tempoId = useId()
   const contextRef = useRef<AudioContext | null>(null)
   const timerRef = useRef<number | null>(null)
   const uiTimersRef = useRef<number[]>([])
@@ -17,6 +30,12 @@ export function Metronome() {
 
   useEffect(() => { bpmRef.current = bpm }, [bpm])
   useEffect(() => { beatsRef.current = beats }, [beats])
+
+  const changeBpm = (value: number) => {
+    const next = clampBpm(value)
+    setBpm(next)
+    onBpmChange?.(next)
+  }
 
   const clearTimers = useCallback(() => {
     if (timerRef.current !== null) window.clearInterval(timerRef.current)
@@ -53,6 +72,7 @@ export function Metronome() {
   }
 
   const start = async () => {
+    if (playingRef.current) return
     setError('')
     try {
       if (!window.AudioContext) throw new Error('Le métronome audio n’est pas pris en charge par ce navigateur.')
@@ -73,6 +93,7 @@ export function Metronome() {
           const delay = Math.max(0, (time - context.currentTime) * 1000)
           const uiTimer = window.setTimeout(() => {
             if (playingRef.current) setCurrentBeat(beat)
+            uiTimersRef.current = uiTimersRef.current.filter(timer => timer !== uiTimer)
           }, delay)
           uiTimersRef.current.push(uiTimer)
           nextNoteRef.current += 60 / bpmRef.current
@@ -88,40 +109,63 @@ export function Metronome() {
     }
   }
 
+  const beatLights = (
+    <div className="beat-lights" aria-label={playing ? `Temps ${currentBeat + 1} sur ${beats}` : 'Métronome arrêté'}>
+      {Array.from({ length: beats }, (_, index) => (
+        <span key={index} className={currentBeat === index ? 'beat-light active' : 'beat-light'} />
+      ))}
+    </div>
+  )
+
+  if (compact) {
+    return (
+      <section className="tool-card metronome-card metronome-compact" aria-label={title}>
+        <div className="compact-metronome-header"><strong>{title}</strong>{beatLights}</div>
+        <div className="compact-metronome-controls">
+          <button
+            type="button"
+            className={playing ? 'button stop compact-play' : 'button primary compact-play'}
+            aria-label={playing ? 'Arrêter le métronome' : 'Démarrer le métronome'}
+            onClick={playing ? stop : start}
+          >
+            {playing ? '■' : '▶'}
+          </button>
+          <button type="button" className="button secondary" onClick={() => changeBpm(bpm - 5)} aria-label="Diminuer le tempo de 5 BPM">−5</button>
+          <div className="compact-tempo"><strong>{bpm}</strong><span>BPM</span></div>
+          <button type="button" className="button secondary" onClick={() => changeBpm(bpm + 5)} aria-label="Augmenter le tempo de 5 BPM">+5</button>
+          <select value={beats} onChange={event => setBeats(Number(event.target.value))} disabled={playing} aria-label="Temps par mesure">
+            {[2, 3, 4, 5, 6, 7].map(value => <option key={value} value={value}>{value} temps</option>)}
+          </select>
+        </div>
+        <input
+          className="compact-metronome-range"
+          aria-label={`Tempo en BPM pour ${title}`}
+          type="range"
+          min="30"
+          max="240"
+          step="1"
+          value={bpm}
+          onChange={event => changeBpm(Number(event.target.value))}
+        />
+        {error && <p className="form-error" role="alert">{error}</p>}
+      </section>
+    )
+  }
+
   return (
     <section className="tool-card metronome-card">
       <div className="section-heading">
-        <div>
-          <span className="eyebrow">Rythme</span>
-          <h3>Métronome</h3>
-        </div>
+        <div><span className="eyebrow">Rythme</span><h3>{title}</h3></div>
         <span className="tool-icon" aria-hidden="true">♩</span>
       </div>
-      <div className="beat-lights" aria-label={playing ? `Temps ${currentBeat + 1} sur ${beats}` : 'Métronome arrêté'}>
-        {Array.from({ length: beats }, (_, index) => (
-          <span key={index} className={currentBeat === index ? 'beat-light active' : 'beat-light'} />
-        ))}
-      </div>
-      <div className="tempo-display">
-        <strong>{bpm}</strong>
-        <span>BPM</span>
-      </div>
-      <label className="range-label" htmlFor="tempo">Tempo</label>
-      <input
-        id="tempo"
-        type="range"
-        min="30"
-        max="240"
-        step="1"
-        value={bpm}
-        onChange={event => setBpm(Number(event.target.value))}
-      />
+      {beatLights}
+      <div className="tempo-display"><strong>{bpm}</strong><span>BPM</span></div>
+      <label className="range-label" htmlFor={tempoId}>Tempo</label>
+      <input id={tempoId} type="range" min="30" max="240" step="1" value={bpm} onChange={event => changeBpm(Number(event.target.value))} />
       <div className="metronome-controls">
-        <button type="button" className="button secondary" onClick={() => setBpm(value => Math.max(30, value - 5))}>− 5</button>
-        <button type="button" className={playing ? 'button stop' : 'button primary'} onClick={playing ? stop : start}>
-          {playing ? 'Arrêter' : 'Démarrer'}
-        </button>
-        <button type="button" className="button secondary" onClick={() => setBpm(value => Math.min(240, value + 5))}>+ 5</button>
+        <button type="button" className="button secondary" onClick={() => changeBpm(bpm - 5)}>− 5</button>
+        <button type="button" className={playing ? 'button stop' : 'button primary'} onClick={playing ? stop : start}>{playing ? 'Arrêter' : 'Démarrer'}</button>
+        <button type="button" className="button secondary" onClick={() => changeBpm(bpm + 5)}>+ 5</button>
       </div>
       <label className="field compact-field">
         <span>Temps par mesure</span>

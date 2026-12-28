@@ -20,8 +20,12 @@ export function parseTab(text: string, lyricText = ''): { tabs: Tab[]; errors: T
         notes.push({ sep: true })
         continue
       }
+      if (token === '~') {
+        notes.push({ gliss: true })
+        continue
+      }
 
-      let value = token.replace(/’/g, "'").replace(/″/g, "''").replace(/°/g, 'o')
+      let value = token.replace(/’/g, "'").replace(/″/g, "''").replace(/°/g, 'o').replace(/−/g, '-')
       let beats = 1
       const repeat = value.match(/x([1-9]\d*)$/)
       if (repeat) {
@@ -88,6 +92,35 @@ export function formatNote(note: TabNote): string {
     ? "'".repeat(note.b ?? 1)
     : note.d === 'ob' || note.d === 'od' ? 'o' : ''
   return `${prefix}${holes}${suffix}${note.beats && note.beats > 1 ? `×${note.beats}` : ''}`
+}
+
+export function noteToInput(note: TabNote): string {
+  if (note.sep) return '|'
+  if (note.gliss) return '~'
+  const holes = Array.isArray(note.h) ? note.h.join(',') : String(note.h ?? '?')
+  const prefix = note.d === 'd' || note.d === 'bd' || note.d === 'od' ? '-' : ''
+  const suffix = note.d === 'bd' || note.d === 'bb'
+    ? "'".repeat(note.b ?? 1)
+    : note.d === 'ob' || note.d === 'od' ? 'o' : ''
+  const beats = note.beats && note.beats > 1 ? `x${note.beats}` : ''
+  return `${prefix}${holes}${suffix}${beats}`
+}
+
+export function tabsToText(tabs: Tab[]): string {
+  return tabs.map(tab => tab.notes.map(noteToInput).join(' ')).join('\n')
+}
+
+export function tabsToLyrics(tabs: Tab[]): string {
+  return tabs.map(tab => tab.lyric ?? '').join('\n')
+}
+
+export function mergeTabs(original: Tab[], parsed: Tab[]): Tab[] {
+  return parsed.map((tab, index) => ({
+    ...original[index],
+    ...tab,
+    label: original[index]?.label ?? tab.label,
+    lyric: tab.lyric
+  }))
 }
 
 export function noteDescription(note: TabNote): string {
