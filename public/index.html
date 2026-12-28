@@ -17,8 +17,6 @@
   .blues-table { border-collapse: collapse; table-layout: fixed; width: 100%; min-width: 0; font-size: 10px; }
   .blues-table td { padding: 4px; border: 1px solid #d8d0c0; text-align: center; vertical-align: top; overflow-wrap: anywhere; }
   .blues-diagram { break-inside: avoid; page-break-inside: avoid; }
-  .audio-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .audio-controls button { min-height: 36px; }
   #print-export { display: none; }
   @media (max-width: 600px) {
     .app-header { padding: 16px 14px 12px !important; }
@@ -398,7 +396,7 @@ const PHASES = [{
           }
         ],
         sourceUrl: "https://www.learntheharmonica.com/free-kids-harmonica-tabs/frere-jacques",
-        lyric: "Frère Jacques · Frère Jacques"
+        lyric: "Frère Jacques\nFrère Jacques"
       },
       {
         label: "Dormez-vous (×2)",
@@ -432,7 +430,7 @@ const PHASES = [{
           }
         ],
         sourceUrl: "https://www.learntheharmonica.com/free-kids-harmonica-tabs/frere-jacques",
-        lyric: "Dormez-vous · Dormez-vous"
+        lyric: "Dormez-vous\nDormez-vous"
       },
       {
         label: "Sonnez les matines (×2)",
@@ -490,7 +488,7 @@ const PHASES = [{
           }
         ],
         sourceUrl: "https://www.learntheharmonica.com/free-kids-harmonica-tabs/frere-jacques",
-        lyric: "Sonnez les matines · Sonnez les matines"
+        lyric: "Sonnez les matines\nSonnez les matines"
       },
       {
         label: "Ding, dang, dong (×2)",
@@ -524,7 +522,7 @@ const PHASES = [{
           }
         ],
         sourceUrl: "https://www.learntheharmonica.com/free-kids-harmonica-tabs/frere-jacques",
-        lyric: "Ding, dang, dong · Ding, dang, dong"
+        lyric: "Ding, dang, dong\nDing, dang, dong"
       }
     ]
   }, {
@@ -2052,6 +2050,7 @@ const SONGS = [{
   tips: "Accentuer les notes longues. Jouer avec conviction  -  cette chanson doit sonner joyeux et puissant. Essayer d'ajouter le cup wah sur les notes tenues.",
   tabs: [{
     label: "Phrase 1 - Oh when the saints",
+    lyric: "Oh when the saints",
     notes: [{
       h: 4,
       d: 'b'
@@ -2068,6 +2067,7 @@ const SONGS = [{
     hint: "4 5 -5 6"
   }, {
     label: "Phrase 2 - go marching in",
+    lyric: "Go marching in",
     notes: [{
       h: 4,
       d: 'b'
@@ -2084,6 +2084,7 @@ const SONGS = [{
     hint: "4 5 -5 6"
   }, {
     label: "Phrase 3 - Oh when the saints go marching in",
+    lyric: "Oh when the saints go marching in",
     notes: [{
       h: 4,
       d: 'b'
@@ -2112,6 +2113,7 @@ const SONGS = [{
     hint: "4 5 -5 6 5 4 5 -4"
   }, {
     label: "Phrase 4 - Oh Lord I want to be in that number",
+    lyric: "Oh Lord, I want to be in that number",
     notes: [{
       h: 5,
       d: 'b'
@@ -2146,6 +2148,7 @@ const SONGS = [{
     hint: "5 5 -4 4 4 5 6 6 6 -5"
   }, {
     label: "Phrase 5 - when the saints go marching in",
+    lyric: "When the saints go marching in",
     notes: [{
       h: 5,
       d: 'b'
@@ -2192,6 +2195,7 @@ const SONGS = [{
   tips: "Attention aux deux Ré (draw 4) consécutifs dans le couplet  -  ne pas se perdre. Marquer le tempo avec le pied avant de commencer.",
   tabs: [{
     label: "Couplet  -  Oh I come from Alabama",
+    lyric: "Oh, I come from Alabama\nWith my banjo on my knee",
     notes: [{
       h: 4,
       d: 'b'
@@ -2246,6 +2250,7 @@ const SONGS = [{
     hint: "Do Re Mi Fa | Sol Fa Mi Re(long) | Do Do Re Mi | Fa Sol(long)"
   }, {
     label: "Refrain  -  Oh! Susanna",
+    lyric: "Oh, Susanna\nOh, don’t you cry for me",
     notes: [{
       h: 6,
       d: 'b'
@@ -2736,6 +2741,7 @@ const SONGS = [{
   tips: "C est une valse (3 temps). Tiens les notes longues vraiment longues. Joue en legato : ne coupe jamais le souffle entre les notes, glisse d un trou a l autre. L emotion vient de la lenteur, pas de la vitesse.",
   tabs: [{
     label: "Phrase 1 - A-ma-zing grace",
+    lyric: "Amazing grace",
     notes: [{
       h: 4,
       d: "b"
@@ -2772,6 +2778,7 @@ const SONGS = [{
     hint: "4 -5 -6 6 -5 -6 | 6 -5 4 4 (- = aspirer, sinon souffler)"
   }, {
     label: "Phrase 2 - how sweet the sound",
+    lyric: "How sweet the sound",
     notes: [{
       h: 4,
       d: "b"
@@ -2805,6 +2812,7 @@ const SONGS = [{
     hint: "4 -5 -6 6 -5 -6 | -6 7 7"
   }, {
     label: "Phrase 3 - that saved a wretch like me",
+    lyric: "That saved a wretch like me",
     notes: [{
       h: 6,
       d: "d"
@@ -2832,6 +2840,7 @@ const SONGS = [{
     hint: "-6 7 7 | -6 6 -5 -6"
   }, {
     label: "Phrase 4 - I once was lost",
+    lyric: "I once was lost, but now am found\nWas blind, but now I see",
     notes: [{
       h: 6,
       d: "b"
@@ -3209,6 +3218,7 @@ const SONGS = [{
   tips: "⚠ Cette tablature va jusqu au trou 8 (aspire) - registre haut, plus delicat que les trous 4-6 habituels. Travaille d abord les phrases qui restent en 4-6, puis ajoute les trous 7-8. Joue lentement et sombre.",
   tabs: [{
     label: "Phrase 1",
+    lyric: "There is a house in New Orleans",
     notes: [{
       h: 4,
       d: "b"
@@ -3237,6 +3247,7 @@ const SONGS = [{
     hint: "4 (4) 5 (5) (6) 6 (4) (4)"
   }, {
     label: "Phrase 2 - monte vers les aigus",
+    lyric: "They call the Rising Sun",
     notes: [{
       h: 8,
       d: "d"
@@ -3259,6 +3270,7 @@ const SONGS = [{
     hint: "(8) (8) 7 7 6 (6) - attention registre haut"
   }, {
     label: "Phrase 3",
+    lyric: "And it’s been the ruin of many a poor boy",
     notes: [{
       h: 8,
       d: "d"
@@ -3280,6 +3292,7 @@ const SONGS = [{
     hint: "(8) (8) (8) 5 (5)"
   }, {
     label: "Phrase 4",
+    lyric: "And God, I know I’m one",
     notes: [{
       h: 6,
       d: "d"
@@ -4434,189 +4447,6 @@ function tabNoteLabel(note) {
   };
   return (directions[note.d] || "note") + " · trou " + holes + (note.b ? " · " + note.b + " demi-ton(s)" : "");
 }
-function getTabAudioEvents(tab) {
-  const events = [];
-  let beat = 0;
-  tab.notes.forEach(note => {
-    if (note.sep || note.gliss) return;
-    const duration = note.beats || 1;
-    const midins = tabNoteMidins(note);
-    if (midins.length && midins.every(midi => Number.isInteger(midi))) events.push({
-      midins,
-      start: beat,
-      duration
-    });
-    beat += duration;
-  });
-  return {
-    events,
-    totalBeats: beat
-  };
-}
-let activeTabAudioStop = null;
-function TabAudioPlayer({
-  tab,
-  defaultBpm = 80
-}) {
-  const [bpm, setBpm] = useState(defaultBpm);
-  const [playing, setPlaying] = useState(null);
-  const [error, setError] = useState("");
-  const ctxRef = useRef(null);
-  const timerRef = useRef(null);
-  const stop = useCallback(() => {
-    clearTimeout(timerRef.current);
-    if (ctxRef.current) {
-      ctxRef.current.close();
-      ctxRef.current = null;
-    }
-    if (activeTabAudioStop === stop) activeTabAudioStop = null;
-    setPlaying(null);
-  }, []);
-  useEffect(() => () => {
-    clearTimeout(timerRef.current);
-    if (ctxRef.current) ctxRef.current.close();
-    if (activeTabAudioStop === stop) activeTabAudioStop = null;
-  }, [stop]);
-  const play = async rate => {
-    if (activeTabAudioStop) activeTabAudioStop();
-    stop();
-    setError("");
-    const audio = getTabAudioEvents(tab);
-    if (!audio.events.length) {
-      setError("Aucune note jouable dans cette tablature.");
-      return;
-    }
-    try {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) {
-        setError("La lecture audio n'est pas supportée par ce navigateur.");
-        return;
-      }
-      const ctx = new AudioContextClass();
-      ctxRef.current = ctx;
-      if (ctx.state === "suspended") await ctx.resume();
-      const master = ctx.createGain();
-      const filter = ctx.createBiquadFilter();
-      master.gain.value = 0.25;
-      filter.type = "lowpass";
-      filter.frequency.value = 3200;
-      filter.connect(master);
-      master.connect(ctx.destination);
-      const beat = 60 / (bpm * rate);
-      const start = ctx.currentTime + 0.06;
-      audio.events.forEach(event => event.midins.forEach(midi => {
-        const frequency = 440 * Math.pow(2, (midi - 69) / 12);
-        const time = start + event.start * beat;
-        const duration = Math.max(0.08, event.duration * beat * 0.88);
-        [1, 2, 3].forEach((harmonic, index) => {
-          const oscillator = ctx.createOscillator();
-          const gain = ctx.createGain();
-          oscillator.type = index === 0 ? "sawtooth" : "sine";
-          oscillator.frequency.value = frequency * harmonic;
-          gain.gain.setValueAtTime(0.0001, time);
-          gain.gain.exponentialRampToValueAtTime(0.18 / harmonic, time + 0.018);
-          gain.gain.setValueAtTime(0.18 / harmonic, time + Math.max(0.02, duration - 0.05));
-          gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
-          oscillator.connect(gain);
-          gain.connect(filter);
-          oscillator.start(time);
-          oscillator.stop(time + duration + 0.03);
-        });
-      }));
-      activeTabAudioStop = stop;
-      setPlaying(rate);
-      timerRef.current = setTimeout(stop, (audio.totalBeats * beat + 0.35) * 1000);
-    } catch (_) {
-      setError("La lecture audio a échoué. Vérifie le son et les autorisations du navigateur.");
-      stop();
-    }
-  };
-  const rates = [{
-    rate: 0.75,
-    label: "▶ Lent"
-  }, {
-    rate: 1,
-    label: "▶ Tempo"
-  }, {
-    rate: 1.25,
-    label: "▶ Rapide"
-  }];
-  return /*#__PURE__*/React.createElement("div", {
-    style: {
-      margin: "-4px 0 12px",
-      padding: "9px 10px",
-      background: "#f0f5f2",
-      border: "1px solid #c8d8ce",
-      borderRadius: 8
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 10,
-      color: "#4a6a58",
-      marginBottom: 7,
-      lineHeight: 1.5
-    }
-  }, "Sons synthétisés · harmonica en Do · rythme simplifié"), /*#__PURE__*/React.createElement("div", {
-    className: "audio-controls"
-  }, rates.map(item => /*#__PURE__*/React.createElement("button", {
-    key: item.rate,
-    type: "button",
-    onClick: () => play(item.rate),
-    "aria-pressed": playing === item.rate,
-    "aria-label": item.label.replace("▶ ", "") + " : " + (tab.label || "tablature"),
-    style: {
-      padding: "6px 10px",
-      borderRadius: 6,
-      border: "1px solid " + (playing === item.rate ? "#2a7a52" : "#a8b8ae"),
-      background: playing === item.rate ? "#d8eee0" : "#fff",
-      color: "#2a5a40",
-      cursor: "pointer",
-      fontSize: 11,
-      fontWeight: 700
-    }
-  }, item.label)), playing !== null && /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    onClick: stop,
-    style: {
-      padding: "6px 10px",
-      borderRadius: 6,
-      border: "1px solid #c85a20",
-      background: "#fff4ec",
-      color: "#a84a18",
-      cursor: "pointer",
-      fontSize: 11
-    }
-  }, "■ Stop"), /*#__PURE__*/React.createElement("label", {
-    style: {
-      display: "flex",
-      alignItems: "center",
-      gap: 5,
-      fontSize: 10,
-      color: "#4a6a58"
-    }
-  }, "BPM", /*#__PURE__*/React.createElement("input", {
-    type: "range",
-    min: 40,
-    max: 160,
-    value: bpm,
-    "aria-label": "Tempo de la synthèse pour " + (tab.label || "tablature"),
-    onChange: e => {
-      stop();
-      setBpm(Number(e.target.value));
-    },
-    style: {
-      width: 90,
-      accentColor: "#2a7a52"
-    }
-  }), bpm)), error && /*#__PURE__*/React.createElement("div", {
-    role: "alert",
-    style: {
-      color: "#a83a4a",
-      fontSize: 11,
-      marginTop: 6
-    }
-  }, error));
-}
 function TabNote({
   note,
   size = "md"
@@ -4752,9 +4582,7 @@ function TabNote({
 }
 function TabBar({
   tab,
-  size = "md",
-  audio = false,
-  defaultBpm = 80
+  size = "md"
 }) {
   const lg = size === "lg";
   const sm = size === "sm";
@@ -4832,6 +4660,8 @@ function TabBar({
       marginTop: sm ? 2 : 5,
       fontStyle: "italic",
       lineHeight: sm ? 1.25 : 1.5,
+      whiteSpace: "pre-line",
+      fontWeight: 500,
       paddingLeft: 2
     }
   }, tab.lyric), tab.hint && /*#__PURE__*/React.createElement("div", {
@@ -4855,14 +4685,10 @@ function TabBar({
       fontSize: sm ? 8 : 11,
       marginTop: sm ? 2 : 6
     }
-  }, "Source de la tablature"), audio && /*#__PURE__*/React.createElement(TabAudioPlayer, {
-    tab: tab,
-    defaultBpm: defaultBpm
-  }));
+  }, "Source de la tablature"));
 }
 function TabDisplay({
   tabs,
-  defaultBpm = 80,
   size = "md"
 }) {
   const legend = [{
@@ -4904,9 +4730,7 @@ function TabDisplay({
   }, item.symbol, " ", item.label))), tabs.map((t, i) => /*#__PURE__*/React.createElement(TabBar, {
     key: i,
     tab: t,
-    size: size,
-    audio: true,
-    defaultBpm: defaultBpm
+    size: size
   })));
 }
 function HarmonicaMap() {
@@ -6499,9 +6323,7 @@ function SongCard({
   }, "4 = trou 4 \xA0 1-3 = accord trous 1 a 3")), song.tabs.map((tab, i) => /*#__PURE__*/React.createElement(TabBar, {
     key: i,
     tab: tab,
-    size: "md",
-    audio: true,
-    defaultBpm: song.suggestedBpm || 80
+    size: "md"
   })), /*#__PURE__*/React.createElement("div", {
     style: {
       borderTop: "1px solid #ede8e0",
@@ -10677,9 +10499,7 @@ function SongEditor({
     }
   }, label))), /*#__PURE__*/React.createElement(TabBar, {
     tab: tab,
-    size: "md",
-    audio: true,
-    defaultBpm: bpm
+    size: "md"
   })))), /*#__PURE__*/React.createElement("button", {
     onClick: handleSave,
     style: {
@@ -12003,7 +11823,7 @@ function App() {
     style: {
       marginTop: 8
     }
-  }, /*#__PURE__*/React.createElement("p", null, "Matériel : un harmonica diatonique 10 trous en Do, accordage Richter. Les tablatures et les sons supposent cet instrument."), /*#__PURE__*/React.createElement("p", null, "Commence par les phases 01 à 04. ↑ signifie souffler et ↓ aspirer. Les lectures audio sont des synthèses indicatives au rythme simplifié, pas des enregistrements de harmonica."))), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("p", null, "Matériel : un harmonica diatonique 10 trous en Do, accordage Richter. Les tablatures supposent cet instrument."), /*#__PURE__*/React.createElement("p", null, "Commence par les phases 01 à 04. ↑ signifie souffler et ↓ aspirer. Les paroles apparaissent sous les tablatures lorsqu’elles sont disponibles."))), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "grid",
       gridTemplateColumns: "1fr 1fr 1fr",
