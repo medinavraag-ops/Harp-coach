@@ -17,22 +17,29 @@ function extract(start, end) {
 }
 
 const source = [
+  extract('const LEXIQUE =', '// --- DATA EXERCICES'),
   extract('const PHASES =', 'const SONGS ='),
   extract('const SONGS =', 'const STATUS ='),
   extract('const STATUS =', '// ============================================================'),
-  extract('const BLUES_12_BARS =', 'function midiForNote')
+  extract('const HARMONICA_BLOW_MIDI', 'function midiForNote')
 ].join('\n')
 
 const context = vm.createContext({})
-vm.runInContext(`${source}\nthis.legacy = { PHASES, SONGS, STATUS, BLUES_12_BARS }`, context)
+vm.runInContext(`${source}\nthis.legacy = { LEXIQUE, PHASES, SONGS, STATUS, HARMONICA_BLOW_MIDI, HARMONICA_DRAW_MIDI, MAX_BEND_SEMITONES, BLUES_12_BARS }`, context)
 const legacy = JSON.parse(JSON.stringify(context.legacy))
 const output = {
+  lexicon: legacy.LEXIQUE,
   phases: legacy.PHASES,
   songs: legacy.SONGS,
   statuses: legacy.STATUS,
-  blues: legacy.BLUES_12_BARS
+  blues: legacy.BLUES_12_BARS,
+  harmonica: {
+    blowMidi: legacy.HARMONICA_BLOW_MIDI,
+    drawMidi: legacy.HARMONICA_DRAW_MIDI,
+    maxBendSemitones: legacy.MAX_BEND_SEMITONES
+  }
 }
 
 mkdirSync(new URL('../src/data/', import.meta.url), { recursive: true })
 writeFileSync(new URL('../src/data/legacy.json', import.meta.url), `${JSON.stringify(output, null, 2)}\n`)
-console.log(`${output.phases.length} phases, ${output.songs.length} chansons et ${output.blues.length} mesures importées`)
+console.log(`${output.phases.length} phases, ${output.songs.length} chansons, ${output.lexicon.length} catégories de lexique et ${output.blues.length} mesures importées`)

@@ -69,11 +69,28 @@ export interface Status {
 
 export interface BluesBar {
   n: number
-  degree: string
+  degree: 'I' | 'IV' | 'V'
   chord: string
   key: string
   home: string
   turnaround?: boolean
+}
+
+export interface LexiconTerm {
+  word: string
+  def: string
+}
+
+export interface LexiconCategory {
+  cat: string
+  color: string
+  terms: LexiconTerm[]
+}
+
+export interface HarmonicaData {
+  blowMidi: number[]
+  drawMidi: number[]
+  maxBendSemitones: Record<'bd' | 'bb', number[]>
 }
 
 export interface ProgressEntry {

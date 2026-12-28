@@ -1,36 +1,63 @@
+import { useState } from 'react'
+import { BendTrainer } from './BendTrainer'
 import { BluesGrid } from './BluesGrid'
+import { ChordsPositionsView } from './ChordsPositionsView'
+import { HarmonicaChart } from './HarmonicaChart'
+import { LexiconView } from './LexiconView'
 import { Metronome } from './Metronome'
 
-const holes = Array.from({ length: 10 }, (_, index) => index + 1)
-const blowNotes = ['Do', 'Mi', 'Sol', 'Do', 'Mi', 'Sol', 'Do', 'Mi', 'Sol', 'Do']
-const drawNotes = ['Ré', 'Sol', 'Si', 'Ré', 'Fa', 'La', 'Si', 'Ré', 'Fa', 'La']
+type ToolSection = 'practice' | 'lexicon' | 'theory' | 'bends'
+
+const sections: { id: ToolSection; label: string; icon: string }[] = [
+  { id: 'practice', label: 'Pratique', icon: '♩' },
+  { id: 'lexicon', label: 'Lexique', icon: '≡' },
+  { id: 'theory', label: 'Accords & positions', icon: '🎸' },
+  { id: 'bends', label: 'Notes & bends', icon: '🎯' }
+]
 
 export function ToolsView() {
+  const [section, setSection] = useState<ToolSection>('practice')
+
   return (
     <div className="view">
-      <div className="view-header"><div><span className="eyebrow">Ta boîte à outils</span><h2>Pratiquer</h2><p>Des repères simples à utiliser pendant ta session.</p></div></div>
-      <div className="tools-grid">
-        <Metronome />
-        <section className="tool-card">
-          <div className="section-heading"><div><span className="eyebrow">harmonica en Do</span><h3>Repères des notes</h3></div><span className="tool-icon" aria-hidden="true">🎵</span></div>
-          <p>Configuration Richter standard. Souffler et aspirer produisent des notes différentes.</p>
-          <div className="harmonica-map" role="table" aria-label="Notes de l’harmonica en Do">
-            <div className="harmonica-row header" role="row"><span role="columnheader">Trou</span>{holes.map(hole => <strong key={hole} role="columnheader">{hole}</strong>)}</div>
-            <div className="harmonica-row blow" role="row"><span role="rowheader">Souffler ↑</span>{blowNotes.map((note, index) => <span key={index} role="cell">{note}</span>)}</div>
-            <div className="harmonica-row draw" role="row"><span role="rowheader">Aspirer ↓</span>{drawNotes.map((note, index) => <span key={index} role="cell">{note}</span>)}</div>
+      <div className="view-header"><div><span className="eyebrow">Ta boîte à outils</span><h2>Pratiquer & comprendre</h2><p>Métronome, théorie, lexique et entraînement aux bends.</p></div></div>
+      <nav className="tool-tabs" aria-label="Catégories d’outils">
+        {sections.map(item => (
+          <button type="button" key={item.id} className={section === item.id ? 'tool-tab active' : 'tool-tab'} aria-pressed={section === item.id} onClick={() => setSection(item.id)}>
+            <span aria-hidden="true">{item.icon}</span>{item.label}
+          </button>
+        ))}
+      </nav>
+
+      {section === 'practice' && (
+        <div className="tool-panel">
+          <div className="tools-grid">
+            <Metronome />
+            <section className="tool-card">
+              <div className="section-heading"><div><span className="eyebrow">Session express</span><h3>Dix minutes utiles</h3></div><span className="tool-icon" aria-hidden="true">◷</span></div>
+              <ol className="steps-list">
+                <li><strong>2 minutes</strong> de sons longs et détendus, sans chercher la vitesse.</li>
+                <li><strong>3 minutes</strong> avec le métronome, à un tempo où tu restes précis.</li>
+                <li><strong>3 minutes</strong> sur un exercice ou un morceau.</li>
+                <li><strong>2 minutes</strong> pour jouer librement et terminer avec plaisir.</li>
+              </ol>
+              <p className="info-note">Augmente le tempo seulement lorsque le rythme et les notes restent propres.</p>
+            </section>
           </div>
-          <p className="info-note">Commence par isoler une note avec la méthode pucker, sans serrer l’harmonica.</p>
-        </section>
-      </div>
-      <section className="tool-card blues-card">
-        <div className="section-heading"><div><span className="eyebrow">Structure essentielle</span><h3>Blues en 12 mesures</h3></div><span className="tag">3 lignes × 4 colonnes</span></div>
-        <BluesGrid />
-      </section>
-      <section className="practice-tips">
-        <article><span aria-hidden="true">1</span><div><strong>Lent d’abord</strong><p>Joue lentement et régulièrement avant d’augmenter le tempo.</p></div></article>
-        <article><span aria-hidden="true">2</span><div><strong>Respire sans forcer</strong><p>Un son détendu est plus juste qu’un son obtenu en poussant fort.</p></div></article>
-        <article><span aria-hidden="true">3</span><div><strong>Termine par le plaisir</strong><p>Joue un morceau que tu aimes, même simplement.</p></div></article>
-      </section>
+          <section className="tool-card blues-card">
+            <div className="section-heading"><div><span className="eyebrow">Structure essentielle</span><h3>Blues en 12 mesures</h3></div><span className="tag">3 lignes × 4 colonnes</span></div>
+            <BluesGrid />
+          </section>
+        </div>
+      )}
+      {section === 'lexicon' && <div className="tool-panel"><LexiconView /></div>}
+      {section === 'theory' && <div className="tool-panel"><ChordsPositionsView /></div>}
+      {section === 'bends' && (
+        <div className="tool-panel tool-stack">
+          <section className="tool-card"><HarmonicaChart /></section>
+          <BendTrainer />
+        </div>
+      )}
     </div>
   )
 }
