@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import vm from 'node:vm'
 
 const html = readFileSync(new URL('../../public/index.html', import.meta.url), 'utf8')
@@ -33,5 +33,6 @@ const output = {
   blues: legacy.BLUES_12_BARS
 }
 
+mkdirSync(new URL('../src/data/', import.meta.url), { recursive: true })
 writeFileSync(new URL('../src/data/legacy.json', import.meta.url), `${JSON.stringify(output, null, 2)}\n`)
 console.log(`${output.phases.length} phases, ${output.songs.length} chansons et ${output.blues.length} mesures importées`)
