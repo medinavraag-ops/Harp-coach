@@ -1,0 +1,61 @@
+import { renderToString } from 'react-dom/server'
+import { describe, expect, it } from 'vitest'
+import { BendTrainer } from '../components/BendTrainer'
+import { BluesGrid } from '../components/BluesGrid'
+import { ChordsPositionsView } from '../components/ChordsPositionsView'
+import { HarmonicaChart } from '../components/HarmonicaChart'
+import { LexiconView } from '../components/LexiconView'
+import { ToolsView } from '../components/ToolsView'
+
+describe('nouveaux outils', () => {
+  it('colorie chaque degré tout en gardant 3 lignes de 4 mesures', () => {
+    const html = renderToString(<BluesGrid />)
+    expect(html.match(/<tr>/g)).toHaveLength(3)
+    expect(html.match(/<td/g)).toHaveLength(12)
+    expect(html.match(/class="degree-i"/g)).toHaveLength(7)
+    expect(html.match(/class="degree-iv"/g)).toHaveLength(3)
+    expect(html.match(/class="degree-v"/g)).toHaveLength(1)
+    expect(html).toContain('class="degree-v turnaround"')
+    expect(html).toContain('blues-legend')
+  })
+
+  it('affiche le lexique, les accords et les positions', () => {
+    const lexicon = renderToString(<LexiconView />)
+    expect(lexicon).toContain('Blow / Souffler')
+    expect(lexicon).toContain('1ère position (straight harp)')
+    expect(lexicon.replace(/<!-- -->/g, '')).toContain('27 termes')
+    const theory = renderToString(<ChordsPositionsView />)
+    expect(theory).toContain('Les 3 accords du blues')
+    expect(theory).toContain('Straight harp')
+    expect(theory).toContain('Cross harp')
+    expect(theory).toContain('Table des tonalités')
+    expect(theory).toContain('Ré mineur')
+  })
+
+  it('affiche les 12 bends et les deux familles dans le tableau', () => {
+    const html = renderToString(<HarmonicaChart />)
+    expect(html.match(/class="bend-chip"/g)).toHaveLength(12)
+    expect(html).toContain('Bends aspirés')
+    expect(html).toContain('Bends soufflés')
+    expect(html).toContain('Notes naturelles et bends')
+  })
+
+  it('prépare l’entraîneur micro sans élément audio ni accès au micro au rendu', () => {
+    const html = renderToString(<BendTrainer />)
+    expect(html).toContain('Viser les différents bends')
+    expect(html).toContain('Bends aspirés')
+    expect(html).toContain('Bends soufflés')
+    expect(html).toContain('Activer le micro')
+    expect(html).not.toContain('<audio')
+  })
+
+  it('donne accès aux quatre catégories depuis les outils', () => {
+    const html = renderToString(<ToolsView />)
+    expect(html).toContain('Pratique')
+    expect(html).toContain('Lexique')
+    expect(html).toContain('Accords &amp; positions')
+    expect(html).toContain('Notes &amp; bends')
+    expect(html).toContain('Métronome')
+    expect(html).toContain('Blues en 12 mesures')
+  })
+})
