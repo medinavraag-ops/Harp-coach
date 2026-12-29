@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { JAM_TRACKS } from '../data/jam'
 import { normalizeYoutubeUrl, safeYoutubeUrl, youtubeEmbedUrl } from '../lib/youtube'
 import type { JamLink } from '../types'
@@ -10,13 +10,25 @@ interface JamSectionProps {
   onDelete: (id: string) => void
 }
 
-function JamCard({ track, onDelete }: { track: JamLink; onDelete?: (id: string) => void }) {
-  const [playing, setPlaying] = useState(false)
+interface JamCardProps {
+  track: JamLink
+  onDelete?: (id: string) => void
+  initialPlaying?: boolean
+}
+
+export function JamCard({ track, onDelete, initialPlaying = false }: JamCardProps) {
+  const [playing, setPlaying] = useState(initialPlaying)
+  const cardRef = useRef<HTMLElement>(null)
   const url = safeYoutubeUrl(track.url)
   const embedUrl = youtubeEmbedUrl(track.url)
+
+  useEffect(() => {
+    if (initialPlaying && embedUrl) cardRef.current?.scrollIntoView({ block: 'center' })
+  }, [initialPlaying, embedUrl])
+
   if (!url) return null
   return (
-    <article className="jam-card">
+    <article ref={cardRef} className="jam-card">
       <div className="jam-card-header"><h3>{track.title}</h3>{track.category && <span className="tag">{track.category}</span>}</div>
       <div className="jam-tags">
         {track.key && <span className="tag">{track.key}</span>}
@@ -42,6 +54,7 @@ export function JamSection({ customLinks, onAdd, onDelete }: JamSectionProps) {
   const [key, setKey] = useState('')
   const [bpm, setBpm] = useState('')
   const [error, setError] = useState('')
+  const [lastAddedId, setLastAddedId] = useState<string | null>(null)
 
   const submit = (event: React.FormEvent) => {
     event.preventDefault()
@@ -65,13 +78,15 @@ export function JamSection({ customLinks, onAdd, onDelete }: JamSectionProps) {
       setError('Le tempo doit être un nombre.')
       return
     }
-    onAdd({
+    const link: JamLink = {
       id: `jam-${crypto.randomUUID()}`,
       title: title.trim(),
       url: normalizedUrl,
       ...(key.trim() ? { key: key.trim() } : {}),
       ...(parsedBpm !== null ? { bpm: Math.min(240, Math.max(30, Math.round(parsedBpm))) } : {})
-    })
+    }
+    onAdd(link)
+    setLastAddedId(youtubeEmbedUrl(link.url) ? link.id : null)
     setTitle('')
     setUrl('')
     setKey('')
@@ -94,7 +109,7 @@ export function JamSection({ customLinks, onAdd, onDelete }: JamSectionProps) {
           <summary>＋ Ajouter un lien YouTube personnel</summary>
           <form className="jam-add-form" onSubmit={submit}>
             <label className="field"><span>Titre du morceau *</span><input value={title} onChange={event => setTitle(event.target.value)} placeholder="Mon blues en Sol" required /></label>
-            <label className="field"><span>Lien YouTube *</span><input type="url" value={url} onChange={event => setUrl(event.target.value)} placeholder="https://youtu.be/..." required /><small>Un lien de vidéo direct pourra être lu dans l’appli et dans les exercices d’improvisation.</small></label>
+            <label className="field"><span>Lien YouTube *</span><input type="url" value={url} onChange={event => setUrl(event.target.value)} placeholder="https://youtu.be/..." required /><small>Un lien de vidéo direct ouvrira automatiquement le lecteur dans l’appli après l’ajout, et restera disponible dans les exercices d’improvisation.</small></label>
             <label className="field"><span>Tonalité</span><input value={key} onChange={event => setKey(event.target.value)} placeholder="Sol, Do, Ré dorien…" /></label>
             <label className="field"><span>Tempo facultatif</span><input type="number" min="30" max="240" value={bpm} onChange={event => setBpm(event.target.value)} placeholder="80 BPM" /></label>
             {error && <p className="form-error" role="alert">{error}</p>}
@@ -102,7 +117,7 @@ export function JamSection({ customLinks, onAdd, onDelete }: JamSectionProps) {
           </form>
         </details>
         {customLinks.length > 0 ? (
-          <div className="jam-grid">{customLinks.map(track => <JamCard key={track.id} track={track} onDelete={onDelete} />)}</div>
+          <div className="jam-grid">{customLinks.map(track => <JamCard key={track.id} track={track} onDelete={onDelete} initialPlaying={track.id === lastAddedId} />)}</div>
         ) : (
           <p className="empty-state">Tes liens personnels apparaîtront ici et seront inclus dans tes sauvegardes JSON.</p>
         )}
