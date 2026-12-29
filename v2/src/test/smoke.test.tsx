@@ -27,6 +27,7 @@ describe('rendu des écrans', () => {
     )
     expect(html).toContain('Main chaude')
     expect(html).toContain('Note de test')
+    expect(html).toContain('Improvisation')
     expect(html).not.toContain('<audio')
   })
 
@@ -40,7 +41,7 @@ describe('rendu des écrans', () => {
   })
 
   it('affiche les outils et les réglages de sauvegarde', () => {
-    const tools = renderToString(<ToolsView data={data} onStatusChange={noop} onNoteChange={noop} onAddJamLink={noop} onDeleteJamLink={noop} />)
+    const tools = renderToString(<ToolsView data={data} onAddJamLink={noop} onDeleteJamLink={noop} />)
     expect(tools).toContain('Métronome')
     expect(tools).toContain('Blues en 12 mesures')
     const settings = renderToString(

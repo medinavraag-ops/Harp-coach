@@ -4,36 +4,32 @@ import { BendTrainer } from './BendTrainer'
 import { BluesGrid } from './BluesGrid'
 import { ChordsPositionsView } from './ChordsPositionsView'
 import { HarmonicaChart } from './HarmonicaChart'
-import { ImprovisationSection } from './ImprovisationSection'
 import { JamSection } from './JamSection'
 import { LexiconView } from './LexiconView'
 import { Metronome } from './Metronome'
 
 interface ToolsViewProps {
   data: AppData
-  onStatusChange: (id: string, status: number) => void
-  onNoteChange: (id: string, note: string) => void
   onAddJamLink: (link: JamLink) => void
   onDeleteJamLink: (id: string) => void
 }
 
-type ToolSection = 'practice' | 'jam' | 'impro' | 'lexicon' | 'theory' | 'bends'
+type ToolSection = 'practice' | 'jam' | 'lexicon' | 'theory' | 'bends'
 
 const sections: { id: ToolSection; label: string; icon: string }[] = [
   { id: 'practice', label: 'Pratique', icon: '♩' },
   { id: 'jam', label: 'Jam', icon: '♫' },
-  { id: 'impro', label: 'Improvisation', icon: '✦' },
   { id: 'lexicon', label: 'Lexique', icon: '≡' },
   { id: 'theory', label: 'Accords & positions', icon: '🎸' },
   { id: 'bends', label: 'Notes & bends', icon: '🎯' }
 ]
 
-export function ToolsView({ data, onStatusChange, onNoteChange, onAddJamLink, onDeleteJamLink }: ToolsViewProps) {
+export function ToolsView({ data, onAddJamLink, onDeleteJamLink }: ToolsViewProps) {
   const [section, setSection] = useState<ToolSection>('practice')
 
   return (
     <div className="view">
-      <div className="view-header"><div><span className="eyebrow">Ta boîte à outils</span><h2>Pratiquer & comprendre</h2><p>Métronome, jam, improvisation, théorie et entraînement aux bends.</p></div></div>
+      <div className="view-header"><div><span className="eyebrow">Ta boîte à outils</span><h2>Pratiquer & comprendre</h2><p>Métronome, jam, théorie, lexique et entraînement aux bends.</p></div></div>
       <nav className="tool-tabs" aria-label="Catégories d’outils">
         {sections.map(item => (
           <button type="button" key={item.id} className={section === item.id ? 'tool-tab active' : 'tool-tab'} aria-pressed={section === item.id} onClick={() => setSection(item.id)}>
@@ -64,7 +60,6 @@ export function ToolsView({ data, onStatusChange, onNoteChange, onAddJamLink, on
         </div>
       )}
       {section === 'jam' && <div className="tool-panel"><JamSection customLinks={data.jamLinks} onAdd={onAddJamLink} onDelete={onDeleteJamLink} /></div>}
-      {section === 'impro' && <div className="tool-panel"><ImprovisationSection data={data} onStatusChange={onStatusChange} onNoteChange={onNoteChange} /></div>}
       {section === 'lexicon' && <div className="tool-panel"><LexiconView /></div>}
       {section === 'theory' && <div className="tool-panel"><ChordsPositionsView /></div>}
       {section === 'bends' && (

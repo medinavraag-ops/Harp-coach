@@ -259,8 +259,6 @@ export default function App() {
           {view === 'tools' && (
             <ToolsView
               data={data}
-              onStatusChange={updateStatus}
-              onNoteChange={updateNote}
               onAddJamLink={addJamLink}
               onDeleteJamLink={deleteJamLink}
             />
