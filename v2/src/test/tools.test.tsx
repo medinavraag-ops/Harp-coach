@@ -6,6 +6,7 @@ import { ChordsPositionsView } from '../components/ChordsPositionsView'
 import { HarmonicaChart } from '../components/HarmonicaChart'
 import { LexiconView } from '../components/LexiconView'
 import { ToolsView } from '../components/ToolsView'
+import { LEXICON } from '../data'
 import { normalizeBackup } from '../lib/backup'
 
 const data = normalizeBackup({})
@@ -27,7 +28,9 @@ describe('nouveaux outils', () => {
     const lexicon = renderToString(<LexiconView />)
     expect(lexicon).toContain('Blow / Souffler')
     expect(lexicon).toContain('1ère position (straight harp)')
-    expect(lexicon.replace(/<!-- -->/g, '')).toContain('27 termes')
+    expect(lexicon).toContain('Musique générale')
+    expect(lexicon).toContain('Staccato')
+    expect(lexicon.replace(/<!-- -->/g, '')).toContain(`${LEXICON.flatMap(category => category.terms).length} termes`)
     const theory = renderToString(<ChordsPositionsView />)
     expect(theory).toContain('Les 3 accords du blues')
     expect(theory).toContain('Straight harp')

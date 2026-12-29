@@ -17,7 +17,9 @@ Version expérimentale de HarpCoach, déployée sous `/Harp-coach/v2/`. La versi
 - Tablatures colorées par souffle et technique, signes de bends, accords condensés et durées en exposant.
 - Métronome compact réglable en tête de chaque fiche chanson, avec tempo sauvegardé.
 - Métronome Web Audio et grille de blues colorée en 3 lignes × 4 colonnes.
-- Lexique de 27 termes avec recherche, accords du blues, positions et table des tonalités.
+- Lexique de 27 termes harmonica enrichi de 32 termes de musique générale, avec recherche insensible aux accents et aux alias.
+- Définitions intégrées dans les exercices : les termes reconnus dans les titres, consignes et tablatures sont soulignés et affichent leur définition sur place, sans changer de page.
+- Accords du blues, positions et table des tonalités.
 - Carte des notes naturelles et des 12 bends standard, aspirés et soufflés.
 - Accordeur et entraîneur de bends avec micro, fréquence détectée, note cible et écart en cents.
 - Manifeste et service worker pour l’installation et le fonctionnement hors ligne après la première visite.

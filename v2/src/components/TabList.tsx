@@ -1,7 +1,8 @@
 import type { Tab } from '../types'
 import { formatNote, noteDescription, noteTone } from '../lib/tabs'
+import { GlossaryText } from './GlossaryText'
 
-export function TabList({ tabs }: { tabs: Tab[] }) {
+export function TabList({ tabs, glossary = false }: { tabs: Tab[]; glossary?: boolean }) {
   if (tabs.length === 0) {
     return <p className="empty-state">Aucune tablature pour ce contenu.</p>
   }
@@ -20,7 +21,7 @@ export function TabList({ tabs }: { tabs: Tab[] }) {
       {tabs.map((tab, tabIndex) => (
         <section className="tab-card" key={`${tab.label}-${tabIndex}`}>
           <div className="tab-card-header">
-            <h4>{tab.label}</h4>
+            <h4>{glossary ? <GlossaryText text={tab.label} /> : tab.label}</h4>
             {tab.section && <span className="tag">{tab.section}</span>}
           </div>
           <div className="tab-notes" aria-label={`Tablature : ${tab.label}`}>
@@ -40,7 +41,7 @@ export function TabList({ tabs }: { tabs: Tab[] }) {
             ))}
           </div>
           {tab.lyric && <p className="tab-lyric">{tab.lyric}</p>}
-          {tab.hint && <p className="tab-hint">{tab.hint}</p>}
+          {tab.hint && <p className="tab-hint">{glossary ? <GlossaryText text={tab.hint} /> : tab.hint}</p>}
           {tab.sourceUrl && (
             <a className="text-link" href={tab.sourceUrl} target="_blank" rel="noreferrer">
               Source de la tablature <span aria-hidden="true">↗</span>
