@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { PHASES } from '../data'
 import { getProgressStats } from '../lib/progress'
 import type { AppData, Exercise, Phase } from '../types'
+import { GlossaryText } from './GlossaryText'
 import { ImprovisationSection } from './ImprovisationSection'
 import { StatusBadge, StatusPicker } from './StatusPicker'
 import { TabList } from './TabList'
@@ -56,17 +57,17 @@ export function ExercisesView({ data, selectedId, onSelect, onStatusChange, onNo
     <section className="detail-card" id="exercise-detail" style={{ borderTopColor: phase.color }}>
       <button type="button" className="close-button" onClick={() => onSelect(null)} aria-label="Fermer le détail">×</button>
       <span className="eyebrow">{phase.subtitle} · {phase.niveau}</span>
-      <div className="detail-title"><span aria-hidden="true">{exercise.icon}</span><div><h3>{exercise.title}</h3><p>{exercise.tag}</p></div></div>
-      {exercise.why && <p className="detail-description">{exercise.why}</p>}
+      <div className="detail-title"><span aria-hidden="true">{exercise.icon}</span><div><h3><GlossaryText text={exercise.title} /></h3><p><GlossaryText text={exercise.tag ?? ''} /></p></div></div>
+      {exercise.why && <p className="detail-description"><GlossaryText text={exercise.why} /></p>}
       {exercise.steps && exercise.steps.length > 0 && (
-        <ol className="steps-list">{exercise.steps.map((step, index) => <li key={index}>{step}</li>)}</ol>
+        <ol className="steps-list">{exercise.steps.map((step, index) => <li key={index}><GlossaryText text={step} /></li>)}</ol>
       )}
       <StatusPicker value={data.progress[exercise.id]?.status ?? 0} onChange={status => onStatusChange(exercise.id, status)} />
       <label className="field">
         <span>Ma note personnelle</span>
         <textarea rows={3} value={data.progress[exercise.id]?.note ?? ''} placeholder="Sensation, difficulté, prochain objectif…" onChange={event => onNoteChange(exercise.id, event.target.value)} />
       </label>
-      {exercise.tabs && exercise.tabs.length > 0 && <TabList tabs={exercise.tabs} />}
+      {exercise.tabs && exercise.tabs.length > 0 && <TabList tabs={exercise.tabs} glossary />}
     </section>
   )
 
@@ -82,6 +83,8 @@ export function ExercisesView({ data, selectedId, onSelect, onStatusChange, onNo
           </button>
         ))}
       </nav>
+
+      <p className="glossary-help">Dans les consignes, clique sur un mot <strong>souligné</strong> pour afficher sa définition sans quitter la page.</p>
 
       {section === 'program' && (
         <>

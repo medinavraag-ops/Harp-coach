@@ -1,7 +1,9 @@
 import legacy from './data/legacy.json'
+import { MUSIC_LEXICON } from './data/musicLexicon'
 import type { BluesBar, HarmonicaData, LexiconCategory, Phase, Song, Status } from './types'
 
-export const LEXICON = legacy.lexicon as LexiconCategory[]
+export const LEXICON = [...legacy.lexicon as LexiconCategory[], MUSIC_LEXICON]
+export const GLOSSARY_TERMS = LEXICON.flatMap(category => category.terms)
 export const PHASES = legacy.phases as Phase[]
 export const SONGS = legacy.songs as Song[]
 export const STATUSES = legacy.statuses as Status[]

@@ -1,0 +1,40 @@
+import type { LexiconCategory } from '../types'
+
+export const MUSIC_LEXICON: LexiconCategory = {
+  cat: 'Musique générale',
+  color: '#6c5b7b',
+  terms: [
+    { word: 'Staccato', def: 'Articulation qui consiste à jouer les notes courtes et détachées, avec un petit espace entre elles. C’est l’opposé du legato.' },
+    { word: 'Legato', def: 'Articulation qui consiste à relier les notes sans silence perceptible, comme une seule ligne continue. C’est l’opposé du staccato.', aliases: ['Legatos'] },
+    { word: 'Tempo', def: 'Vitesse à laquelle on joue un morceau. On l’indique souvent en BPM, c’est-à-dire en battements par minute.', aliases: ['BPM', 'Tempos'] },
+    { word: 'Pulsation', def: 'Battement régulier qui fait avancer la musique, comme le mouvement du pied ou d’une horloge.', aliases: ['Pulsations'] },
+    { word: 'Rythme', def: 'Organisation des sons et des silences dans le temps : leurs durées, leurs accents et leur placement par rapport à la pulsation.', aliases: ['Rythmes'] },
+    { word: 'Mesure', def: 'Segment de musique délimité par des barres verticales et organisé en temps. Une grille de blues classique contient 12 mesures.', aliases: ['Mesures', 'Barre de mesure', 'Barres de mesure'] },
+    { word: 'Temps', def: 'Unité régulière qui sert à compter le rythme. Dans une mesure, les temps sont souvent regroupés par 2, 3 ou 4 ; on peut aussi compter une durée en temps hors d’une mesure.' },
+    { word: 'Figure de notes', def: 'Symbole qui indique la durée d’une note, comme la ronde, la blanche, la noire ou la croche.', aliases: ['Figures de notes'] },
+    { word: 'Tonalité', def: 'Ensemble de notes organisé autour d’une note principale, appelée tonique. Dire qu’un morceau est « en Sol » indique sa tonalité.', aliases: ['Tonalités'] },
+    { word: 'Gamme', def: 'Suite de notes classées par hauteur et choisie dans une tonalité ou un mode. Une gamme fournit les notes possibles pour construire une mélodie.', aliases: ['Gammes'] },
+    { word: 'Mode', def: 'Type de gamme défini par une suite particulière d’intervalles. Dorien, mixolydien et ionien sont des modes.', aliases: ['Modes'] },
+    { word: 'Intervalle', def: 'Distance de hauteur entre deux notes, mesurée en demi-tons ou en degrés de gamme.', aliases: ['Intervalles'] },
+    { word: 'Tonique', def: 'Première note d’une gamme et note principale d’une tonalité. Elle donne souvent une sensation de repos ou d’arrivée.', aliases: ['Toniques'] },
+    { word: 'Arpège', def: 'Notes d’un accord jouées l’une après l’autre plutôt qu’en même temps.', aliases: ['Arpèges'] },
+    { word: 'Cadence', def: 'Enchaînement d’accords qui donne une impression de fin, de suspension ou de reprise. Dans un blues, le turnaround est une cadence qui ramène vers le début de la grille.', aliases: ['Cadences'] },
+    { word: 'Nuance', def: 'Indication de volume ou d’intensité sonore, par exemple doucement, fort ou de plus en plus fort.', aliases: ['Nuances'] },
+    { word: 'Crescendo', def: 'Augmentation progressive du volume sonore. Le signe « < » dans une partition indique un crescendo.', aliases: ['Crescendos'] },
+    { word: 'Décrescendo', def: 'Diminution progressive du volume sonore, aussi appelée decrescendo ou diminuendo.', aliases: ['Decrescendo', 'Décrescendos', 'Decrescendos', 'Diminuendo'] },
+    { word: 'Pianissimo', def: 'Nuance demandant de jouer très doucement. On l’abrège généralement par « pp ».', aliases: ['Pianissimos'] },
+    { word: 'Mezzo-forte', def: 'Nuance demandant un volume moyennement fort. On l’abrège par « mf ».' },
+    { word: 'Fortissimo', def: 'Nuance demandant de jouer très fort, sans nécessairement chercher la distorsion. On l’abrège par « ff ».', aliases: ['Fortissimos'] },
+    { word: 'Phrase musicale', def: 'Unité mélodique qui possède une intention et une forme de début et de fin, un peu comme une phrase parlée.', aliases: ['Phrase', 'Phrases', 'Phrases musicales'] },
+    { word: 'Motif', def: 'Courte idée mélodique ou rythmique reconnaissable, que l’on peut répéter puis transformer.', aliases: ['Motifs'] },
+    { word: 'Mélodie', def: 'Suite de notes perçue comme une ligne principale, que l’on peut souvent fredonner.', aliases: ['Mélodies', 'Melodies'] },
+    { word: 'Harmonie', def: 'Dimension de la musique liée à la superposition et à l’enchaînement des accords.', aliases: ['Harmonies'] },
+    { word: 'Syncope', def: 'Déplacement d’un accent sur un temps faible ou entre les temps, qui crée un décalage rythmique.', aliases: ['Syncopes'] },
+    { word: 'Contretemps', def: 'Accent placé entre les temps principaux ou sur un temps normalement faible.' },
+    { word: 'Ostinato', def: 'Motif mélodique ou rythmique répété de manière persistante pendant un passage.', aliases: ['Ostinatos'] },
+    { word: 'Silence', def: 'Interruption volontaire du son. Un silence possède une durée et fait pleinement partie du rythme et de la phrase.', aliases: ['Silences'] },
+    { word: 'Backing track', def: 'Piste d’accompagnement enregistrée — batterie, basse, accords ou groupe — sur laquelle on peut jouer et improviser.', aliases: ['Backing tracks', 'Piste d’accompagnement', 'Pistes d’accompagnement'] },
+    { word: 'Pattern', def: 'Modèle court de rythme ou de notes que l’on répète. On peut ensuite le varier pour développer une improvisation.', aliases: ['Patterns', 'Motif rythmique', 'Motifs rythmiques'] },
+    { word: 'Backbeat', def: 'Accent rythmique placé sur les temps 2 et 4 dans une mesure à 4 temps, fréquent en blues, en rock et en pop.', aliases: ['Backbeats'] }
+  ]
+}

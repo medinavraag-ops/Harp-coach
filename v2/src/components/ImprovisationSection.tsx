@@ -4,6 +4,7 @@ import { IMPROVISATION_EXERCISES, IMPROVISATION_HARMONICA_KEYS, IMPROVISATION_KE
 import { getProgressStats } from '../lib/progress'
 import type { AppData } from '../types'
 import { AudioRecorder } from './AudioRecorder'
+import { GlossaryText } from './GlossaryText'
 import { StatusBadge, StatusPicker } from './StatusPicker'
 import { YoutubePlayer } from './YoutubePlayer'
 
@@ -24,7 +25,7 @@ export function ImprovisationSection({ data, onStatusChange, onNoteChange }: Imp
     <div className="impro-view">
       <section className="tool-card">
         <div className="section-heading"><div><span className="eyebrow">Tonalités et gammes</span><h3>Les clés de l’improvisation</h3></div><span className="tool-icon" aria-hidden="true">↗</span></div>
-        <p>Pour un harmonica en Do, la position choisie détermine la tonalité et la note vers laquelle revenir.</p>
+        <p><GlossaryText text="Pour un harmonica en Do, la position choisie détermine la tonalité et la note vers laquelle revenir." /></p>
         <div className="impro-key-grid">
           {IMPROVISATION_KEYS.map(item => (
             <article className="impro-key-card" key={item.position}>
@@ -39,7 +40,7 @@ export function ImprovisationSection({ data, onStatusChange, onNoteChange }: Imp
             </article>
           ))}
         </div>
-        <p className="info-note">Les bends ajoutent les blue notes à ces gammes. Commence par la note maison et quelques notes de l’accord avant d’élargir.</p>
+        <p className="info-note"><GlossaryText text="Les bends ajoutent les blue notes à ces gammes. Commence par la note maison et quelques notes de l’accord avant d’élargir." /></p>
       </section>
 
       <section className="tool-card">
@@ -57,7 +58,7 @@ export function ImprovisationSection({ data, onStatusChange, onNoteChange }: Imp
         <div className="section-heading"><div><span className="eyebrow">Six principes simples</span><h3>Improviser avec intention</h3></div></div>
         <div className="impro-principles">
           {IMPROVISATION_PRINCIPLES.map((principle, index) => (
-            <article key={principle.title}><span>{index + 1}</span><div><strong>{principle.title}</strong><p>{principle.text}</p></div></article>
+            <article key={principle.title}><span>{index + 1}</span><div><strong>{principle.title}</strong><p><GlossaryText text={principle.text} /></p></div></article>
           ))}
         </div>
       </section>
@@ -71,7 +72,7 @@ export function ImprovisationSection({ data, onStatusChange, onNoteChange }: Imp
               {tracks.map(track => <option key={track.id} value={track.id}>{track.title}{track.key ? ` · ${track.key}` : ''}{track.bpm ? ` · ${track.bpm} BPM` : ''}</option>)}
             </select>
           </label>
-          <p>Choisis le morceau, puis ouvre-le dans l’exercice avec <strong>« Voir avec le backing track »</strong>. Appuie ensuite sur Play dans le lecteur YouTube, sans quitter la page.</p>
+          <p>Choisis le morceau, puis ouvre-le dans l’exercice avec <strong>« <GlossaryText text="Voir avec le backing track" /> »</strong>. Appuie ensuite sur Play dans le lecteur YouTube, sans quitter la page.</p>
         </div>
         <div className="impro-exercise-list">
           {IMPROVISATION_EXERCISES.map(exercise => {
@@ -79,11 +80,11 @@ export function ImprovisationSection({ data, onStatusChange, onNoteChange }: Imp
             return (
               <article className="impro-exercise" key={exercise.id}>
                 <div className="impro-exercise-header">
-                  <div><span className="eyebrow">{exercise.duration} · {exercise.position}</span><h3>{exercise.title}</h3></div>
+                  <div><span className="eyebrow">{exercise.duration} · {exercise.position}</span><h3><GlossaryText text={exercise.title} /></h3></div>
                   <StatusBadge status={data.progress[exercise.id]?.status ?? 0} />
                 </div>
                 <span className="tag">{exercise.tonality}</span>
-                <p>{exercise.objective}</p>
+                <p><GlossaryText text={exercise.objective} /></p>
                 <button
                   type="button"
                   className="button secondary exercise-jam-toggle"
@@ -101,7 +102,7 @@ export function ImprovisationSection({ data, onStatusChange, onNoteChange }: Imp
                 )}
                 <details className="impro-steps">
                   <summary>Voir les étapes</summary>
-                  <ol className="steps-list">{exercise.steps.map((step, index) => <li key={index}>{step}</li>)}</ol>
+                  <ol className="steps-list">{exercise.steps.map((step, index) => <li key={index}><GlossaryText text={step} /></li>)}</ol>
                 </details>
                 <AudioRecorder exerciseId={exercise.id} exerciseTitle={exercise.title} />
                 <StatusPicker value={data.progress[exercise.id]?.status ?? 0} onChange={status => onStatusChange(exercise.id, status)} label={`Niveau de maîtrise de ${exercise.title}`} />

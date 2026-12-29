@@ -81,6 +81,7 @@ export interface BluesBar {
 export interface LexiconTerm {
   word: string
   def: string
+  aliases?: string[]
 }
 
 export interface LexiconCategory {

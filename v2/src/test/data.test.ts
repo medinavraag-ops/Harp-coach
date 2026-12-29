@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { BLUES_BARS, EXERCISES, HARMONICA, LEXICON, PHASES, SONGS, STATUSES } from '../data'
+import { MUSIC_LEXICON } from '../data/musicLexicon'
 
 describe('contenus repris de la V1', () => {
   it('conserve tout le programme, les chansons et le lexique', () => {
@@ -7,8 +8,9 @@ describe('contenus repris de la V1', () => {
     expect(EXERCISES).toHaveLength(48)
     expect(SONGS).toHaveLength(13)
     expect(STATUSES).toHaveLength(5)
-    expect(LEXICON).toHaveLength(5)
-    expect(LEXICON.flatMap(category => category.terms)).toHaveLength(27)
+    expect(LEXICON).toHaveLength(6)
+    expect(LEXICON.slice(0, 5).flatMap(category => category.terms)).toHaveLength(27)
+    expect(LEXICON.flatMap(category => category.terms)).toHaveLength(27 + MUSIC_LEXICON.terms.length)
     expect(new Set(EXERCISES.map(item => item.id)).size).toBe(48)
     expect(new Set(SONGS.map(item => item.id)).size).toBe(13)
   })

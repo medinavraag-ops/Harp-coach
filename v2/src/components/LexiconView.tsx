@@ -1,13 +1,14 @@
 import { useMemo, useState } from 'react'
 import { LEXICON } from '../data'
+import { foldGlossaryText } from '../lib/glossary'
 
 export function LexiconView() {
   const [query, setQuery] = useState('')
   const categories = useMemo(() => {
-    const search = query.trim().toLocaleLowerCase('fr')
+    const search = foldGlossaryText(query.trim())
     return LEXICON.map(category => ({
       ...category,
-      terms: category.terms.filter(term => !search || `${term.word} ${term.def}`.toLocaleLowerCase('fr').includes(search))
+      terms: category.terms.filter(term => !search || foldGlossaryText(`${term.word} ${term.def} ${term.aliases?.join(' ') ?? ''}`).includes(search))
     })).filter(category => category.terms.length > 0)
   }, [query])
   const count = categories.reduce((sum, category) => sum + category.terms.length, 0)
@@ -17,7 +18,7 @@ export function LexiconView() {
       <div className="filters">
         <label className="search-field">
           <span className="sr-only">Rechercher dans le lexique</span>
-          <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Rechercher : bend, pucker, position…" />
+          <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Rechercher : bend, staccato, tempo…" />
         </label>
         <span className="tag">{count} terme{count > 1 ? 's' : ''}</span>
       </div>
