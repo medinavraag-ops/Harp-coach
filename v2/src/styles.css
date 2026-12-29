@@ -3230,6 +3230,33 @@ p {
   margin-top: 0;
 }
 
+.song-course-player {
+  padding: 16px;
+  margin: 0 0 18px;
+}
+
+.course-credit {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.course-credit > strong {
+  color: var(--forest);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.course-credit > small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.song-course-player .youtube-player,
+.song-course-player .youtube-fallback {
+  margin-top: 12px;
+}
+
 .youtube-button {
   color: white;
   background: #c4302b;
@@ -3272,7 +3299,8 @@ p {
 }
 
 @media print {
-  .song-head-tools {
+  .song-head-tools,
+  .song-course-player {
     display: none !important;
   }
 }

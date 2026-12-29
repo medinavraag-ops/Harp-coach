@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { SONGS } from '../data'
-import { safeYoutubeUrl } from '../lib/youtube'
+import { SONG_COURSES, withCourseDefault } from '../data/courses'
+import { safeYoutubeUrl, youtubeEmbedUrl, youtubeSearchUrl } from '../lib/youtube'
 import type { AppData, Song } from '../types'
 import { Metronome } from './Metronome'
 import { SongEditor } from './SongEditor'
 import { StatusBadge, StatusPicker } from './StatusPicker'
 import { TabList } from './TabList'
+import { YoutubePlayer } from './YoutubePlayer'
 
 interface SongsViewProps {
   data: AppData
@@ -25,8 +27,9 @@ export function SongsView({ data, selectedId, onSelect, onStatusChange, onAddSon
   const [level, setLevel] = useState('Tous')
   const [query, setQuery] = useState('')
   const [editorMode, setEditorMode] = useState<EditorMode>('closed')
+  const [courseOpen, setCourseOpen] = useState(false)
   const songs = useMemo(() => [
-    ...SONGS.map(song => ({ ...song, ...data.songOverrides[song.id] })),
+    ...SONGS.map(song => withCourseDefault(song, data.songOverrides[song.id])),
     ...data.customSongs,
     ...data.customLicks,
     ...data.customRiffs
@@ -40,14 +43,24 @@ export function SongsView({ data, selectedId, onSelect, onStatusChange, onAddSon
   })
   const isCustomSong = selected ? data.customSongs.some(song => song.id === selected.id) : false
   const youtubeUrl = selected ? safeYoutubeUrl(selected.youtubeUrl) : null
+  const hasExplicitCourse = selected?.youtubeUrl !== undefined
+  const searchTerm = selected && typeof selected.yt === 'string' ? selected.yt : ''
+  const courseUrl = youtubeUrl ?? (selected && !hasExplicitCourse && searchTerm ? youtubeSearchUrl(searchTerm) : null)
+  const courseEmbed = courseUrl ? youtubeEmbedUrl(courseUrl) : null
+  const matchingCourse = selected ? SONG_COURSES[selected.id] : undefined
+  const courseDetails = matchingCourse && youtubeUrl === safeYoutubeUrl(matchingCourse.url) ? matchingCourse : undefined
   const tutorialUrl = selected?.tutoUrl?.startsWith('https://') ? selected.tutoUrl : null
 
-  useEffect(() => setEditorMode('closed'), [selectedId])
+  useEffect(() => {
+    setEditorMode('closed')
+    setCourseOpen(false)
+  }, [selectedId])
 
   const saveSong = (song: Song) => {
     if (editorMode === 'edit' && selected) onUpdateSong(selected.id, song)
     else onAddSong(song)
     setEditorMode('closed')
+    setCourseOpen(false)
     onSelect(song.id)
   }
 
@@ -62,7 +75,7 @@ export function SongsView({ data, selectedId, onSelect, onStatusChange, onAddSon
   return (
     <div className="view">
       <div className="view-header with-action">
-        <div><span className="eyebrow">Jouer et prendre plaisir</span><h2>Chansons</h2><p>Des tablatures compactes, ton métronome et tes liens YouTube.</p></div>
+        <div><span className="eyebrow">Jouer et prendre plaisir</span><h2>Chansons</h2><p>Des tablatures compactes, ton métronome et tes cours YouTube intégrés.</p></div>
         <button type="button" className="button primary" onClick={() => setEditorMode(current => current === 'create' ? 'closed' : 'create')}>
           {editorMode === 'create' ? 'Fermer' : '+ Ajouter'}
         </button>
@@ -90,17 +103,44 @@ export function SongsView({ data, selectedId, onSelect, onStatusChange, onAddSon
               onBpmChange={bpm => onUpdateSong(selected.id, { suggestedBpm: bpm })}
             />
             <section className="tool-card song-links-panel">
-              <span className="eyebrow">Ressources</span>
-              <h3>Écouter & modifier</h3>
-              {youtubeUrl ? (
-                <a className="button youtube-button" href={youtubeUrl} target="_blank" rel="noreferrer">▶ Ouvrir YouTube</a>
+              <span className="eyebrow">Cours & ressources</span>
+              <h3>Apprendre le morceau</h3>
+              {courseUrl ? (
+                <>
+                  <button
+                    type="button"
+                    className={`button ${courseOpen ? 'secondary' : 'primary'}`}
+                    aria-expanded={courseOpen}
+                    onClick={() => setCourseOpen(value => !value)}
+                  >
+                    {courseOpen ? '■ Masquer le cours' : '▶ Voir le cours dans l’appli'}
+                  </button>
+                  <a className="text-link" href={courseUrl} target="_blank" rel="noreferrer">
+                    {courseEmbed ? 'Ouvrir sur YouTube' : 'Ouvrir la recherche YouTube'} <span aria-hidden="true">↗</span>
+                  </a>
+                </>
               ) : (
-                <p>Ajoute un lien YouTube pour retrouver facilement ta vidéo de référence.</p>
+                <p>Ajoute le lien d’une vidéo de cours pour la lire directement dans la fiche.</p>
               )}
               {tutorialUrl && <a className="text-link" href={tutorialUrl} target="_blank" rel="noreferrer">Tutoriel externe <span aria-hidden="true">↗</span></a>}
-              <button type="button" className="button primary" onClick={() => setEditorMode('edit')}>Modifier la chanson</button>
+              <button type="button" className="button secondary" onClick={() => { setCourseOpen(false); setEditorMode('edit') }}>Modifier la chanson & le cours</button>
             </section>
           </div>
+          {editorMode === 'closed' && courseOpen && courseUrl && (
+            <section className="tool-card song-course-player" aria-label={`Cours vidéo de ${selected.title}`}>
+              <div className="course-credit">
+                <span className="eyebrow">{courseDetails ? 'Cours proposé' : courseEmbed ? 'Cours personnalisé' : 'Recherche YouTube'}</span>
+                <strong>{courseDetails?.title ?? `${selected.title} — cours vidéo`}</strong>
+                {courseDetails && <small>{courseDetails.creator}</small>}
+              </div>
+              <YoutubePlayer
+                key={courseUrl}
+                videoUrl={courseUrl}
+                title={courseDetails?.title ?? `${selected.title} — cours`}
+                searchHint="Ce lien est une recherche YouTube, pas une vidéo intégrable. Ouvre la recherche, choisis un cours, puis ajoute son lien direct avec « Modifier la chanson & le cours »."
+              />
+            </section>
+          )}
           <div className="song-meta">
             {selected.niveau && <span className="tag">{selected.niveau}</span>}
             {selected.position && <span className="tag">{selected.position} position</span>}
