@@ -3,6 +3,7 @@ import { SONGS } from '../data'
 import { SONG_COURSES, withCourseDefault } from '../data/courses'
 import { safeYoutubeUrl, youtubeEmbedUrl, youtubeSearchUrl } from '../lib/youtube'
 import type { AppData, Song } from '../types'
+import { AudioRecorder } from './AudioRecorder'
 import { Metronome } from './Metronome'
 import { SongEditor } from './SongEditor'
 import { StatusBadge, StatusPicker } from './StatusPicker'
@@ -75,7 +76,7 @@ export function SongsView({ data, selectedId, onSelect, onStatusChange, onAddSon
   return (
     <div className="view">
       <div className="view-header with-action">
-        <div><span className="eyebrow">Jouer et prendre plaisir</span><h2>Chansons</h2><p>Des tablatures compactes, ton métronome et tes cours YouTube intégrés.</p></div>
+        <div><span className="eyebrow">Jouer et prendre plaisir</span><h2>Chansons</h2><p>Des tablatures, ton métronome, tes cours et tes enregistrements.</p></div>
         <button type="button" className="button primary" onClick={() => setEditorMode(current => current === 'create' ? 'closed' : 'create')}>
           {editorMode === 'create' ? 'Fermer' : '+ Ajouter'}
         </button>
@@ -150,6 +151,12 @@ export function SongsView({ data, selectedId, onSelect, onStatusChange, onAddSon
           {selected.tempoInfo && <p className="info-note">{selected.tempoInfo}</p>}
           {selected.tips && <p className="tip-note"><strong>Conseil :</strong> {selected.tips}</p>}
           <StatusPicker value={data.progress[selected.id]?.status ?? 0} onChange={status => onStatusChange(selected.id, status)} label={`Niveau de maîtrise de ${selected.title}`} />
+          <AudioRecorder
+            key={selected.id}
+            exerciseId={`song-${selected.id}`}
+            exerciseTitle={selected.title}
+            emptyMessage="Aucune prise pour cette chanson."
+          />
           <TabList tabs={selected.tabs ?? []} />
           <div className="form-actions">
             <button type="button" className="button secondary" onClick={() => window.print()}>Imprimer</button>

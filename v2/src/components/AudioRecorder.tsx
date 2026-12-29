@@ -5,6 +5,7 @@ interface AudioRecorderProps {
   exerciseId: string
   exerciseTitle: string
   initialOpen?: boolean
+  emptyMessage?: string
 }
 
 interface RecordingView extends StoredRecording {
@@ -19,7 +20,7 @@ function preferredMimeType(): string {
     .find(type => MediaRecorder.isTypeSupported(type)) ?? ''
 }
 
-export function AudioRecorder({ exerciseId, exerciseTitle, initialOpen = false }: AudioRecorderProps) {
+export function AudioRecorder({ exerciseId, exerciseTitle, initialOpen = false, emptyMessage = 'Aucune prise pour cet exercice.' }: AudioRecorderProps) {
   const [open, setOpen] = useState(initialOpen)
   const [recordings, setRecordings] = useState<RecordingView[]>([])
   const [recording, setRecording] = useState(false)
@@ -260,7 +261,7 @@ export function AudioRecorder({ exerciseId, exerciseTitle, initialOpen = false }
           {saving && <p className="recording-status" role="status">Sauvegarde de la prise…</p>}
           {error && <p className="form-error" role="alert">{error}</p>}
           {loading && <p className="recorder-empty">Chargement des prises…</p>}
-          {!loading && recordings.length === 0 && !recording && <p className="recorder-empty">Aucune prise pour cet exercice.</p>}
+          {!loading && recordings.length === 0 && !recording && <p className="recorder-empty">{emptyMessage}</p>}
           {recordings.length > 0 && (
             <ul className="recording-list">
               {recordings.map(item => (
