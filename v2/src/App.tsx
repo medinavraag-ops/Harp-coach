@@ -5,11 +5,13 @@ import { Logo } from './components/Logo'
 import { SettingsView } from './components/SettingsView'
 import { SongsView } from './components/SongsView'
 import { ToolsView } from './components/ToolsView'
+import { WakeLockButton } from './components/WakeLockButton'
 import { parseBackup, serializeBackup } from './lib/backup'
 import { hashForView, viewFromHash, type View } from './lib/navigation'
 import { clearRecordings } from './lib/recordings'
 import { clearData, loadData, readLegacyData, saveData } from './lib/storage'
 import { updateSongInData } from './lib/songs'
+import { useScreenWakeLock } from './lib/wakeLock'
 import type { AppData, JamLink, Song } from './types'
 
 const navigation: { id: View; label: string; icon: string }[] = [
@@ -36,6 +38,7 @@ export default function App() {
   const [selectedSong, setSelectedSong] = useState<string | null>(null)
   const [notice, setNotice] = useState('')
   const [online, setOnline] = useState(() => navigator.onLine)
+  const wakeLockStatus = useScreenWakeLock(data?.settings.wakeLock ?? false)
 
   useEffect(() => {
     let active = true
@@ -213,6 +216,11 @@ export default function App() {
           <span><strong>HarpCoach</strong><small>V2 Vibe</small></span>
         </a>
         <div className="header-actions">
+          <WakeLockButton
+            enabled={data.settings.wakeLock}
+            status={wakeLockStatus}
+            onChange={wakeLock => commit(current => ({ ...current, settings: { ...current.settings, wakeLock } }))}
+          />
           <span className={online ? 'connection online' : 'connection offline'}><span aria-hidden="true" />{online ? 'En ligne' : 'Hors ligne'}</span>
           <span className="beta-badge">Version expérimentale</span>
           <a className="v1-link" href="../">Ouvrir la V1 <span aria-hidden="true">↗</span></a>
@@ -271,7 +279,9 @@ export default function App() {
             <SettingsView
               data={data}
               notice={notice}
+              wakeLockStatus={wakeLockStatus}
               onNameChange={name => commit(current => ({ ...current, settings: { ...current.settings, name } }))}
+              onWakeLockChange={wakeLock => commit(current => ({ ...current, settings: { ...current.settings, wakeLock } }))}
               onExport={exportBackup}
               onImport={importBackup}
               onImportLegacy={importLegacy}

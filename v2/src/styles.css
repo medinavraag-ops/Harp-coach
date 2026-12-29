@@ -209,6 +209,69 @@ p {
   background: rgba(255, 255, 255, 0.1);
 }
 
+.wake-lock-button {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  min-height: 36px;
+  padding: 7px 10px;
+  color: #d8e6dc;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 9px;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.wake-lock-button[aria-checked="true"] {
+  color: #fff1d6;
+  background: rgba(232, 111, 69, 0.18);
+  border-color: rgba(245, 177, 152, 0.55);
+}
+
+.wake-lock-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.wake-lock-icon {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.wake-lock-setting {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.wake-lock-setting > input {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--forest);
+}
+
+.wake-lock-setting > span {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.wake-lock-setting strong {
+  color: var(--forest);
+  font-size: 14px;
+}
+
+.wake-lock-setting small {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
 .app-shell {
   display: grid;
   grid-template-columns: 224px minmax(0, 1fr);
@@ -1736,6 +1799,16 @@ p {
 
   .beta-badge {
     display: none;
+  }
+
+  .wake-lock-label {
+    display: none;
+  }
+
+  .wake-lock-button {
+    justify-content: center;
+    width: 36px;
+    padding: 7px;
   }
 }
 

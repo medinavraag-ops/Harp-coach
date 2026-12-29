@@ -70,5 +70,14 @@ describe('sauvegardes compatibles V1', () => {
     expect(first).not.toBe(second)
     expect(first.progress).not.toBe(second.progress)
     expect(first.jamLinks).not.toBe(second.jamLinks)
+    expect(first.settings.wakeLock).toBe(true)
+  })
+
+  it('conserve le choix du maintien d’écran et reste compatible avec les anciennes sauvegardes', () => {
+    const disabled = normalizeBackup({ settings: { name: 'Damien', wakeLock: false } }, now)
+    expect(disabled.settings).toEqual({ name: 'Damien', wakeLock: false })
+    expect(parseBackup(serializeBackup(disabled)).settings).toEqual(disabled.settings)
+    expect(normalizeBackup({ settings: { name: 'Damien' } }, now).settings.wakeLock).toBe(true)
+    expect(normalizeBackup({ settings: { wakeLock: 'invalide' } }, now).settings.wakeLock).toBe(true)
   })
 })

@@ -1,9 +1,12 @@
 import type { AppData } from '../types'
+import { wakeLockMessage, type WakeLockStatus } from '../lib/wakeLock'
 
 interface SettingsViewProps {
   data: AppData
   notice: string
+  wakeLockStatus: WakeLockStatus
   onNameChange: (name: string) => void
+  onWakeLockChange: (enabled: boolean) => void
   onExport: () => void
   onImport: (file: File) => void
   onImportLegacy: () => void
@@ -15,7 +18,7 @@ function formatDate(value: string): string {
   return Number.isNaN(date.getTime()) ? 'date inconnue' : date.toLocaleString('fr-FR')
 }
 
-export function SettingsView({ data, notice, onNameChange, onExport, onImport, onImportLegacy, onReset }: SettingsViewProps) {
+export function SettingsView({ data, notice, wakeLockStatus, onNameChange, onWakeLockChange, onExport, onImport, onImportLegacy, onReset }: SettingsViewProps) {
   const itemCount = Object.keys(data.progress).length
   const creationCount = data.customSongs.length + data.customLicks.length + data.customRiffs.length + data.jamLinks.length
 
@@ -28,9 +31,26 @@ export function SettingsView({ data, notice, onNameChange, onExport, onImport, o
         <label className="field"><span>Comment veux-tu être accueilli ?</span><input value={data.settings.name} maxLength={60} onChange={event => onNameChange(event.target.value)} placeholder="Ton prénom" /></label>
       </section>
 
+      <section className="settings-card">
+        <div className="section-heading"><div><span className="eyebrow">Confort de pratique</span><h3>Écran & mise en veille</h3></div></div>
+        <label className="wake-lock-setting">
+          <input
+            type="checkbox"
+            checked={data.settings.wakeLock}
+            disabled={wakeLockStatus === 'unsupported'}
+            onChange={event => onWakeLockChange(event.target.checked)}
+          />
+          <span>
+            <strong>Garder l’écran allumé dans HarpCoach</strong>
+            <small>Le maintien est actif uniquement lorsque cette page est visible. Le navigateur et le mode économie d’énergie de l’appareil peuvent imposer leurs propres limites.</small>
+          </span>
+        </label>
+        <p className="info-note" role="status">{wakeLockMessage(wakeLockStatus, data.settings.wakeLock)}</p>
+      </section>
+
       <section className="settings-card backup-settings">
         <div className="section-heading"><div><span className="eyebrow">Multi-appareils avec GitHub</span><h3>Sauvegarde JSON</h3></div><span className="tool-icon" aria-hidden="true">⇩</span></div>
-        <p>Le fichier contient ta progression, tes notes, tes chansons, tes licks, tes riffs, tes liens de jam et tes modifications. Il est compatible avec la V1.</p>
+        <p>Le fichier contient ta progression, tes notes, tes chansons, tes licks, tes riffs, tes liens de jam, tes modifications et tes réglages. Il est compatible avec la V1.</p>
         <p className="info-note">Les enregistrements audio sont stockés séparément dans ce navigateur. Télécharge chaque prise depuis son exercice pour la conserver ou la transférer.</p>
         <div className="form-actions">
           <button type="button" className="button primary" onClick={onExport}>⬇ Exporter ma sauvegarde</button>
