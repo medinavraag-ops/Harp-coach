@@ -9,7 +9,7 @@ import { parseBackup, serializeBackup } from './lib/backup'
 import { hashForView, viewFromHash, type View } from './lib/navigation'
 import { clearData, loadData, readLegacyData, saveData } from './lib/storage'
 import { updateSongInData } from './lib/songs'
-import type { AppData, Song } from './types'
+import type { AppData, JamLink, Song } from './types'
 
 const navigation: { id: View; label: string; icon: string }[] = [
   { id: 'home', label: 'Accueil', icon: '⌂' },
@@ -168,6 +168,14 @@ export default function App() {
     commit(current => ({ ...current, customSongs: current.customSongs.filter(song => song.id !== id) }))
   }
 
+  const addJamLink = (link: JamLink) => {
+    commit(current => ({ ...current, jamLinks: [...current.jamLinks, link] }))
+  }
+
+  const deleteJamLink = (id: string) => {
+    commit(current => ({ ...current, jamLinks: current.jamLinks.filter(link => link.id !== id) }))
+  }
+
   if (loadError) {
     return (
       <main className="loading-screen">
@@ -248,7 +256,15 @@ export default function App() {
               onDeleteSong={deleteSong}
             />
           )}
-          {view === 'tools' && <ToolsView />}
+          {view === 'tools' && (
+            <ToolsView
+              data={data}
+              onStatusChange={updateStatus}
+              onNoteChange={updateNote}
+              onAddJamLink={addJamLink}
+              onDeleteJamLink={deleteJamLink}
+            />
+          )}
           {view === 'settings' && (
             <SettingsView
               data={data}

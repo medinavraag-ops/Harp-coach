@@ -20,12 +20,14 @@ describe('sauvegardes compatibles V1', () => {
     expect(data.customLicks).toHaveLength(1)
     expect(data.customRiffs).toHaveLength(1)
     expect(data.songOverrides.s1.title).toBe('Titre modifié')
+    expect(data.jamLinks).toEqual([])
   })
 
   it('accepte l’ancien format où l’objet racine est la progression', () => {
     const data = normalizeBackup({ p1e1: { status: 3 } }, now)
     expect(data.progress.p1e1.status).toBe(3)
     expect(data.customSongs).toEqual([])
+    expect(data.jamLinks).toEqual([])
   })
 
   it('produit un JSON relisible par la V1 et par la V2', () => {
@@ -37,7 +39,20 @@ describe('sauvegardes compatibles V1', () => {
     expect(raw).toHaveProperty('customLicks')
     expect(raw).toHaveProperty('customRiffs')
     expect(raw).toHaveProperty('songOverrides')
+    expect(raw).toHaveProperty('jamLinks')
     expect(parseBackup(serialized)).toEqual(data)
+  })
+
+  it('sauvegarde les liens de jam et rejette les URL invalides ou dupliquées', () => {
+    const data = normalizeBackup({
+      jamLinks: [
+        { id: 'jam-1', title: ' Mon jam ', url: 'https://youtu.be/abc123', key: 'Sol', bpm: 500 },
+        { id: 'jam-2', title: 'Lien invalide', url: 'https://vimeo.com/123' },
+        { id: 'jam-1', title: 'Doublon', url: 'https://youtu.be/other' }
+      ]
+    }, now)
+    expect(data.jamLinks).toEqual([{ id: 'jam-1', title: 'Mon jam', url: 'https://youtu.be/abc123', key: 'Sol', bpm: 240 }])
+    expect(parseBackup(serializeBackup(data)).jamLinks).toEqual(data.jamLinks)
   })
 
   it('borne les statuts et refuse les fichiers invalides', () => {
@@ -54,5 +69,6 @@ describe('sauvegardes compatibles V1', () => {
     expect(first).toEqual(second)
     expect(first).not.toBe(second)
     expect(first.progress).not.toBe(second.progress)
+    expect(first.jamLinks).not.toBe(second.jamLinks)
   })
 })

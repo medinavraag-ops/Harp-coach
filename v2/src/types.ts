@@ -101,6 +101,27 @@ export interface ProgressEntry {
   [key: string]: unknown
 }
 
+export interface JamLink {
+  id: string
+  title: string
+  url: string
+  description?: string
+  category?: string
+  key?: string
+  position?: string
+  bpm?: number
+}
+
+export interface ImproExercise {
+  id: string
+  title: string
+  duration: string
+  tonality: string
+  position: string
+  objective: string
+  steps: string[]
+}
+
 export interface AppData {
   version: 2
   updatedAt: string
@@ -109,6 +130,7 @@ export interface AppData {
   customLicks: Song[]
   customRiffs: Song[]
   songOverrides: Record<string, Partial<Song>>
+  jamLinks: JamLink[]
   settings: {
     name: string
   }

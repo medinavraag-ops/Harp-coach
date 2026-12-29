@@ -17,6 +17,10 @@ export function normalizeYoutubeUrl(value: string): string {
   return url.toString()
 }
 
+export function youtubeSearchUrl(query: string): string {
+  return `https://www.youtube.com/results?search_query=${encodeURIComponent(query.trim())}`
+}
+
 export function safeYoutubeUrl(value: unknown): string | null {
   if (typeof value !== 'string') return null
   try {

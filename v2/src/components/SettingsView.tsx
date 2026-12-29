@@ -17,7 +17,7 @@ function formatDate(value: string): string {
 
 export function SettingsView({ data, notice, onNameChange, onExport, onImport, onImportLegacy, onReset }: SettingsViewProps) {
   const itemCount = Object.keys(data.progress).length
-  const creationCount = data.customSongs.length + data.customLicks.length + data.customRiffs.length
+  const creationCount = data.customSongs.length + data.customLicks.length + data.customRiffs.length + data.jamLinks.length
 
   return (
     <div className="view settings-view">
@@ -30,13 +30,13 @@ export function SettingsView({ data, notice, onNameChange, onExport, onImport, o
 
       <section className="settings-card backup-settings">
         <div className="section-heading"><div><span className="eyebrow">Multi-appareils avec GitHub</span><h3>Sauvegarde JSON</h3></div><span className="tool-icon" aria-hidden="true">⇩</span></div>
-        <p>Le fichier contient ta progression, tes notes, tes chansons, tes licks, tes riffs et tes modifications. Il est compatible avec la V1.</p>
+        <p>Le fichier contient ta progression, tes notes, tes chansons, tes licks, tes riffs, tes liens de jam et tes modifications. Il est compatible avec la V1.</p>
         <div className="form-actions">
           <button type="button" className="button primary" onClick={onExport}>⬇ Exporter ma sauvegarde</button>
           <label className="button secondary file-button">⬆ Importer un fichier<input type="file" accept=".json,application/json" onChange={event => { const file = event.target.files?.[0]; if (file) onImport(file); event.target.value = '' }} /></label>
         </div>
         {notice && <p className="notice" role="status">{notice}</p>}
-        <div className="data-summary"><span><strong>{itemCount}</strong> éléments avec progression</span><span><strong>{creationCount}</strong> créations personnelles</span><span>Mis à jour : {formatDate(data.updatedAt)}</span></div>
+        <div className="data-summary"><span><strong>{itemCount}</strong> éléments avec progression</span><span><strong>{creationCount}</strong> créations et liens personnels</span><span>Mis à jour : {formatDate(data.updatedAt)}</span></div>
       </section>
 
       <section className="settings-card github-instructions">
