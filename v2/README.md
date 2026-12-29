@@ -11,6 +11,7 @@ Version expérimentale de HarpCoach, déployée sous `/Harp-coach/v2/`. La versi
 - Dans Outils, onglet Jam avec backing tracks, lecteur YouTube intégré et liens personnels sauvegardés.
 - Dans Exercices, onglet Improvisation avec tonalités, gammes, principes et six exercices suivables.
 - Lecteur de backing track directement dans chaque exercice d’improvisation, avec lien YouTube externe de secours.
+- Enregistreur micro dans chaque exercice, avec réécoute, téléchargement et stockage IndexedDB séparé des sauvegardes JSON.
 - Création et modification de morceaux avec tablatures, paroles, tempo et lien YouTube validé.
 - Tablatures colorées par souffle et technique, signes de bends, accords condensés et durées en exposant.
 - Métronome compact réglable en tête de chaque fiche chanson, avec tempo sauvegardé.

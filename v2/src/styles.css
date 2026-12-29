@@ -3814,3 +3814,141 @@ p {
     display: none !important;
   }
 }
+
+.audio-recorder {
+  margin: 14px 0;
+  overflow: hidden;
+  background: #f4f5ef;
+  border: 1px solid #d8ddd5;
+  border-radius: 11px;
+}
+
+.recorder-toggle {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  color: var(--forest);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 750;
+  text-align: left;
+}
+
+.recorder-toggle:hover {
+  background: #e7ebe4;
+}
+
+.recorder-toggle[aria-expanded="true"] {
+  border-bottom: 1px solid #d8ddd5;
+}
+
+.recorder-body {
+  padding: 14px;
+}
+
+.recorder-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.recorder-time {
+  color: var(--forest);
+  font-family: ui-monospace, monospace;
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.recording-status {
+  margin: 10px 0 0;
+  color: #9b4729;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.recorder-empty {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.recording-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  margin: 14px 0 0;
+  list-style: none;
+}
+
+.recording-item {
+  padding: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.recording-item-header {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: var(--forest);
+  font-size: 11px;
+}
+
+.recording-item-header > span {
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+}
+
+.recording-item audio {
+  display: block;
+  width: 100%;
+  height: 40px;
+  margin: 8px 0;
+}
+
+.recording-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.recording-item-actions .button {
+  min-height: 38px;
+  font-size: 11px;
+}
+
+.recorder-body > .info-note {
+  margin-bottom: 0;
+}
+
+@media (max-width: 480px) {
+  .recorder-controls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .recorder-time {
+    align-self: flex-end;
+  }
+
+  .recording-item-actions .button {
+    flex: 1;
+  }
+}
+
+@media print {
+  .audio-recorder {
+    display: none !important;
+  }
+}
