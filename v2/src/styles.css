@@ -3711,3 +3711,106 @@ p {
     display: none !important;
   }
 }
+
+.youtube-player {
+  margin-top: 14px;
+}
+
+.youtube-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #111820;
+  border-radius: 12px;
+}
+
+.youtube-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.youtube-player > p,
+.youtube-fallback > p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.youtube-player > p a {
+  color: var(--forest);
+  font-weight: 750;
+}
+
+.youtube-fallback {
+  padding: 14px;
+  margin-top: 12px;
+  background: #fff7ed;
+  border: 1px solid #ead7bd;
+  border-radius: 10px;
+}
+
+.youtube-fallback > p {
+  margin: 0 0 6px;
+}
+
+.impro-track-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: end;
+  padding: 14px;
+  margin: 16px 0 18px;
+  background: #eef0e9;
+  border: 1px solid #dde2d8;
+  border-radius: 11px;
+}
+
+.impro-track-picker > p {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.exercise-jam-toggle {
+  margin: 10px 0 12px;
+}
+
+.exercise-jam-player {
+  padding: 12px;
+  margin: 0 0 14px;
+  background: #e9ede7;
+  border: 1px solid #d5ddd3;
+  border-radius: 11px;
+}
+
+.exercise-jam-player > p {
+  margin: 0;
+  color: var(--forest);
+  font-size: 11px;
+}
+
+.exercise-jam-player .youtube-player {
+  margin-top: 10px;
+}
+
+@media (max-width: 700px) {
+  .impro-track-picker {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .youtube-player,
+  .youtube-fallback,
+  .exercise-jam-toggle,
+  .exercise-jam-player,
+  .impro-track-picker {
+    display: none !important;
+  }
+}

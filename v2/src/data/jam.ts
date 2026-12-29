@@ -5,42 +5,42 @@ export const JAM_TRACKS: JamLink[] = [
   {
     id: 'builtin-jam-g-60',
     title: 'Blues en Sol · 60 BPM',
-    description: 'Un blues 12 mesures lent pour installer le draw chord et prendre le temps de respirer. Recherche YouTube de backing track.',
+    description: 'Vidéo de Cliff Smith Backing Tracks, lisible dans l’appli. Un blues 12 mesures lent pour installer le draw chord et respirer.',
     category: 'Blues',
     key: 'Sol',
     position: '2e position · harmonica en Do',
     bpm: 60,
-    url: youtubeSearchUrl('12 bar blues backing track G 60 bpm harmonica')
+    url: 'https://www.youtube.com/watch?v=utYggSK_vps'
   },
   {
     id: 'builtin-jam-g-90',
     title: 'Blues en Sol · 90 BPM',
-    description: 'Le même terrain de jam avec plus de mouvement pour travailler les motifs et les silences. Recherche YouTube de backing track.',
+    description: 'Vidéo de Stu Studio, lisible dans l’appli. Un blues en Sol avec basses et batterie pour travailler motifs et silences.',
     category: 'Blues',
     key: 'Sol',
     position: '2e position · harmonica en Do',
     bpm: 90,
-    url: youtubeSearchUrl('12 bar blues backing track G 90 bpm harmonica')
+    url: 'https://www.youtube.com/watch?v=_LYRAYuHcFU'
   },
   {
     id: 'builtin-jam-c-80',
     title: 'Blues en Do · 80 BPM',
-    description: 'Une grille en Do pour jouer en première position et retrouver facilement ta note maison. Recherche YouTube de backing track.',
+    description: 'Vidéo de Big Jam Tracks, lisible dans l’appli. Une grille en Do avec basse et batterie pour jouer en première position.',
     category: 'Blues',
     key: 'Do',
     position: '1re position · harmonica en Do',
     bpm: 80,
-    url: youtubeSearchUrl('12 bar blues backing track C 80 bpm harmonica')
+    url: 'https://www.youtube.com/watch?v=8jrexPYJjF0'
   },
   {
     id: 'builtin-jam-d-minor-70',
-    title: 'Mineur en Ré · 70 BPM',
-    description: 'Une ambiance mineure pour explorer la troisième position et les phrases plus sombres. Recherche YouTube de backing track.',
-    category: 'Mineur',
-    key: 'Ré mineur',
+    title: 'Ré dorien · 70 BPM',
+    description: 'Vidéo de Reedz Jam Tracks, lisible dans l’appli. Une ballade acoustique en Ré dorien pour explorer la troisième position.',
+    category: 'Modal',
+    key: 'Ré dorien',
     position: '3e position · harmonica en Do',
     bpm: 70,
-    url: youtubeSearchUrl('D minor backing track 70 bpm harmonica')
+    url: 'https://www.youtube.com/watch?v=2yLCqv4rtj4'
   },
   {
     id: 'builtin-jam-saints-80',

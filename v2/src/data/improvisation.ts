@@ -56,7 +56,7 @@ export const IMPROVISATION_EXERCISES: ImproExercise[] = [
     position: '2e position',
     objective: 'Faire de ↓2 (Sol) un point d’arrivée naturel.',
     steps: [
-      'Lance le blues en Sol à 60 BPM dans l’onglet Jam.',
+      'Ouvre le blues en Sol à 60 BPM avec « Voir avec le backing track » dans cet exercice.',
       'Joue ↓2 au début et à la fin de chaque phrase.',
       'Entre les deux, utilise seulement ↑3, ↓1 ou ↓4, puis reviens à ↓2.'
     ]
@@ -121,7 +121,7 @@ export const IMPROVISATION_EXERCISES: ImproExercise[] = [
     position: '2e position',
     objective: 'Rassembler note maison, motif, silence et blue note.',
     steps: [
-      'Choisis quatre notes maximum et lance une grille de 12 mesures.',
+      'Choisis quatre notes maximum et ouvre une grille de 12 mesures avec le lecteur intégré.',
       'Joue un solo d’une minute avec au moins trois silences.',
       'Si possible, enregistre-toi et note une réussite et un point à améliorer.'
     ]

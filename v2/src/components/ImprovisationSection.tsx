@@ -1,7 +1,10 @@
+import { useState } from 'react'
+import { JAM_TRACKS } from '../data/jam'
 import { IMPROVISATION_EXERCISES, IMPROVISATION_HARMONICA_KEYS, IMPROVISATION_KEYS, IMPROVISATION_PRINCIPLES } from '../data/improvisation'
 import { getProgressStats } from '../lib/progress'
 import type { AppData } from '../types'
 import { StatusBadge, StatusPicker } from './StatusPicker'
+import { YoutubePlayer } from './YoutubePlayer'
 
 interface ImprovisationSectionProps {
   data: AppData
@@ -10,7 +13,12 @@ interface ImprovisationSectionProps {
 }
 
 export function ImprovisationSection({ data, onStatusChange, onNoteChange }: ImprovisationSectionProps) {
+  const [selectedTrackId, setSelectedTrackId] = useState(JAM_TRACKS[0].id)
+  const [visiblePlayerId, setVisiblePlayerId] = useState<string | null>(null)
+  const tracks = [...JAM_TRACKS, ...data.jamLinks]
+  const selectedTrack = tracks.find(track => track.id === selectedTrackId) ?? tracks[0]
   const stats = getProgressStats(data.progress, IMPROVISATION_EXERCISES.map(exercise => exercise.id))
+
   return (
     <div className="impro-view">
       <section className="tool-card">
@@ -54,27 +62,54 @@ export function ImprovisationSection({ data, onStatusChange, onNoteChange }: Imp
       </section>
 
       <section className="tool-card">
-        <div className="section-heading"><div><span className="eyebrow">À jouer avec l’onglet Jam</span><h3>Exercices d’improvisation</h3></div><span className="tag">{stats.mastered}/{stats.total} maîtrisés</span></div>
+        <div className="section-heading"><div><span className="eyebrow">Avec le lecteur intégré</span><h3>Exercices d’improvisation</h3></div><span className="tag">{stats.mastered}/{stats.total} maîtrisés</span></div>
+        <div className="impro-track-picker">
+          <label className="field">
+            <span>Backing track à utiliser</span>
+            <select value={selectedTrackId} onChange={event => setSelectedTrackId(event.target.value)}>
+              {tracks.map(track => <option key={track.id} value={track.id}>{track.title}{track.key ? ` · ${track.key}` : ''}{track.bpm ? ` · ${track.bpm} BPM` : ''}</option>)}
+            </select>
+          </label>
+          <p>Choisis le morceau, puis ouvre-le dans l’exercice avec <strong>« Voir avec le backing track »</strong>. Appuie ensuite sur Play dans le lecteur YouTube, sans quitter la page.</p>
+        </div>
         <div className="impro-exercise-list">
-          {IMPROVISATION_EXERCISES.map(exercise => (
-            <article className="impro-exercise" key={exercise.id}>
-              <div className="impro-exercise-header">
-                <div><span className="eyebrow">{exercise.duration} · {exercise.position}</span><h3>{exercise.title}</h3></div>
-                <StatusBadge status={data.progress[exercise.id]?.status ?? 0} />
-              </div>
-              <span className="tag">{exercise.tonality}</span>
-              <p>{exercise.objective}</p>
-              <details className="impro-steps">
-                <summary>Voir les étapes</summary>
-                <ol className="steps-list">{exercise.steps.map((step, index) => <li key={index}>{step}</li>)}</ol>
-              </details>
-              <StatusPicker value={data.progress[exercise.id]?.status ?? 0} onChange={status => onStatusChange(exercise.id, status)} label={`Niveau de maîtrise de ${exercise.title}`} />
-              <label className="field">
-                <span>Ma note personnelle</span>
-                <textarea rows={2} value={data.progress[exercise.id]?.note ?? ''} placeholder="Ce qui fonctionne, ce que je veux retravailler…" onChange={event => onNoteChange(exercise.id, event.target.value)} />
-              </label>
-            </article>
-          ))}
+          {IMPROVISATION_EXERCISES.map(exercise => {
+            const playerVisible = visiblePlayerId === exercise.id
+            return (
+              <article className="impro-exercise" key={exercise.id}>
+                <div className="impro-exercise-header">
+                  <div><span className="eyebrow">{exercise.duration} · {exercise.position}</span><h3>{exercise.title}</h3></div>
+                  <StatusBadge status={data.progress[exercise.id]?.status ?? 0} />
+                </div>
+                <span className="tag">{exercise.tonality}</span>
+                <p>{exercise.objective}</p>
+                <button
+                  type="button"
+                  className="button secondary exercise-jam-toggle"
+                  aria-expanded={playerVisible}
+                  aria-controls={`jam-player-${exercise.id}`}
+                  onClick={() => setVisiblePlayerId(current => current === exercise.id ? null : exercise.id)}
+                >
+                  {playerVisible ? '■ Masquer le backing track' : '▶ Voir avec le backing track'}
+                </button>
+                {playerVisible && (
+                  <div className="exercise-jam-player" id={`jam-player-${exercise.id}`}>
+                    <p>Morceau sélectionné : <strong>{selectedTrack.title}</strong></p>
+                    <YoutubePlayer key={selectedTrack.id} videoUrl={selectedTrack.url} title={`${exercise.title} · ${selectedTrack.title}`} />
+                  </div>
+                )}
+                <details className="impro-steps">
+                  <summary>Voir les étapes</summary>
+                  <ol className="steps-list">{exercise.steps.map((step, index) => <li key={index}>{step}</li>)}</ol>
+                </details>
+                <StatusPicker value={data.progress[exercise.id]?.status ?? 0} onChange={status => onStatusChange(exercise.id, status)} label={`Niveau de maîtrise de ${exercise.title}`} />
+                <label className="field">
+                  <span>Ma note personnelle</span>
+                  <textarea rows={2} value={data.progress[exercise.id]?.note ?? ''} placeholder="Ce qui fonctionne, ce que je veux retravailler…" onChange={event => onNoteChange(exercise.id, event.target.value)} />
+                </label>
+              </article>
+            )
+          })}
         </div>
       </section>
     </div>

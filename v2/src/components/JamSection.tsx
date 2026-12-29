@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { JAM_TRACKS } from '../data/jam'
-import { normalizeYoutubeUrl, safeYoutubeUrl } from '../lib/youtube'
+import { normalizeYoutubeUrl, safeYoutubeUrl, youtubeEmbedUrl } from '../lib/youtube'
 import type { JamLink } from '../types'
+import { YoutubePlayer } from './YoutubePlayer'
 
 interface JamSectionProps {
   customLinks: JamLink[]
@@ -10,7 +11,9 @@ interface JamSectionProps {
 }
 
 function JamCard({ track, onDelete }: { track: JamLink; onDelete?: (id: string) => void }) {
+  const [playing, setPlaying] = useState(false)
   const url = safeYoutubeUrl(track.url)
+  const embedUrl = youtubeEmbedUrl(track.url)
   if (!url) return null
   return (
     <article className="jam-card">
@@ -22,11 +25,13 @@ function JamCard({ track, onDelete }: { track: JamLink; onDelete?: (id: string) 
       {track.position && <small>{track.position}</small>}
       {track.description && <p>{track.description}</p>}
       <div className="jam-card-actions">
-        <a className="button secondary" href={url} target="_blank" rel="noreferrer">▶ Ouvrir YouTube</a>
+        {embedUrl && <button type="button" className="button primary" aria-expanded={playing} onClick={() => setPlaying(value => !value)}>{playing ? '■ Masquer le lecteur' : '▶ Lire dans l’appli'}</button>}
+        <a className="button secondary" href={url} target="_blank" rel="noreferrer">{embedUrl ? 'Ouvrir sur YouTube' : 'Rechercher sur YouTube'}</a>
         {onDelete && <button type="button" className="button danger" onClick={() => {
           if (window.confirm(`Supprimer le lien « ${track.title} » ?`)) onDelete(track.id)
         }}>Supprimer</button>}
       </div>
+      {playing && embedUrl && <YoutubePlayer videoUrl={track.url} title={track.title} />}
     </article>
   )
 }
@@ -78,8 +83,8 @@ export function JamSection({ customLinks, onAdd, onDelete }: JamSectionProps) {
     <div className="jam-view">
       <section className="tool-card">
         <div className="section-heading"><div><span className="eyebrow">Jouer avec un backing track</span><h3>Mes morceaux de jam</h3></div><span className="tool-icon" aria-hidden="true">♫</span></div>
-        <p>Choisis une tonalité et un tempo, ouvre YouTube dans un autre onglet, puis joue par-dessus.</p>
-        <p className="info-note">Les propositions ci-dessous ouvrent une <strong>recherche YouTube</strong> pour trouver un backing track correspondant. Ajoute ensuite ton lien préféré dans « Mes liens » pour un accès direct.</p>
+        <p>Choisis une tonalité et un tempo, puis lis la vidéo ici ou ouvre-la dans un autre onglet.</p>
+        <p className="info-note">Les <strong>liens directs</strong> peuvent être lus dans l’application. Les propositions restantes ouvrent une <strong>recherche YouTube</strong> : ajoute ensuite le lien direct de ta vidéo pour la lire ici et dans les exercices d’improvisation.</p>
         <div className="jam-grid">{JAM_TRACKS.map(track => <JamCard key={track.id} track={track} />)}</div>
       </section>
 
@@ -89,8 +94,8 @@ export function JamSection({ customLinks, onAdd, onDelete }: JamSectionProps) {
           <summary>＋ Ajouter un lien YouTube personnel</summary>
           <form className="jam-add-form" onSubmit={submit}>
             <label className="field"><span>Titre du morceau *</span><input value={title} onChange={event => setTitle(event.target.value)} placeholder="Mon blues en Sol" required /></label>
-            <label className="field"><span>Lien YouTube *</span><input type="url" value={url} onChange={event => setUrl(event.target.value)} placeholder="https://youtu.be/..." required /></label>
-            <label className="field"><span>Tonalité</span><input value={key} onChange={event => setKey(event.target.value)} placeholder="Sol, Do, Ré mineur…" /></label>
+            <label className="field"><span>Lien YouTube *</span><input type="url" value={url} onChange={event => setUrl(event.target.value)} placeholder="https://youtu.be/..." required /><small>Un lien de vidéo direct pourra être lu dans l’appli et dans les exercices d’improvisation.</small></label>
+            <label className="field"><span>Tonalité</span><input value={key} onChange={event => setKey(event.target.value)} placeholder="Sol, Do, Ré dorien…" /></label>
             <label className="field"><span>Tempo facultatif</span><input type="number" min="30" max="240" value={bpm} onChange={event => setBpm(event.target.value)} placeholder="80 BPM" /></label>
             {error && <p className="form-error" role="alert">{error}</p>}
             <div className="form-actions"><button type="submit" className="button primary">Enregistrer le lien</button></div>

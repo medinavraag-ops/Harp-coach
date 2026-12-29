@@ -29,3 +29,24 @@ export function safeYoutubeUrl(value: unknown): string | null {
     return null
   }
 }
+
+export function youtubeVideoId(value: unknown): string | null {
+  const normalized = safeYoutubeUrl(value)
+  if (!normalized) return null
+  const url = new URL(normalized)
+  const hostname = url.hostname.toLowerCase()
+  let candidate = ''
+  if (hostname === 'youtu.be' || hostname.endsWith('.youtu.be')) {
+    candidate = url.pathname.split('/')[1] ?? ''
+  } else if (url.pathname === '/watch') {
+    candidate = url.searchParams.get('v') ?? ''
+  } else {
+    candidate = url.pathname.match(/^\/(?:embed|shorts|live)\/([A-Za-z0-9_-]{11})(?:\/|$)/)?.[1] ?? ''
+  }
+  return /^[A-Za-z0-9_-]{11}$/.test(candidate) ? candidate : null
+}
+
+export function youtubeEmbedUrl(value: unknown): string | null {
+  const id = youtubeVideoId(value)
+  return id ? `https://www.youtube-nocookie.com/embed/${id}` : null
+}
