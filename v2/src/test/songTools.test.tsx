@@ -62,4 +62,21 @@ describe('outils de fiche chanson', () => {
     expect(html).toContain('Modifier la chanson')
     expect(html).not.toContain('<iframe')
   })
+
+  it('ajoute un enregistreur distinct aux chansons intégrées et personnelles', () => {
+    const builtIn = renderToString(
+      <SongsView data={normalizeBackup({})} selectedId="s1" onSelect={noop} onStatusChange={noop} onAddSong={noop} onUpdateSong={noop} onDeleteSong={noop} />
+    )
+    expect(builtIn).toContain('Enregistrer ma pratique')
+    expect(builtIn).toContain('aria-controls="recorder-song-s1"')
+    expect(builtIn).toContain('aria-label="Ouvrir l’enregistreur de Mannish Boy"')
+    expect(builtIn).not.toContain('<audio')
+
+    const custom = renderToString(
+      <SongsView data={normalizeBackup({ customSongs: [song] })} selectedId="custom-1" onSelect={noop} onStatusChange={noop} onAddSong={noop} onUpdateSong={noop} onDeleteSong={noop} />
+    )
+    expect(custom).toContain('aria-controls="recorder-song-custom-1"')
+    expect(custom).toContain('aria-label="Ouvrir l’enregistreur de Mon morceau"')
+    expect(custom).not.toContain('<audio')
+  })
 })

@@ -24,4 +24,12 @@ describe('enregistrements audio', () => {
       mimeType: 'audio/webm;codecs=opus'
     })).toBe('harpcoach-impro-maison-test-2026-12-29.webm')
   })
+
+  it('distingue les prises de chansons dans les noms de fichiers', () => {
+    expect(recordingFilename({
+      exerciseId: 'song-s1',
+      createdAt: '2026-12-29T10:00:00.000Z',
+      mimeType: 'audio/mp4'
+    })).toBe('harpcoach-song-s1-2026-12-29.m4a')
+  })
 })

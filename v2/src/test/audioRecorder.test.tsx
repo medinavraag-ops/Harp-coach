@@ -20,4 +20,15 @@ describe('enregistreur de pratique', () => {
     expect(html).not.toContain('<audio')
     expect(html).not.toContain('Micro actif')
   })
+
+  it('utilise une clé et un message spécifiques pour une chanson', () => {
+    const html = renderToString(
+      <AudioRecorder exerciseId="song-s1" exerciseTitle="Mannish Boy" emptyMessage="Aucune prise pour cette chanson." initialOpen />
+    )
+    expect(html).toContain('aria-controls="recorder-song-s1"')
+    expect(html).toContain('id="recorder-song-s1"')
+    expect(html).toContain('Aucune prise pour cette chanson.')
+    expect(html).toContain('Masquer l’enregistreur de Mannish Boy')
+    expect(html).not.toContain('<audio')
+  })
 })
