@@ -243,8 +243,6 @@ export default function App() {
               onSelect={setSelectedExercise}
               onStatusChange={updateStatus}
               onNoteChange={updateNote}
-              onAddJamLink={addJamLink}
-              onDeleteJamLink={deleteJamLink}
             />
           )}
           {view === 'songs' && (
@@ -258,7 +256,15 @@ export default function App() {
               onDeleteSong={deleteSong}
             />
           )}
-          {view === 'tools' && <ToolsView />}
+          {view === 'tools' && (
+            <ToolsView
+              data={data}
+              onStatusChange={updateStatus}
+              onNoteChange={updateNote}
+              onAddJamLink={addJamLink}
+              onDeleteJamLink={deleteJamLink}
+            />
+          )}
           {view === 'settings' && (
             <SettingsView
               data={data}

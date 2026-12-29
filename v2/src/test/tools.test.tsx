@@ -6,6 +6,10 @@ import { ChordsPositionsView } from '../components/ChordsPositionsView'
 import { HarmonicaChart } from '../components/HarmonicaChart'
 import { LexiconView } from '../components/LexiconView'
 import { ToolsView } from '../components/ToolsView'
+import { normalizeBackup } from '../lib/backup'
+
+const data = normalizeBackup({})
+const noop = () => undefined
 
 describe('nouveaux outils', () => {
   it('colorie chaque degré tout en gardant 3 lignes de 4 mesures', () => {
@@ -49,9 +53,11 @@ describe('nouveaux outils', () => {
     expect(html).not.toContain('<audio')
   })
 
-  it('donne accès aux quatre catégories depuis les outils', () => {
-    const html = renderToString(<ToolsView />)
+  it('donne accès aux six catégories depuis les outils', () => {
+    const html = renderToString(<ToolsView data={data} onStatusChange={noop} onNoteChange={noop} onAddJamLink={noop} onDeleteJamLink={noop} />)
     expect(html).toContain('Pratique')
+    expect(html).toContain('Jam')
+    expect(html).toContain('Improvisation')
     expect(html).toContain('Lexique')
     expect(html).toContain('Accords &amp; positions')
     expect(html).toContain('Notes &amp; bends')

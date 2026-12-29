@@ -23,7 +23,7 @@ describe('rendu des écrans', () => {
 
   it('affiche les exercices, les notes et les tablatures sans audio', () => {
     const html = renderToString(
-      <ExercisesView data={data} selectedId="p1e1" onSelect={noop} onStatusChange={noop} onNoteChange={noop} onAddJamLink={noop} onDeleteJamLink={noop} />
+      <ExercisesView data={data} selectedId="p1e1" onSelect={noop} onStatusChange={noop} onNoteChange={noop} />
     )
     expect(html).toContain('Main chaude')
     expect(html).toContain('Note de test')
@@ -40,7 +40,7 @@ describe('rendu des écrans', () => {
   })
 
   it('affiche les outils et les réglages de sauvegarde', () => {
-    const tools = renderToString(<ToolsView />)
+    const tools = renderToString(<ToolsView data={data} onStatusChange={noop} onNoteChange={noop} onAddJamLink={noop} onDeleteJamLink={noop} />)
     expect(tools).toContain('Métronome')
     expect(tools).toContain('Blues en 12 mesures')
     const settings = renderToString(

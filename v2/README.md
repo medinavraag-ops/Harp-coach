@@ -8,8 +8,8 @@ Version expérimentale de HarpCoach, déployée sous `/Harp-coach/v2/`. La versi
 - Progression et notes personnelles stockées dans IndexedDB, avec repli local.
 - Import automatique des données V1 du même navigateur au premier lancement.
 - Export et import JSON compatibles avec les champs V1, avec en plus les liens personnels `jamLinks`.
-- Onglet Jam avec backing tracks, recherches YouTube et liens personnels sauvegardés.
-- Onglet Improvisation avec tonalités, gammes, principes et six exercices suivables.
+- Dans Outils, onglet Jam avec backing tracks, recherches YouTube et liens personnels sauvegardés.
+- Dans Outils, onglet Improvisation avec tonalités, gammes, principes et six exercices suivables.
 - Création et modification de morceaux avec tablatures, paroles, tempo et lien YouTube validé.
 - Tablatures colorées par souffle et technique, signes de bends, accords condensés et durées en exposant.
 - Métronome compact réglable en tête de chaque fiche chanson, avec tempo sauvegardé.
