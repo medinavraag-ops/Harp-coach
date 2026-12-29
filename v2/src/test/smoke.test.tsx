@@ -23,7 +23,7 @@ describe('rendu des écrans', () => {
 
   it('affiche les exercices, les notes et les tablatures sans audio', () => {
     const html = renderToString(
-      <ExercisesView data={data} selectedId="p1e1" onSelect={noop} onStatusChange={noop} onNoteChange={noop} />
+      <ExercisesView data={data} selectedId="p1e1" onSelect={noop} onStatusChange={noop} onNoteChange={noop} onAddJamLink={noop} onDeleteJamLink={noop} />
     )
     expect(html).toContain('Main chaude')
     expect(html).toContain('Note de test')

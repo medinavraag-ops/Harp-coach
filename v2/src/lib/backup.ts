@@ -1,9 +1,14 @@
-import type { AppData, ProgressEntry, Song } from '../types'
+import type { AppData, JamLink, ProgressEntry, Song } from '../types'
+import { safeYoutubeUrl } from './youtube'
 
-const bundleKeys = ['progress', 'customSongs', 'customLicks', 'customRiffs', 'songOverrides']
+const bundleKeys = ['progress', 'customSongs', 'customLicks', 'customRiffs', 'songOverrides', 'jamLinks']
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+function optionalString(value: unknown): string | undefined {
+  return typeof value === 'string' && value.trim() ? value.trim() : undefined
 }
 
 function normalizeProgress(value: unknown): Record<string, ProgressEntry> {
@@ -24,6 +29,37 @@ function normalizeSongs(value: unknown): Song[] {
   return Array.isArray(value) ? value as Song[] : []
 }
 
+function normalizeJamLinks(value: unknown): JamLink[] {
+  if (!Array.isArray(value)) return []
+  const seen = new Set<string>()
+  return value.flatMap((item, index) => {
+    if (!isRecord(item)) return []
+    const title = optionalString(item.title)
+    const url = safeYoutubeUrl(item.url)
+    if (!title || !url) return []
+    const id = optionalString(item.id) ?? `jam-import-${index + 1}`
+    if (seen.has(id)) return []
+    seen.add(id)
+    const description = optionalString(item.description)
+    const category = optionalString(item.category)
+    const key = optionalString(item.key)
+    const position = optionalString(item.position)
+    const bpm = typeof item.bpm === 'number' && Number.isFinite(item.bpm)
+      ? Math.min(240, Math.max(30, Math.round(item.bpm)))
+      : null
+    return [{
+      id,
+      title,
+      url,
+      ...(description ? { description } : {}),
+      ...(category ? { category } : {}),
+      ...(key ? { key } : {}),
+      ...(position ? { position } : {}),
+      ...(bpm !== null ? { bpm } : {})
+    }]
+  })
+}
+
 export function createEmptyData(now = new Date().toISOString()): AppData {
   return {
     version: 2,
@@ -33,6 +69,7 @@ export function createEmptyData(now = new Date().toISOString()): AppData {
     customLicks: [],
     customRiffs: [],
     songOverrides: {},
+    jamLinks: [],
     settings: { name: '' }
   }
 }
@@ -52,6 +89,7 @@ export function normalizeBackup(input: unknown, now = new Date().toISOString()):
     customLicks: normalizeSongs(source.customLicks),
     customRiffs: normalizeSongs(source.customRiffs),
     songOverrides: overrides as AppData['songOverrides'],
+    jamLinks: normalizeJamLinks(source.jamLinks),
     settings: {
       name: typeof settings.name === 'string' ? settings.name : empty.settings.name
     }
@@ -67,6 +105,7 @@ export function serializeBackup(data: AppData): string {
     customLicks: data.customLicks,
     customRiffs: data.customRiffs,
     songOverrides: data.songOverrides,
+    jamLinks: data.jamLinks,
     settings: data.settings
   }, null, 2)}\n`
 }

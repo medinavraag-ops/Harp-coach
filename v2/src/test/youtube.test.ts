@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { normalizeYoutubeUrl, safeYoutubeUrl } from '../lib/youtube'
+import { normalizeYoutubeUrl, safeYoutubeUrl, youtubeSearchUrl } from '../lib/youtube'
 
 describe('liens YouTube', () => {
   it.each([
@@ -27,5 +27,11 @@ describe('liens YouTube', () => {
     expect(normalizeYoutubeUrl('  https://youtu.be/abc123  ')).toBe('https://youtu.be/abc123')
     expect(safeYoutubeUrl('')).toBe('')
     expect(safeYoutubeUrl(null)).toBeNull()
+  })
+
+  it('construit une recherche YouTube encodée et valide', () => {
+    const url = youtubeSearchUrl('blues en Sol 60 bpm')
+    expect(url).toBe('https://www.youtube.com/results?search_query=blues%20en%20Sol%2060%20bpm')
+    expect(safeYoutubeUrl(url)).toBe(url)
   })
 })

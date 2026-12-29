@@ -7,7 +7,9 @@ Version expérimentale de HarpCoach, déployée sous `/Harp-coach/v2/`. La versi
 - Les 13 phases, 48 exercices et 13 chansons de la V1, extraits au build depuis le fichier existant.
 - Progression et notes personnelles stockées dans IndexedDB, avec repli local.
 - Import automatique des données V1 du même navigateur au premier lancement.
-- Export et import JSON compatibles avec les champs `progress`, `customSongs`, `customLicks`, `customRiffs` et `songOverrides` de la V1.
+- Export et import JSON compatibles avec les champs V1, avec en plus les liens personnels `jamLinks`.
+- Onglet Jam avec backing tracks, recherches YouTube et liens personnels sauvegardés.
+- Onglet Improvisation avec tonalités, gammes, principes et six exercices suivables.
 - Création et modification de morceaux avec tablatures, paroles, tempo et lien YouTube validé.
 - Tablatures colorées par souffle et technique, signes de bends, accords condensés et durées en exposant.
 - Métronome compact réglable en tête de chaque fiche chanson, avec tempo sauvegardé.
