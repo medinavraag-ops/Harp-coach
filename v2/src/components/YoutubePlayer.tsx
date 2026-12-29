@@ -3,9 +3,10 @@ import { safeYoutubeUrl, youtubeEmbedUrl } from '../lib/youtube'
 interface YoutubePlayerProps {
   videoUrl: string
   title: string
+  searchHint?: string
 }
 
-export function YoutubePlayer({ videoUrl, title }: YoutubePlayerProps) {
+export function YoutubePlayer({ videoUrl, title, searchHint = 'Ce lien est une recherche YouTube, pas une vidéo intégrable. Ouvre la recherche, choisis une vidéo, puis ajoute son lien direct dans Outils → Jam.' }: YoutubePlayerProps) {
   const embedUrl = youtubeEmbedUrl(videoUrl)
   const externalUrl = safeYoutubeUrl(videoUrl)
   if (!embedUrl) {
@@ -13,7 +14,7 @@ export function YoutubePlayer({ videoUrl, title }: YoutubePlayerProps) {
     return (
       <div className="youtube-fallback">
         <p>{isSearch
-          ? 'Ce lien est une recherche YouTube, pas une vidéo intégrable. Ouvre la recherche, choisis une vidéo, puis ajoute son lien direct dans Outils → Jam.'
+          ? searchHint
           : 'Ce lien YouTube ne permet pas d’ouvrir un lecteur intégré.'}</p>
         {externalUrl && <a className="text-link" href={externalUrl} target="_blank" rel="noreferrer">{isSearch ? 'Ouvrir la recherche YouTube' : 'Ouvrir sur YouTube'} <span aria-hidden="true">↗</span></a>}
       </div>

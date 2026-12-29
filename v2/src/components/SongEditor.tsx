@@ -79,9 +79,9 @@ export function SongEditor({ initialSong, onSave, onCancel }: SongEditorProps) {
         <label className="field"><span>Tempo par défaut</span><input type="number" min="30" max="240" step="1" value={bpm} onChange={event => setBpm(Number(event.target.value))} /><small>De 30 à 240 BPM, modifiable aussi avec le métronome.</small></label>
       </div>
       <label className="field">
-        <span>Lien YouTube</span>
+        <span>Lien YouTube du cours</span>
         <input type="url" value={youtubeUrl} onChange={event => setYoutubeUrl(event.target.value)} placeholder="https://www.youtube.com/watch?v=... ou https://youtu.be/..." />
-        <small>Facultatif. Le lien sera enregistré avec la chanson et ouvrable depuis sa fiche.</small>
+        <small>Facultatif. Colle une vidéo de cours directe pour la lire dans la fiche. Tu peux remplacer ou effacer le cours proposé.</small>
       </label>
       <label className="field"><span>Tablature *</span><textarea rows={6} value={tabText} onChange={event => setTabText(event.target.value)} placeholder={'4 4 -4 5 5 -5\n6 6 -6 7 | -7 6 -6 5'} required /><small>Une phrase par ligne. − ou - pour aspirer, | pour une mesure, ' pour un bend, o pour un overblow, ~ pour un glissé.</small></label>
       <label className="field"><span>Paroles facultatives</span><textarea rows={4} value={lyricText} onChange={event => setLyricText(event.target.value)} placeholder="Une ligne de paroles par ligne de tablature" /><small>N’ajoute que des paroles que tu as le droit de reproduire.</small></label>

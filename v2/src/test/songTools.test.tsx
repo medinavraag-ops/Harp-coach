@@ -36,9 +36,9 @@ describe('outils de fiche chanson', () => {
     expect(html).toContain('Enregistrer les modifications')
   })
 
-  it('affiche le métronome, YouTube et le bouton Modifier dans la fiche', () => {
+  it('affiche le métronome, le cours YouTube et le bouton Modifier dans la fiche', () => {
     const data = normalizeBackup({
-      songOverrides: { s1: { suggestedBpm: 96, youtubeUrl: 'https://youtu.be/abc123' } }
+      songOverrides: { s1: { suggestedBpm: 96, youtubeUrl: 'https://youtu.be/utYggSK_vps' } }
     })
     const html = renderToString(
       <SongsView data={data} selectedId="s1" onSelect={noop} onStatusChange={noop} onAddSong={noop} onUpdateSong={noop} onDeleteSong={noop} />
@@ -46,8 +46,20 @@ describe('outils de fiche chanson', () => {
     expect(html).toContain('metronome-compact')
     expect(html).toContain('Métronome · Mannish Boy')
     expect(html).toContain('compact-tempo"><strong>96</strong>')
-    expect(html).toContain('Ouvrir YouTube')
-    expect(html).toContain('href="https://youtu.be/abc123"')
+    expect(html).toContain('Voir le cours dans l’appli')
+    expect(html).toContain('Ouvrir sur YouTube')
+    expect(html).toContain('href="https://youtu.be/utYggSK_vps"')
     expect(html).toContain('Modifier la chanson')
+    expect(html).not.toContain('<iframe')
+  })
+
+  it('propose un cours direct par défaut sans ouvrir le lecteur avant le clic', () => {
+    const html = renderToString(
+      <SongsView data={normalizeBackup({})} selectedId="s1" onSelect={noop} onStatusChange={noop} onAddSong={noop} onUpdateSong={noop} onDeleteSong={noop} />
+    )
+    expect(html).toContain('Voir le cours dans l’appli')
+    expect(html).toContain('href="https://www.youtube.com/watch?v=Fe0jSl2ngSs"')
+    expect(html).toContain('Modifier la chanson')
+    expect(html).not.toContain('<iframe')
   })
 })
