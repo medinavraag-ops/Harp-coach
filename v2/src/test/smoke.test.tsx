@@ -45,9 +45,11 @@ describe('rendu des écrans', () => {
     expect(tools).toContain('Métronome')
     expect(tools).toContain('Blues en 12 mesures')
     const settings = renderToString(
-      <SettingsView data={data} notice="Prêt" onNameChange={noop} onExport={noop} onImport={noop} onImportLegacy={noop} onReset={noop} />
+      <SettingsView data={data} notice="Prêt" wakeLockStatus="active" onNameChange={noop} onWakeLockChange={noop} onExport={noop} onImport={noop} onImportLegacy={noop} onReset={noop} />
     )
     expect(settings).toContain('Sauvegarde JSON')
+    expect(settings).toContain('Garder l’écran allumé')
+    expect(settings).toContain('L’écran est maintenu allumé')
     expect(settings).toContain('dépôt <strong>privé</strong>')
   })
 })

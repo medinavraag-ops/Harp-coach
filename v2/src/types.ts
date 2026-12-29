@@ -133,5 +133,6 @@ export interface AppData {
   jamLinks: JamLink[]
   settings: {
     name: string
+    wakeLock: boolean
   }
 }

@@ -21,6 +21,7 @@ Version expérimentale de HarpCoach, déployée sous `/Harp-coach/v2/`. La versi
 - Carte des notes naturelles et des 12 bends standard, aspirés et soufflés.
 - Accordeur et entraîneur de bends avec micro, fréquence détectée, note cible et écart en cents.
 - Manifeste et service worker pour l’installation et le fonctionnement hors ligne après la première visite.
+- Maintien de l’écran allumé dans la V2 avec l’API Screen Wake Lock, réactivation au retour sur l’onglet, indicateur de disponibilité et réglage persistant dans Réglages.
 
 ## Développement
 

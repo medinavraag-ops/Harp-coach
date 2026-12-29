@@ -1,7 +1,7 @@
 import type { AppData, JamLink, ProgressEntry, Song } from '../types'
 import { safeYoutubeUrl } from './youtube'
 
-const bundleKeys = ['progress', 'customSongs', 'customLicks', 'customRiffs', 'songOverrides', 'jamLinks']
+const bundleKeys = ['progress', 'customSongs', 'customLicks', 'customRiffs', 'songOverrides', 'jamLinks', 'settings']
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -70,7 +70,7 @@ export function createEmptyData(now = new Date().toISOString()): AppData {
     customRiffs: [],
     songOverrides: {},
     jamLinks: [],
-    settings: { name: '' }
+    settings: { name: '', wakeLock: true }
   }
 }
 
@@ -91,7 +91,8 @@ export function normalizeBackup(input: unknown, now = new Date().toISOString()):
     songOverrides: overrides as AppData['songOverrides'],
     jamLinks: normalizeJamLinks(source.jamLinks),
     settings: {
-      name: typeof settings.name === 'string' ? settings.name : empty.settings.name
+      name: typeof settings.name === 'string' ? settings.name : empty.settings.name,
+      wakeLock: typeof settings.wakeLock === 'boolean' ? settings.wakeLock : empty.settings.wakeLock
     }
   }
 }
