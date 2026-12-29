@@ -31,6 +31,7 @@ export function SettingsView({ data, notice, onNameChange, onExport, onImport, o
       <section className="settings-card backup-settings">
         <div className="section-heading"><div><span className="eyebrow">Multi-appareils avec GitHub</span><h3>Sauvegarde JSON</h3></div><span className="tool-icon" aria-hidden="true">⇩</span></div>
         <p>Le fichier contient ta progression, tes notes, tes chansons, tes licks, tes riffs, tes liens de jam et tes modifications. Il est compatible avec la V1.</p>
+        <p className="info-note">Les enregistrements audio sont stockés séparément dans ce navigateur. Télécharge chaque prise depuis son exercice pour la conserver ou la transférer.</p>
         <div className="form-actions">
           <button type="button" className="button primary" onClick={onExport}>⬇ Exporter ma sauvegarde</button>
           <label className="button secondary file-button">⬆ Importer un fichier<input type="file" accept=".json,application/json" onChange={event => { const file = event.target.files?.[0]; if (file) onImport(file); event.target.value = '' }} /></label>

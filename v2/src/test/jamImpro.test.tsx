@@ -48,6 +48,7 @@ describe('sections Jam et Improvisation', () => {
     expect(html).toContain('Choisis une maison')
     expect(html.match(/class="impro-exercise"/g)).toHaveLength(6)
     expect(html.match(/class="button secondary exercise-jam-toggle"/g)).toHaveLength(6)
+    expect(html.match(/class="recorder-toggle"/g)).toHaveLength(6)
     expect(html).toContain('Backing track à utiliser')
     expect(html).toContain('Trouve ta note maison')
     expect(html).toContain('Ton solo d’une minute')

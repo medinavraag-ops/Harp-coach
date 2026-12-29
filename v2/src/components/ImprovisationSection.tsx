@@ -3,6 +3,7 @@ import { JAM_TRACKS } from '../data/jam'
 import { IMPROVISATION_EXERCISES, IMPROVISATION_HARMONICA_KEYS, IMPROVISATION_KEYS, IMPROVISATION_PRINCIPLES } from '../data/improvisation'
 import { getProgressStats } from '../lib/progress'
 import type { AppData } from '../types'
+import { AudioRecorder } from './AudioRecorder'
 import { StatusBadge, StatusPicker } from './StatusPicker'
 import { YoutubePlayer } from './YoutubePlayer'
 
@@ -102,6 +103,7 @@ export function ImprovisationSection({ data, onStatusChange, onNoteChange }: Imp
                   <summary>Voir les étapes</summary>
                   <ol className="steps-list">{exercise.steps.map((step, index) => <li key={index}>{step}</li>)}</ol>
                 </details>
+                <AudioRecorder exerciseId={exercise.id} exerciseTitle={exercise.title} />
                 <StatusPicker value={data.progress[exercise.id]?.status ?? 0} onChange={status => onStatusChange(exercise.id, status)} label={`Niveau de maîtrise de ${exercise.title}`} />
                 <label className="field">
                   <span>Ma note personnelle</span>

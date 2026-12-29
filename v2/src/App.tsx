@@ -7,6 +7,7 @@ import { SongsView } from './components/SongsView'
 import { ToolsView } from './components/ToolsView'
 import { parseBackup, serializeBackup } from './lib/backup'
 import { hashForView, viewFromHash, type View } from './lib/navigation'
+import { clearRecordings } from './lib/recordings'
 import { clearData, loadData, readLegacyData, saveData } from './lib/storage'
 import { updateSongInData } from './lib/songs'
 import type { AppData, JamLink, Song } from './types'
@@ -150,10 +151,13 @@ export default function App() {
   }
 
   const reset = async () => {
-    if (!window.confirm('Effacer toutes les données V2 de cet appareil ? Exporte une sauvegarde avant si nécessaire.')) return
+    if (!window.confirm('Effacer toutes les données V2 et les enregistrements audio de cet appareil ? Exporte le JSON et télécharge tes prises avant si nécessaire.')) return
+    const recordingsCleared = await clearRecordings().then(() => true).catch(() => false)
     const empty = await clearData()
     setData(empty)
-    setNotice('La V2 a été réinitialisée. La V1 et ses données sont intactes.')
+    setNotice(recordingsCleared
+      ? 'La V2 et ses enregistrements audio ont été réinitialisés. La V1 et ses données sont intactes.'
+      : 'La V2 a été réinitialisée, mais les enregistrements audio n’ont pas pu être effacés. La V1 et ses données sont intactes.')
   }
 
   const addSong = (song: Song) => {
