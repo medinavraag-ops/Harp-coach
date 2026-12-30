@@ -15,6 +15,14 @@ describe('contenus repris de la V1', () => {
     expect(new Set(SONGS.map(item => item.id)).size).toBe(13)
   })
 
+  it('précise la blue note du 2 aspiré bendé dans la V2', () => {
+    const blueNote = LEXICON.flatMap(category => category.terms).find(term => term.word === 'Blue note')
+    expect(blueNote?.def).toContain('la blue note du 2 aspiré')
+    expect(blueNote?.def).toContain('en bendant le Sol vers Fa')
+    expect(blueNote?.def).toContain('sans bend, le 2 aspiré reste la note maison')
+    expect(blueNote?.def).not.toContain('le Do soufflé')
+  })
+
   it('conserve la grille de blues, les paroles et les données Richter', () => {
     expect(BLUES_BARS).toHaveLength(12)
     expect(BLUES_BARS.map(bar => bar.degree).join(' ')).toBe('I I I I IV IV I I V IV I V')

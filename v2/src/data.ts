@@ -2,7 +2,12 @@ import legacy from './data/legacy.json'
 import { MUSIC_LEXICON } from './data/musicLexicon'
 import type { BluesBar, HarmonicaData, LexiconCategory, Phase, Song, Status } from './types'
 
-export const LEXICON = [...legacy.lexicon as LexiconCategory[], MUSIC_LEXICON]
+const BLUE_NOTE_DEFINITION = 'Note altérée caractéristique du blues. Sur harmonica en Do joué en 2e position, la blue note du 2 aspiré s’obtient en bendant le Sol vers Fa ; sans bend, le 2 aspiré reste la note maison.'
+
+export const LEXICON = [...legacy.lexicon as LexiconCategory[], MUSIC_LEXICON].map(category => ({
+  ...category,
+  terms: category.terms.map(term => term.word === 'Blue note' ? { ...term, def: BLUE_NOTE_DEFINITION } : term)
+}))
 export const GLOSSARY_TERMS = LEXICON.flatMap(category => category.terms)
 export const PHASES = legacy.phases as Phase[]
 export const SONGS = legacy.songs as Song[]
