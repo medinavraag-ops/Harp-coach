@@ -4605,3 +4605,129 @@ p {
     display: none !important;
   }
 }
+
+.rhythm-audio-options {
+  display: grid;
+  grid-template-columns: auto minmax(160px, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  margin: 14px 0;
+  background: #f8f7f1;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+
+.rhythm-check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--forest);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.rhythm-check > input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--orange);
+}
+
+.rhythm-check > input:disabled + span {
+  opacity: 0.65;
+}
+
+.rhythm-volume {
+  margin: 0;
+}
+
+.rhythm-volume > input {
+  width: 100%;
+  accent-color: var(--orange);
+}
+
+.rhythm-monitor-warning {
+  margin-top: -6px !important;
+  font-size: 11px !important;
+}
+
+.rhythm-active-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.rhythm-active-flags > span {
+  padding: 4px 8px;
+  color: var(--muted);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 10px;
+}
+
+.rhythm-recording {
+  padding: 14px;
+  margin: 16px 0;
+  background: #eef0e9;
+  border: 1px solid #d8ddd5;
+  border-radius: 11px;
+}
+
+.rhythm-recording-header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rhythm-recording-header > h4 {
+  margin: 0;
+  color: var(--forest);
+  font-size: 14px;
+}
+
+.rhythm-recording-header > span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.rhythm-recording > audio {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+}
+
+.rhythm-recording-note {
+  margin: 8px 0 12px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.rhythm-recording-pending {
+  padding: 12px;
+  margin: 14px 0;
+  color: var(--forest);
+  background: #eef0e9;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+@media (max-width: 800px) {
+  .rhythm-audio-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .rhythm-audio-options,
+  .rhythm-active-flags,
+  .rhythm-recording,
+  .rhythm-recording-pending {
+    display: none !important;
+  }
+}

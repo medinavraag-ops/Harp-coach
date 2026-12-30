@@ -1,6 +1,6 @@
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { RhythmResult, RhythmTrainer } from '../components/RhythmTrainer'
+import { RhythmRecording, RhythmResult, RhythmTrainer } from '../components/RhythmTrainer'
 import { createBeatSchedule, matchOnsetsToBeats, summarizeRhythm } from '../lib/rhythm'
 
 describe('outil Rythme', () => {
@@ -10,6 +10,9 @@ describe('outil Rythme', () => {
     expect(html).toContain('Démarrer le test de pulsation')
     expect(html).toContain('75 BPM')
     expect(html).toContain('utilise un casque')
+    expect(html).toContain('M’entendre dans le casque')
+    expect(html).toContain('Enregistrer le test avec les clics')
+    expect(html).toContain('éviter le larsen')
     expect(html).toContain('Prototype indicatif')
     expect(html).not.toContain('<audio')
     expect(html).not.toContain('rhythm-result')
@@ -29,5 +32,19 @@ describe('outil Rythme', () => {
     expect(html.match(/rhythm-beat on-time/g)).toHaveLength(3)
     expect(html.match(/rhythm-beat late/g)).toHaveLength(1)
     expect(html).toContain('Voir le détail des attaques détectées')
+  })
+
+  it('prépare la réécoute et le téléchargement ou attend la fin de l’enregistrement', () => {
+    const html = renderToString(
+      <RhythmRecording audio={{ url: 'blob:test', filename: 'harpcoach-rhythm-test-2026-12-30.webm', size: 2048 }} pending={false} />
+    ).replace(/<!-- -->/g, '')
+    expect(html).toContain('<audio')
+    expect(html).toContain('src="blob:test"')
+    expect(html).toContain('download="harpcoach-rhythm-test-2026-12-30.webm"')
+    expect(html).toContain('2 Ko')
+    expect(html).toContain('Télécharge ce fichier si tu veux le conserver après rechargement.')
+    const pending = renderToString(<RhythmRecording audio={null} pending />)
+    expect(pending).toContain('Préparation de l’enregistrement…')
+    expect(pending).not.toContain('<audio')
   })
 })

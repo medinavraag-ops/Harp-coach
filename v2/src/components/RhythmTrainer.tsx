@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { recordingFilename } from '../lib/recordings'
 import {
   classifyTiming,
   computeRms,
@@ -20,6 +21,12 @@ interface RhythmTrainerProps {
   onBpmChange?: (bpm: number) => void
 }
 
+interface RecordedAudio {
+  url: string
+  filename: string
+  size: number
+}
+
 const judgmentLabels: Record<TimingJudgment, string> = {
   early: 'En avance',
   'on-time': 'Dans le temps',
@@ -33,7 +40,13 @@ function formatDelta(deltaMs: number): string {
   return `${rounded > 0 ? '+' : ''}${rounded} ms`
 }
 
-function scheduleClicks(context: AudioContext, schedule: BeatSchedule, beatsPerMeasure: number): void {
+function preferredRecordingMimeType(): string {
+  if (typeof MediaRecorder === 'undefined' || typeof MediaRecorder.isTypeSupported !== 'function') return ''
+  return ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus']
+    .find(type => MediaRecorder.isTypeSupported(type)) ?? ''
+}
+
+function scheduleClicks(context: AudioContext, schedule: BeatSchedule, beatsPerMeasure: number, recordingDestination?: MediaStreamAudioDestinationNode): void {
   const countIn = schedule.countInTimes.map(time => ({ time, countIn: true, accent: false }))
   const performance = schedule.performanceTimes.map((time, index) => ({
     time,
@@ -47,6 +60,7 @@ function scheduleClicks(context: AudioContext, schedule: BeatSchedule, beatsPerM
     oscillator.frequency.value = click.countIn ? 1200 : click.accent ? 1500 : 850
     oscillator.connect(gain)
     gain.connect(context.destination)
+    if (recordingDestination) gain.connect(recordingDestination)
     gain.gain.setValueAtTime(0.0001, click.time)
     gain.gain.exponentialRampToValueAtTime(click.countIn ? 0.16 : 0.24, click.time + 0.002)
     gain.gain.exponentialRampToValueAtTime(0.0001, click.time + 0.055)
@@ -104,6 +118,19 @@ export function RhythmResult({ summary, hits }: { summary: RhythmSummary; hits: 
   )
 }
 
+export function RhythmRecording({ audio, pending }: { audio: RecordedAudio | null; pending: boolean }) {
+  if (pending) return <p className="rhythm-recording-pending" role="status">Préparation de l’enregistrement…</p>
+  if (!audio) return null
+  return (
+    <section className="rhythm-recording">
+      <div className="rhythm-recording-header"><h4>Enregistrement du test</h4><span>{Math.max(1, Math.round(audio.size / 1024))} Ko</span></div>
+      <audio controls preload="metadata" src={audio.url}>Ton navigateur ne permet pas de réécouter cet enregistrement.</audio>
+      <p className="rhythm-recording-note">Télécharge ce fichier si tu veux le conserver après rechargement.</p>
+      <a className="button secondary" href={audio.url} download={audio.filename}>⬇ Télécharger</a>
+    </section>
+  )
+}
+
 export function RhythmTrainer({ initialBpm = 80, onBpmChange }: RhythmTrainerProps) {
   const [bpm, setBpm] = useState(initialBpm)
   const [beats, setBeats] = useState(4)
@@ -117,6 +144,11 @@ export function RhythmTrainer({ initialBpm = 80, onBpmChange }: RhythmTrainerPro
   const [micLevel, setMicLevel] = useState(0)
   const [hits, setHits] = useState<RhythmHit[]>([])
   const [summary, setSummary] = useState<RhythmSummary | null>(null)
+  const [monitorEnabled, setMonitorEnabled] = useState(false)
+  const [monitorVolume, setMonitorVolume] = useState(0.6)
+  const [recordTest, setRecordTest] = useState(false)
+  const [recordingPending, setRecordingPending] = useState(false)
+  const [recordedAudio, setRecordedAudio] = useState<RecordedAudio | null>(null)
   const contextRef = useRef<AudioContext | null>(null)
   const streamRef = useRef<MediaStream | null>(null)
   const sourceRef = useRef<MediaStreamAudioSourceNode | null>(null)
@@ -127,33 +159,74 @@ export function RhythmTrainer({ initialBpm = 80, onBpmChange }: RhythmTrainerPro
   const onsetsRef = useRef<number[]>([])
   const detectorRef = useRef(new EnergyOnsetDetector())
   const activeRef = useRef(false)
+  const mountedRef = useRef(true)
+  const monitorGainRef = useRef<GainNode | null>(null)
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null)
+  const recordingDestinationRef = useRef<MediaStreamAudioDestinationNode | null>(null)
+  const recordingInputRef = useRef<GainNode | null>(null)
+  const discardRecordersRef = useRef(new WeakMap<MediaRecorder, boolean>())
+  const recordedUrlRef = useRef<string | null>(null)
   const active = status === 'requesting' || status === 'count-in' || status === 'listening'
+  const optionsLocked = active || recordingPending
   const currentMeasure = Math.min(measures, Math.floor(Math.max(0, currentBeat - 1) / beats) + 1)
   const tempoChoices = [...new Set([...tempoOptions, bpm])].sort((a, b) => a - b)
 
-  const clearAudio = useCallback(() => {
+  const revokeRecordedAudio = useCallback(() => {
+    if (recordedUrlRef.current) URL.revokeObjectURL(recordedUrlRef.current)
+    recordedUrlRef.current = null
+  }, [])
+
+  const clearAudio = useCallback((preserveRecording = false) => {
     activeRef.current = false
     if (timerRef.current !== null) window.clearInterval(timerRef.current)
     timerRef.current = null
+    const recorder = mediaRecorderRef.current
+    if (recorder) {
+      discardRecordersRef.current.set(recorder, !preserveRecording)
+      if (recorder.state !== 'inactive') {
+        recorder.stop()
+        if (preserveRecording) return
+      }
+    }
+    mediaRecorderRef.current = null
     streamRef.current?.getTracks().forEach(track => track.stop())
     streamRef.current = null
     sourceRef.current?.disconnect()
     sourceRef.current = null
     analyserRef.current?.disconnect()
     analyserRef.current = null
+    monitorGainRef.current?.disconnect()
+    monitorGainRef.current = null
+    recordingInputRef.current?.disconnect()
+    recordingInputRef.current = null
+    recordingDestinationRef.current?.disconnect()
+    recordingDestinationRef.current = null
     bufferRef.current = null
     if (contextRef.current && contextRef.current.state !== 'closed') void contextRef.current.close().catch(() => undefined)
     contextRef.current = null
     scheduleRef.current = null
   }, [])
 
-  useEffect(() => () => clearAudio(), [clearAudio])
+  useEffect(() => {
+    mountedRef.current = true
+    return () => {
+      mountedRef.current = false
+      clearAudio(false)
+      revokeRecordedAudio()
+    }
+  }, [clearAudio, revokeRecordedAudio])
   useEffect(() => {
     if (!activeRef.current) setBpm(initialBpm)
   }, [initialBpm])
+  useEffect(() => {
+    const context = contextRef.current
+    const gain = monitorGainRef.current
+    if (context && gain) gain.gain.setTargetAtTime(monitorEnabled ? monitorVolume : 0, context.currentTime, 0.02)
+  }, [monitorEnabled, monitorVolume])
 
   const cancelTest = () => {
-    clearAudio()
+    clearAudio(false)
+    revokeRecordedAudio()
     setStatus('idle')
     setHits([])
     setSummary(null)
@@ -161,6 +234,8 @@ export function RhythmTrainer({ initialBpm = 80, onBpmChange }: RhythmTrainerPro
     setDetectedCount(0)
     setCurrentBeat(0)
     setMicLevel(0)
+    setRecordingPending(false)
+    setRecordedAudio(null)
   }
 
   const finishTest = (completed: boolean) => {
@@ -173,7 +248,7 @@ export function RhythmTrainer({ initialBpm = 80, onBpmChange }: RhythmTrainerPro
     const partialSchedule = { ...schedule, performanceTimes }
     const nextHits = matchOnsetsToBeats(onsetsRef.current, partialSchedule, tolerance)
     const nextSummary = summarizeRhythm(nextHits, performanceTimes.length)
-    clearAudio()
+    clearAudio(true)
     setHits(nextHits)
     setSummary(nextSummary)
     setStatus('result')
@@ -192,6 +267,9 @@ export function RhythmTrainer({ initialBpm = 80, onBpmChange }: RhythmTrainerPro
     setDetectedCount(0)
     setCurrentBeat(0)
     setMicLevel(0)
+    setRecordingPending(false)
+    setRecordedAudio(null)
+    revokeRecordedAudio()
     onsetsRef.current = []
     detectorRef.current.reset()
 
@@ -205,6 +283,13 @@ export function RhythmTrainer({ initialBpm = 80, onBpmChange }: RhythmTrainerPro
       activeRef.current = false
       setStatus('idle')
       setError('L’analyse audio n’est pas prise en charge par ce navigateur.')
+      return
+    }
+    if (recordTest && typeof MediaRecorder === 'undefined') {
+      activeRef.current = false
+      setStatus('idle')
+      setRecordTest(false)
+      setError('L’enregistrement audio n’est pas pris en charge par ce navigateur. Tu peux encore faire le test sans enregistrer.')
       return
     }
 
@@ -233,9 +318,64 @@ export function RhythmTrainer({ initialBpm = 80, onBpmChange }: RhythmTrainerPro
       sourceRef.current = source
       analyserRef.current = analyser
       bufferRef.current = new Float32Array(analyser.fftSize)
+
+      const monitorGain = context.createGain()
+      monitorGain.gain.value = monitorEnabled ? monitorVolume : 0
+      source.connect(monitorGain)
+      monitorGain.connect(context.destination)
+      monitorGainRef.current = monitorGain
+
+      let recordingDestination: MediaStreamAudioDestinationNode | undefined
+      if (recordTest) {
+        recordingDestination = context.createMediaStreamDestination()
+        recordingDestinationRef.current = recordingDestination
+        const recordingInput = context.createGain()
+        source.connect(recordingInput)
+        recordingInput.connect(recordingDestination)
+        recordingInputRef.current = recordingInput
+        const mimeType = preferredRecordingMimeType()
+        const recorder = mimeType
+          ? new MediaRecorder(recordingDestination.stream, { mimeType })
+          : new MediaRecorder(recordingDestination.stream)
+        const chunks: Blob[] = []
+        const startedAt = new Date().toISOString()
+        mediaRecorderRef.current = recorder
+        recorder.ondataavailable = event => {
+          if (event.data.size > 0) chunks.push(event.data)
+        }
+        recorder.onerror = () => {
+          if (!mountedRef.current) return
+          setRecordingPending(false)
+          setError('L’enregistrement a été interrompu. Tu peux encore terminer le test de rythme.')
+        }
+        recorder.onstop = () => {
+          const discard = discardRecordersRef.current.get(recorder) ?? false
+          const blob = new Blob(chunks, { type: recorder.mimeType || mimeType || 'audio/webm' })
+          if (!mountedRef.current) return
+          setRecordingPending(false)
+          if (discard) return
+          if (blob.size === 0) {
+            setError('Aucun son n’a été capté pendant le test. Vérifie le micro et réessaie.')
+            clearAudio(true)
+            return
+          }
+          revokeRecordedAudio()
+          const url = URL.createObjectURL(blob)
+          recordedUrlRef.current = url
+          setRecordedAudio({
+            url,
+            filename: recordingFilename({ exerciseId: 'rhythm-test', createdAt: startedAt, mimeType: blob.type }),
+            size: blob.size
+          })
+          clearAudio(true)
+        }
+        recorder.start(250)
+        setRecordingPending(true)
+      }
+
       const schedule = createBeatSchedule(context.currentTime + 0.35, bpm, beats, measures, 4)
       scheduleRef.current = schedule
-      scheduleClicks(context, schedule, beats)
+      scheduleClicks(context, schedule, beats, recordingDestination)
       setStatus('count-in')
 
       let lastUiUpdate = -Infinity
@@ -294,6 +434,7 @@ export function RhythmTrainer({ initialBpm = 80, onBpmChange }: RhythmTrainerPro
       clearAudio()
       if (!wasActive) return
       setStatus('idle')
+      setRecordingPending(false)
       const name = reason instanceof Error ? reason.name : ''
       if (name === 'NotAllowedError') setError('Accès au micro refusé. Autorise-le dans les réglages du navigateur, puis réessaie.')
       else if (name === 'NotFoundError') setError('Aucun micro détecté sur cet appareil.')
@@ -307,11 +448,18 @@ export function RhythmTrainer({ initialBpm = 80, onBpmChange }: RhythmTrainerPro
       <p>Joue <strong>une note bien détachée par clic</strong>. L’outil estime le début de chaque note et le compare au tempo. Arrête le métronome du bandeau pendant le test et utilise un casque pour éviter que les clics soient captés par le micro.</p>
 
       <div className="rhythm-settings">
-        <label className="field"><span>Tempo du test</span><select value={bpm} disabled={active} onChange={event => { const next = Number(event.target.value); setBpm(next); onBpmChange?.(next) }}>{tempoChoices.map(value => <option key={value} value={value}>{value} BPM</option>)}</select></label>
-        <label className="field"><span>Temps par mesure</span><select value={beats} disabled={active} onChange={event => setBeats(Number(event.target.value))}>{[2, 3, 4, 5, 6].map(value => <option key={value} value={value}>{value}</option>)}</select></label>
-        <label className="field"><span>Mesures</span><select value={measures} disabled={active} onChange={event => setMeasures(Number(event.target.value))}>{[4, 8, 12].map(value => <option key={value} value={value}>{value}</option>)}</select></label>
-        <label className="field"><span>Tolérance</span><select value={tolerance} disabled={active} onChange={event => setTolerance(Number(event.target.value))}>{[40, 50, 75, 100].map(value => <option key={value} value={value}>± {value} ms</option>)}</select></label>
+        <label className="field"><span>Tempo du test</span><select value={bpm} disabled={optionsLocked} onChange={event => { const next = Number(event.target.value); setBpm(next); onBpmChange?.(next) }}>{tempoChoices.map(value => <option key={value} value={value}>{value} BPM</option>)}</select></label>
+        <label className="field"><span>Temps par mesure</span><select value={beats} disabled={optionsLocked} onChange={event => setBeats(Number(event.target.value))}>{[2, 3, 4, 5, 6].map(value => <option key={value} value={value}>{value}</option>)}</select></label>
+        <label className="field"><span>Mesures</span><select value={measures} disabled={optionsLocked} onChange={event => setMeasures(Number(event.target.value))}>{[4, 8, 12].map(value => <option key={value} value={value}>{value}</option>)}</select></label>
+        <label className="field"><span>Tolérance</span><select value={tolerance} disabled={optionsLocked} onChange={event => setTolerance(Number(event.target.value))}>{[40, 50, 75, 100].map(value => <option key={value} value={value}>± {value} ms</option>)}</select></label>
       </div>
+
+      <div className="rhythm-audio-options">
+        <label className="rhythm-check"><input type="checkbox" checked={monitorEnabled} disabled={optionsLocked} onChange={event => setMonitorEnabled(event.target.checked)} /><span>M’entendre dans le casque</span></label>
+        <label className="field rhythm-volume"><span>Volume du retour</span><input type="range" min="0" max="1" step="0.05" value={monitorVolume} disabled={!monitorEnabled || optionsLocked} onChange={event => setMonitorVolume(Number(event.target.value))} /></label>
+        <label className="rhythm-check"><input type="checkbox" checked={recordTest} disabled={optionsLocked} onChange={event => setRecordTest(event.target.checked)} /><span>Enregistrer le test avec les clics (facultatif)</span></label>
+      </div>
+      <p className="info-note rhythm-monitor-warning">Le retour micro est désactivé par défaut. Active-le uniquement avec un casque et un volume modéré pour éviter le larsen.</p>
 
       {status === 'idle' && !summary && (
         <button type="button" className="button primary rhythm-start" onClick={() => void startTest()}>● Démarrer le test de pulsation</button>
@@ -323,6 +471,7 @@ export function RhythmTrainer({ initialBpm = 80, onBpmChange }: RhythmTrainerPro
             <strong>{status === 'requesting' ? 'Autorisation du micro…' : status === 'count-in' ? `Compte d’entrée : ${currentBeat}/4` : `Mesure ${currentMeasure}/${measures} · temps ${currentBeat}`}</strong>
             <span>{detectedCount} attaque{detectedCount > 1 ? 's' : ''} détectée{detectedCount > 1 ? 's' : ''}</span>
           </div>
+          <div className="rhythm-active-flags"><span>{monitorEnabled ? '🎧 Retour casque actif' : '🎧 Retour casque coupé'}</span>{recordingPending && <span>● Enregistrement du test</span>}</div>
           <label className="rhythm-mic-level"><span>Niveau du micro</span><progress max={100} value={micLevel} /></label>
           {lastHit && status === 'listening' && (
             <div className={`rhythm-last-hit ${lastHit.judgment}`} role="status">
@@ -337,11 +486,12 @@ export function RhythmTrainer({ initialBpm = 80, onBpmChange }: RhythmTrainerPro
       {summary && status === 'result' && (
         <>
           <RhythmResult summary={summary} hits={hits} />
-          <button type="button" className="button primary rhythm-start" onClick={cancelTest}>Nouveau test</button>
+          {recordTest && <RhythmRecording audio={recordedAudio} pending={recordingPending} />}
+          <button type="button" className="button primary rhythm-start" disabled={recordingPending} onClick={cancelTest}>{recordingPending ? 'Préparation de l’enregistrement…' : 'Nouveau test'}</button>
         </>
       )}
 
-      <p className="info-note">Prototype indicatif : la détection dépend du micro, de la pièce, de la latence de l’appareil et de la netteté des attaques. Garde cet onglet actif pendant le test. L’audio n’est ni enregistré ni envoyé : seuls les instants des attaques sont analysés sur cet appareil.</p>
+      <p className="info-note">Prototype indicatif : la détection dépend du micro, de la pièce, de la latence de l’appareil et de la netteté des attaques. Garde cet onglet actif pendant le test. L’analyse et l’enregistrement facultatif restent sur cet appareil ; aucune donnée audio n’est envoyée sur internet.</p>
     </section>
   )
 }
