@@ -4334,3 +4334,400 @@ p {
     display: none !important;
   }
 }
+
+.rhythm-settings {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.rhythm-settings .field {
+  margin: 0;
+}
+
+.rhythm-start {
+  margin: 16px 0;
+}
+
+.rhythm-live {
+  padding: 16px;
+  margin: 16px 0;
+  background: #eef0e9;
+  border: 1px solid #d8ddd5;
+  border-radius: 12px;
+}
+
+.rhythm-live-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rhythm-live-header > strong {
+  color: var(--forest);
+}
+
+.rhythm-live-header > span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.rhythm-mic-level {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  margin: 14px 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.rhythm-mic-level progress {
+  width: 100%;
+  height: 12px;
+  accent-color: var(--orange);
+}
+
+.rhythm-last-hit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: baseline;
+  padding: 12px;
+  margin: 12px 0;
+  border-left: 4px solid;
+  border-radius: 8px;
+}
+
+.rhythm-last-hit > span {
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.rhythm-last-hit.on-time {
+  color: #245c42;
+  background: #dcefe3;
+  border-color: #4d8b68;
+}
+
+.rhythm-last-hit.early {
+  color: #405d8a;
+  background: #e7edf5;
+  border-color: #6c89b5;
+}
+
+.rhythm-last-hit.late {
+  color: #9b4729;
+  background: #fbe9df;
+  border-color: #d47a52;
+}
+
+.rhythm-result {
+  padding-top: 18px;
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.rhythm-score {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.rhythm-score > strong {
+  color: var(--forest);
+  font-size: 48px;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.rhythm-score > span,
+.rhythm-result > p {
+  color: var(--muted);
+}
+
+.rhythm-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.rhythm-summary-grid > div {
+  padding: 10px;
+  background: #f8f7f1;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.rhythm-summary-grid dt {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.rhythm-summary-grid dd {
+  margin: 3px 0 0;
+  color: var(--forest);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.rhythm-timeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0;
+}
+
+.rhythm-beat {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.rhythm-beat.on-time {
+  color: #245c42;
+  background: #dcefe3;
+}
+
+.rhythm-beat.early {
+  color: #405d8a;
+  background: #e7edf5;
+}
+
+.rhythm-beat.late {
+  color: #9b4729;
+  background: #fbe9df;
+}
+
+.rhythm-beat.missed {
+  color: #68766e;
+  background: #e5e7e1;
+}
+
+.rhythm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.rhythm-legend > span {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.rhythm-legend > span::before {
+  width: 9px;
+  height: 9px;
+  content: "";
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.rhythm-legend > .on-time,
+.rhythm-details strong.on-time {
+  color: #245c42;
+}
+
+.rhythm-legend > .early,
+.rhythm-details strong.early {
+  color: #405d8a;
+}
+
+.rhythm-legend > .late,
+.rhythm-details strong.late {
+  color: #9b4729;
+}
+
+.rhythm-details {
+  margin-top: 14px;
+}
+
+.rhythm-details > summary {
+  color: var(--forest);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.rhythm-details ol {
+  padding: 0;
+  margin: 10px 0 0;
+  list-style: none;
+}
+
+.rhythm-details li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+}
+
+.rhythm-details li > span:last-child {
+  font-family: ui-monospace, monospace;
+}
+
+@media (max-width: 700px) {
+  .rhythm-settings,
+  .rhythm-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .rhythm-score > strong {
+    font-size: 38px;
+  }
+
+  .rhythm-score {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media print {
+  .rhythm-settings,
+  .rhythm-start,
+  .rhythm-live,
+  .rhythm-trainer > .info-note {
+    display: none !important;
+  }
+}
+
+.rhythm-audio-options {
+  display: grid;
+  grid-template-columns: auto minmax(160px, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  margin: 14px 0;
+  background: #f8f7f1;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+
+.rhythm-check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--forest);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.rhythm-check > input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--orange);
+}
+
+.rhythm-check > input:disabled + span {
+  opacity: 0.65;
+}
+
+.rhythm-volume {
+  margin: 0;
+}
+
+.rhythm-volume > input {
+  width: 100%;
+  accent-color: var(--orange);
+}
+
+.rhythm-monitor-warning {
+  margin-top: -6px !important;
+  font-size: 11px !important;
+}
+
+.rhythm-active-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.rhythm-active-flags > span {
+  padding: 4px 8px;
+  color: var(--muted);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 10px;
+}
+
+.rhythm-recording {
+  padding: 14px;
+  margin: 16px 0;
+  background: #eef0e9;
+  border: 1px solid #d8ddd5;
+  border-radius: 11px;
+}
+
+.rhythm-recording-header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rhythm-recording-header > h4 {
+  margin: 0;
+  color: var(--forest);
+  font-size: 14px;
+}
+
+.rhythm-recording-header > span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.rhythm-recording > audio {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+}
+
+.rhythm-recording-note {
+  margin: 8px 0 12px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.rhythm-recording-pending {
+  padding: 12px;
+  margin: 14px 0;
+  color: var(--forest);
+  background: #eef0e9;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+@media (max-width: 800px) {
+  .rhythm-audio-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .rhythm-audio-options,
+  .rhythm-active-flags,
+  .rhythm-recording,
+  .rhythm-recording-pending {
+    display: none !important;
+  }
+}

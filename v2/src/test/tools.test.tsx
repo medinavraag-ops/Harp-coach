@@ -60,9 +60,10 @@ describe('nouveaux outils', () => {
     expect(html).not.toContain('<audio')
   })
 
-  it('donne accès aux cinq catégories depuis les outils', () => {
+  it('donne accès aux six catégories depuis les outils', () => {
     const html = renderToString(<ToolsView data={data} onAddJamLink={noop} onDeleteJamLink={noop} />)
     expect(html).toContain('Pratique')
+    expect(html).toContain('Rythme')
     expect(html).toContain('Jam')
     expect(html).not.toContain('Improvisation')
     expect(html).toContain('Lexique')

@@ -117,6 +117,10 @@ export default function App() {
     }))
   }
 
+  const updateMetronomeBpm = (metronomeBpm: number) => {
+    commit(current => ({ ...current, settings: { ...current.settings, metronomeBpm } }))
+  }
+
   const exportBackup = () => {
     if (!data) return
     const blob = new Blob([serializeBackup(data)], { type: 'application/json' })
@@ -221,7 +225,7 @@ export default function App() {
             header
             initialBpm={data.settings.metronomeBpm}
             title="Métronome global"
-            onBpmChange={metronomeBpm => commit(current => ({ ...current, settings: { ...current.settings, metronomeBpm } }))}
+            onBpmChange={updateMetronomeBpm}
           />
           <WakeLockButton
             enabled={data.settings.wakeLock}
@@ -280,6 +284,7 @@ export default function App() {
               data={data}
               onAddJamLink={addJamLink}
               onDeleteJamLink={deleteJamLink}
+              onMetronomeBpmChange={updateMetronomeBpm}
             />
           )}
           {view === 'settings' && (
