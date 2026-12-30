@@ -71,13 +71,23 @@ describe('sauvegardes compatibles V1', () => {
     expect(first.progress).not.toBe(second.progress)
     expect(first.jamLinks).not.toBe(second.jamLinks)
     expect(first.settings.wakeLock).toBe(true)
+    expect(first.settings.metronomeBpm).toBe(80)
   })
 
   it('conserve le choix du maintien d’écran et reste compatible avec les anciennes sauvegardes', () => {
     const disabled = normalizeBackup({ settings: { name: 'Damien', wakeLock: false } }, now)
-    expect(disabled.settings).toEqual({ name: 'Damien', wakeLock: false })
+    expect(disabled.settings).toEqual({ name: 'Damien', wakeLock: false, metronomeBpm: 80 })
     expect(parseBackup(serializeBackup(disabled)).settings).toEqual(disabled.settings)
     expect(normalizeBackup({ settings: { name: 'Damien' } }, now).settings.wakeLock).toBe(true)
     expect(normalizeBackup({ settings: { wakeLock: 'invalide' } }, now).settings.wakeLock).toBe(true)
+  })
+
+  it('sauvegarde le tempo global et le borne entre 30 et 240 BPM', () => {
+    const data = normalizeBackup({ settings: { metronomeBpm: 96 } }, now)
+    expect(data.settings.metronomeBpm).toBe(96)
+    expect(parseBackup(serializeBackup(data)).settings.metronomeBpm).toBe(96)
+    expect(normalizeBackup({ settings: { metronomeBpm: 500 } }, now).settings.metronomeBpm).toBe(240)
+    expect(normalizeBackup({ settings: { metronomeBpm: 12 } }, now).settings.metronomeBpm).toBe(30)
+    expect(normalizeBackup({ settings: { metronomeBpm: 'invalide' } }, now).settings.metronomeBpm).toBe(80)
   })
 })

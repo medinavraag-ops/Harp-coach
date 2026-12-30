@@ -4,7 +4,6 @@ import { SONG_COURSES, withCourseDefault } from '../data/courses'
 import { safeYoutubeUrl, youtubeEmbedUrl, youtubeSearchUrl } from '../lib/youtube'
 import type { AppData, Song } from '../types'
 import { AudioRecorder } from './AudioRecorder'
-import { Metronome } from './Metronome'
 import { SongEditor } from './SongEditor'
 import { StatusBadge, StatusPicker } from './StatusPicker'
 import { TabList } from './TabList'
@@ -95,14 +94,7 @@ export function SongsView({ data, selectedId, onSelect, onStatusChange, onAddSon
         <article className="detail-card song-detail">
           <button type="button" className="close-button" onClick={() => onSelect(null)} aria-label="Fermer le détail">×</button>
           <div className="detail-title"><span aria-hidden="true">{selected.icon ?? '🎵'}</span><div><span className="eyebrow">{selected.style ?? selected.niveau}</span><h3>{selected.title}</h3><p>{selected.artist}{selected.year ? ` · ${selected.year}` : ''}</p></div></div>
-          <div className="song-head-tools">
-            <Metronome
-              key={selected.id}
-              compact
-              initialBpm={selected.suggestedBpm ?? 80}
-              title={`Métronome · ${selected.title}`}
-              onBpmChange={bpm => onUpdateSong(selected.id, { suggestedBpm: bpm })}
-            />
+          <div className="song-head-tools song-head-tools-single">
             <section className="tool-card song-links-panel">
               <span className="eyebrow">Cours & ressources</span>
               <h3>Apprendre le morceau</h3>

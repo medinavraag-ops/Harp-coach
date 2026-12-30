@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { ExercisesView } from './components/ExercisesView'
 import { HomeView } from './components/HomeView'
 import { Logo } from './components/Logo'
+import { Metronome } from './components/Metronome'
 import { SettingsView } from './components/SettingsView'
 import { SongsView } from './components/SongsView'
 import { ToolsView } from './components/ToolsView'
@@ -216,6 +217,12 @@ export default function App() {
           <span><strong>HarpCoach</strong><small>V2 Vibe</small></span>
         </a>
         <div className="header-actions">
+          <Metronome
+            header
+            initialBpm={data.settings.metronomeBpm}
+            title="Métronome global"
+            onBpmChange={metronomeBpm => commit(current => ({ ...current, settings: { ...current.settings, metronomeBpm } }))}
+          />
           <WakeLockButton
             enabled={data.settings.wakeLock}
             status={wakeLockStatus}

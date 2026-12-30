@@ -4,6 +4,7 @@ interface MetronomeProps {
   initialBpm?: number
   onBpmChange?: (bpm: number) => void
   compact?: boolean
+  header?: boolean
   title?: string
 }
 
@@ -12,7 +13,7 @@ function clampBpm(value: number): number {
   return Math.min(240, Math.max(30, Math.round(value)))
 }
 
-export function Metronome({ initialBpm = 80, onBpmChange, compact = false, title = 'Métronome' }: MetronomeProps) {
+export function Metronome({ initialBpm = 80, onBpmChange, compact = false, header = false, title = 'Métronome' }: MetronomeProps) {
   const [bpm, setBpm] = useState(() => clampBpm(initialBpm))
   const [beats, setBeats] = useState(4)
   const [playing, setPlaying] = useState(false)
@@ -30,6 +31,7 @@ export function Metronome({ initialBpm = 80, onBpmChange, compact = false, title
 
   useEffect(() => { bpmRef.current = bpm }, [bpm])
   useEffect(() => { beatsRef.current = beats }, [beats])
+  useEffect(() => { setBpm(clampBpm(initialBpm)) }, [initialBpm])
 
   const changeBpm = (value: number) => {
     const next = clampBpm(value)
@@ -116,6 +118,48 @@ export function Metronome({ initialBpm = 80, onBpmChange, compact = false, title
       ))}
     </div>
   )
+
+  if (header) {
+    return (
+      <section className="header-metronome" aria-label={title} title={title}>
+        <div className="header-metronome-controls">
+          <button
+            type="button"
+            className={playing ? 'header-metronome-button header-metronome-play active' : 'header-metronome-button header-metronome-play'}
+            aria-label={playing ? 'Arrêter le métronome' : 'Démarrer le métronome'}
+            onClick={playing ? stop : start}
+          >
+            {playing ? '■' : '▶'}
+          </button>
+          <button type="button" className="header-metronome-button header-metronome-step" onClick={() => changeBpm(bpm - 5)} aria-label="Diminuer le tempo de 5 BPM">−5</button>
+          <label className="header-metronome-tempo">
+            <input
+              key={bpm}
+              type="number"
+              min="30"
+              max="240"
+              step="1"
+              defaultValue={bpm}
+              aria-label={`Tempo en BPM pour ${title}`}
+              onBlur={event => {
+                const next = clampBpm(event.target.value === '' ? bpm : Number(event.target.value))
+                event.currentTarget.value = String(next)
+                changeBpm(next)
+              }}
+              onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur() }}
+            />
+            <span>BPM</span>
+          </label>
+          <button type="button" className="header-metronome-button header-metronome-step" onClick={() => changeBpm(bpm + 5)} aria-label="Augmenter le tempo de 5 BPM">+5</button>
+          <select className="header-metronome-beats" value={beats} onChange={event => setBeats(Number(event.target.value))} disabled={playing} aria-label="Temps par mesure">
+            {[2, 3, 4, 5, 6, 7].map(value => <option key={value} value={value}>{value} temps</option>)}
+          </select>
+          {beatLights}
+        </div>
+        {error && <p className="header-metronome-error" role="alert">{error}</p>}
+      </section>
+    )
+  }
 
   if (compact) {
     return (

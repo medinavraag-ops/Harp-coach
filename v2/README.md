@@ -15,8 +15,8 @@ Version expérimentale de HarpCoach, déployée sous `/Harp-coach/v2/`. La versi
 - Création et modification de morceaux avec tablatures, paroles, tempo et lien YouTube validé.
 - Cours YouTube intégré dans chaque fiche chanson : 13 cours directs proposés avec titre et auteur, bouton pour afficher/masquer le lecteur, lien externe de secours et lien modifiable ou effaçable dans l’éditeur.
 - Tablatures colorées par souffle et technique, signes de bends, accords condensés et durées en exposant.
-- Métronome compact réglable en tête de chaque fiche chanson, avec tempo sauvegardé.
-- Métronome Web Audio et grille de blues colorée en 3 lignes × 4 colonnes.
+- Métronome Web Audio compact dans le bandeau persistant, accessible sur tous les écrans, avec tempo global sauvegardé.
+- Grille de blues colorée en 3 lignes × 4 colonnes.
 - Lexique de 27 termes harmonica enrichi de 32 termes de musique générale, avec recherche insensible aux accents et aux alias.
 - Définitions intégrées dans les exercices : les termes reconnus dans les titres, consignes et tablatures sont soulignés et affichent leur définition sur place, sans changer de page.
 - Accords du blues, positions et table des tonalités.

@@ -42,7 +42,8 @@ describe('rendu des écrans', () => {
 
   it('affiche les outils et les réglages de sauvegarde', () => {
     const tools = renderToString(<ToolsView data={data} onAddJamLink={noop} onDeleteJamLink={noop} />)
-    expect(tools).toContain('Métronome')
+    expect(tools).not.toContain('metronome-card')
+    expect(tools).toContain('métronome du bandeau')
     expect(tools).toContain('Blues en 12 mesures')
     const settings = renderToString(
       <SettingsView data={data} notice="Prêt" wakeLockStatus="active" onNameChange={noop} onWakeLockChange={noop} onExport={noop} onImport={noop} onImportLegacy={noop} onReset={noop} />
