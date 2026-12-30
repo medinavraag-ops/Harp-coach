@@ -1,0 +1,33 @@
+import { renderToString } from 'react-dom/server'
+import { describe, expect, it } from 'vitest'
+import { RhythmResult, RhythmTrainer } from '../components/RhythmTrainer'
+import { createBeatSchedule, matchOnsetsToBeats, summarizeRhythm } from '../lib/rhythm'
+
+describe('outil Rythme', () => {
+  it('reste inactive au rendu sans ouvrir le micro', () => {
+    const html = renderToString(<RhythmTrainer initialBpm={75} />).replace(/<!-- -->/g, '')
+    expect(html).toContain('Suis-je dans le temps ?')
+    expect(html).toContain('Démarrer le test de pulsation')
+    expect(html).toContain('75 BPM')
+    expect(html).toContain('utilise un casque')
+    expect(html).toContain('Prototype indicatif')
+    expect(html).not.toContain('<audio')
+    expect(html).not.toContain('rhythm-result')
+    expect(html).not.toContain('Compte d’entrée')
+  })
+
+  it('présente le bilan, la frise et le détail des écarts', () => {
+    const schedule = createBeatSchedule(0, 120, 4, 1, 0)
+    const hits = matchOnsetsToBeats([-0.02, 0.51, 1.04, 1.56], schedule, 50)
+    const summary = summarizeRhythm(hits, 4)
+    const html = renderToString(<RhythmResult summary={summary} hits={hits} />).replace(/<!-- -->/g, '')
+    expect(html).toContain('75%')
+    expect(html).toContain('Dans le temps')
+    expect(html).toContain('En retard')
+    expect(html).toContain('Non détectées')
+    expect(html).toContain('Écart absolu moyen')
+    expect(html.match(/rhythm-beat on-time/g)).toHaveLength(3)
+    expect(html.match(/rhythm-beat late/g)).toHaveLength(1)
+    expect(html).toContain('Voir le détail des attaques détectées')
+  })
+})
