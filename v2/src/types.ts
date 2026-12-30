@@ -135,5 +135,6 @@ export interface AppData {
   settings: {
     name: string
     wakeLock: boolean
+    metronomeBpm: number
   }
 }

@@ -17,13 +17,16 @@ const song: Song = {
 }
 
 describe('outils de fiche chanson', () => {
-  it('affiche un métronome compact avec le tempo initial', () => {
-    const html = renderToString(<Metronome compact initialBpm={96} title="Métronome · Test" />)
-    expect(html).toContain('metronome-compact')
-    expect(html).toContain('Métronome · Test')
-    expect(html).toContain('<strong>96</strong>')
-    expect(html).toContain('Tempo en BPM pour Métronome · Test')
+  it('affiche le métronome global compact avec le tempo initial', () => {
+    const html = renderToString(<Metronome header initialBpm={96} title="Métronome global" />)
+    expect(html).toContain('header-metronome')
+    expect(html).toContain('Métronome global')
+    expect(html).toContain('value="96"')
+    expect(html).toContain('Tempo en BPM pour Métronome global')
     expect(html.replace(/<!-- -->/g, '')).toContain('4 temps')
+    expect(html).toContain('Démarrer le métronome')
+    expect(html).not.toContain('tool-card')
+    expect(html).not.toContain('<audio')
   })
 
   it('préremplit l’éditeur avec le tempo, YouTube et les tablatures', () => {
@@ -36,16 +39,16 @@ describe('outils de fiche chanson', () => {
     expect(html).toContain('Enregistrer les modifications')
   })
 
-  it('affiche le métronome, le cours YouTube et le bouton Modifier dans la fiche', () => {
+  it('affiche le cours YouTube sans ancien métronome dans la fiche', () => {
     const data = normalizeBackup({
       songOverrides: { s1: { suggestedBpm: 96, youtubeUrl: 'https://youtu.be/utYggSK_vps' } }
     })
     const html = renderToString(
       <SongsView data={data} selectedId="s1" onSelect={noop} onStatusChange={noop} onAddSong={noop} onUpdateSong={noop} onDeleteSong={noop} />
     )
-    expect(html).toContain('metronome-compact')
-    expect(html).toContain('Métronome · Mannish Boy')
-    expect(html).toContain('compact-tempo"><strong>96</strong>')
+    expect(html).not.toContain('metronome-compact')
+    expect(html).toContain('song-head-tools-single')
+    expect(html.replace(/<!-- -->/g, '')).toContain('96 BPM')
     expect(html).toContain('Voir le cours dans l’appli')
     expect(html).toContain('Ouvrir sur YouTube')
     expect(html).toContain('href="https://youtu.be/utYggSK_vps"')

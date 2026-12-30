@@ -30,6 +30,8 @@ describe('nouveaux outils', () => {
     expect(lexicon).toContain('1ère position (straight harp)')
     expect(lexicon).toContain('Musique générale')
     expect(lexicon).toContain('Staccato')
+    expect(lexicon).toContain('la blue note du 2 aspiré')
+    expect(lexicon).not.toContain('le Do soufflé crée une tension blues')
     expect(lexicon.replace(/<!-- -->/g, '')).toContain(`${LEXICON.flatMap(category => category.terms).length} termes`)
     const theory = renderToString(<ChordsPositionsView />)
     expect(theory).toContain('Les 3 accords du blues')
@@ -37,6 +39,8 @@ describe('nouveaux outils', () => {
     expect(theory).toContain('Cross harp')
     expect(theory).toContain('Table des tonalités')
     expect(theory).toContain('Ré mineur')
+    expect(theory).toContain('Bende-le vers Fa pour jouer une blue note')
+    expect(theory).not.toContain('Le Do soufflé crée une tension')
   })
 
   it('affiche les 12 bends et les deux familles dans le tableau', () => {
@@ -64,7 +68,8 @@ describe('nouveaux outils', () => {
     expect(html).toContain('Lexique')
     expect(html).toContain('Accords &amp; positions')
     expect(html).toContain('Notes &amp; bends')
-    expect(html).toContain('Métronome')
+    expect(html).not.toContain('metronome-card')
+    expect(html).toContain('métronome du bandeau')
     expect(html).toContain('Blues en 12 mesures')
   })
 })

@@ -6,7 +6,6 @@ import { ChordsPositionsView } from './ChordsPositionsView'
 import { HarmonicaChart } from './HarmonicaChart'
 import { JamSection } from './JamSection'
 import { LexiconView } from './LexiconView'
-import { Metronome } from './Metronome'
 
 interface ToolsViewProps {
   data: AppData
@@ -29,7 +28,7 @@ export function ToolsView({ data, onAddJamLink, onDeleteJamLink }: ToolsViewProp
 
   return (
     <div className="view">
-      <div className="view-header"><div><span className="eyebrow">Ta boîte à outils</span><h2>Pratiquer & comprendre</h2><p>Métronome, jam, théorie, lexique et entraînement aux bends.</p></div></div>
+      <div className="view-header"><div><span className="eyebrow">Ta boîte à outils</span><h2>Pratiquer & comprendre</h2><p>Jam, théorie, lexique et entraînement aux bends. Le métronome reste dans le bandeau.</p></div></div>
       <nav className="tool-tabs" aria-label="Catégories d’outils">
         {sections.map(item => (
           <button type="button" key={item.id} className={section === item.id ? 'tool-tab active' : 'tool-tab'} aria-pressed={section === item.id} onClick={() => setSection(item.id)}>
@@ -40,13 +39,12 @@ export function ToolsView({ data, onAddJamLink, onDeleteJamLink }: ToolsViewProp
 
       {section === 'practice' && (
         <div className="tool-panel">
-          <div className="tools-grid">
-            <Metronome />
+          <div className="tools-grid tools-grid-single">
             <section className="tool-card">
               <div className="section-heading"><div><span className="eyebrow">Session express</span><h3>Dix minutes utiles</h3></div><span className="tool-icon" aria-hidden="true">◷</span></div>
               <ol className="steps-list">
                 <li><strong>2 minutes</strong> de sons longs et détendus, sans chercher la vitesse.</li>
-                <li><strong>3 minutes</strong> avec le métronome, à un tempo où tu restes précis.</li>
+                <li><strong>3 minutes</strong> avec le métronome du bandeau, à un tempo où tu restes précis.</li>
                 <li><strong>3 minutes</strong> sur un exercice ou un morceau.</li>
                 <li><strong>2 minutes</strong> pour jouer librement et terminer avec plaisir.</li>
               </ol>

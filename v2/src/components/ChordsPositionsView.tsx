@@ -47,7 +47,7 @@ const positions = [
     chord: 'Aspirer les trous 1 à 3',
     sound: 'Blues, tension naturelle, expressif',
     genres: 'Blues, rock, R&B, country blues',
-    tip: 'Le Do soufflé crée une tension contre le Sol aspiré. Cette friction fait partie du son blues.'
+    tip: 'Le 2 aspiré donne le Sol, ta note maison. Bende-le vers Fa pour jouer une blue note.'
   },
   {
     num: '3e',

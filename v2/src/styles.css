@@ -171,6 +171,191 @@ p {
   font-size: 12px;
 }
 
+.header-metronome {
+  position: relative;
+  flex: 0 0 auto;
+  color: white;
+}
+
+.header-metronome-controls {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  min-height: 36px;
+}
+
+.header-metronome-button {
+  display: grid;
+  min-width: 32px;
+  height: 36px;
+  padding: 0 7px;
+  place-items: center;
+  color: white;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.header-metronome-button:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.header-metronome-play {
+  min-width: 36px;
+  font-size: 12px;
+}
+
+.header-metronome-play.active {
+  color: #fff1d6;
+  background: rgba(232, 111, 69, 0.22);
+  border-color: rgba(245, 177, 152, 0.65);
+}
+
+.header-metronome-tempo {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  height: 36px;
+  padding: 0 7px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+}
+
+.header-metronome-tempo input {
+  width: 42px;
+  padding: 0;
+  color: white;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: right;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.header-metronome-tempo input::-webkit-inner-spin-button,
+.header-metronome-tempo input::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.header-metronome-tempo > span {
+  color: #d8e6dc;
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.header-metronome-beats {
+  width: 74px;
+  height: 36px;
+  padding: 0 4px;
+  color: white;
+  background: #245c4c;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  font-size: 9px;
+}
+
+.header-metronome-beats option {
+  color: var(--forest);
+  background: var(--paper);
+}
+
+.header-metronome-beats:disabled {
+  opacity: 0.65;
+}
+
+.header-metronome .beat-lights {
+  gap: 4px;
+  min-height: 36px;
+  margin: 0 0 0 3px;
+}
+
+.header-metronome .beat-light {
+  width: 7px;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.header-metronome .beat-light:first-child {
+  width: 9px;
+  height: 9px;
+}
+
+.header-metronome .beat-light.active {
+  box-shadow: 0 0 0 3px rgba(232, 111, 69, 0.2);
+}
+
+.header-metronome-error {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(280px, 80vw);
+  padding: 10px 12px;
+  margin: 0;
+  color: #963d34;
+  background: #fff0eb;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+@media (max-width: 1200px) {
+  .header-metronome .beat-lights {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .header-metronome-controls {
+    gap: 4px;
+  }
+
+  .header-metronome-step {
+    display: none;
+  }
+
+  .header-metronome-tempo {
+    padding: 0 5px;
+  }
+}
+
+@media (max-width: 600px) {
+  .header-metronome-tempo input {
+    width: 36px;
+  }
+
+  .v1-link {
+    padding: 7px 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-metronome-beats {
+    display: none;
+  }
+}
+
+@media (max-width: 390px) {
+  .app-header {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .header-metronome-tempo > span {
+    display: none;
+  }
+}
+
 .connection {
   display: inline-flex;
   gap: 7px;
@@ -1463,6 +1648,10 @@ p {
   grid-template-columns: minmax(280px, 0.75fr) minmax(0, 1.25fr);
   gap: 18px;
   align-items: start;
+}
+
+.tools-grid-single {
+  grid-template-columns: 1fr;
 }
 
 .tool-card {
@@ -3270,6 +3459,10 @@ p {
   gap: 14px;
   align-items: stretch;
   margin: 18px 0 20px;
+}
+
+.song-head-tools-single {
+  grid-template-columns: 1fr;
 }
 
 .song-head-tools > .tool-card {

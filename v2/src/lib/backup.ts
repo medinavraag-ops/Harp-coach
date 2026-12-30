@@ -70,7 +70,7 @@ export function createEmptyData(now = new Date().toISOString()): AppData {
     customRiffs: [],
     songOverrides: {},
     jamLinks: [],
-    settings: { name: '', wakeLock: true }
+    settings: { name: '', wakeLock: true, metronomeBpm: 80 }
   }
 }
 
@@ -92,7 +92,10 @@ export function normalizeBackup(input: unknown, now = new Date().toISOString()):
     jamLinks: normalizeJamLinks(source.jamLinks),
     settings: {
       name: typeof settings.name === 'string' ? settings.name : empty.settings.name,
-      wakeLock: typeof settings.wakeLock === 'boolean' ? settings.wakeLock : empty.settings.wakeLock
+      wakeLock: typeof settings.wakeLock === 'boolean' ? settings.wakeLock : empty.settings.wakeLock,
+      metronomeBpm: typeof settings.metronomeBpm === 'number' && Number.isFinite(settings.metronomeBpm)
+        ? Math.min(240, Math.max(30, Math.round(settings.metronomeBpm)))
+        : empty.settings.metronomeBpm
     }
   }
 }
