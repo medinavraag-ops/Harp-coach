@@ -54,12 +54,14 @@ describe('nouveaux outils', () => {
     expect(theory).not.toContain('Le Do soufflé crée une tension')
   })
 
-  it('affiche les 12 bends et les deux familles dans le tableau', () => {
+  it('remplace l’ancien tableau par le clavier de référence 10×8', () => {
     const html = renderToString(<HarmonicaChart />)
-    expect(html.match(/class="bend-chip"/g)).toHaveLength(12)
+    expect(html.match(/class="keyboard-cell /g)).toHaveLength(80)
+    expect(html).toContain('keyboard-table-responsive')
     expect(html).toContain('Bends aspirés')
     expect(html).toContain('Bends soufflés')
     expect(html).toContain('Notes naturelles et bends')
+    expect(html).not.toContain('bend-chip')
   })
 
   it('prépare l’entraîneur micro sans élément audio ni accès au micro au rendu', () => {

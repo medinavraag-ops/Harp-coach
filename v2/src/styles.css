@@ -5541,3 +5541,86 @@ p {
     min-width: 0;
   }
 }
+
+.keyboard-reference-key {
+  max-width: 320px;
+  margin: 14px 0;
+}
+
+.keyboard-challenge .keyboard-scroll,
+.keyboard-reference .keyboard-scroll {
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.keyboard-table-responsive {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  border-spacing: clamp(1px, 0.35vw, 4px);
+}
+
+.keyboard-table-responsive thead th {
+  height: 30px;
+  padding: 2px 0;
+  font-size: clamp(8px, 1.6vw, 11px);
+}
+
+.keyboard-table-responsive thead th:first-child,
+.keyboard-table-responsive tbody th {
+  width: clamp(42px, 9vw, 76px);
+}
+
+.keyboard-table-responsive tbody th {
+  padding: 3px 1px;
+  font-size: clamp(7px, 1.5vw, 9px);
+  overflow-wrap: anywhere;
+}
+
+.keyboard-table-responsive .keyboard-cell {
+  min-width: 0;
+  min-height: clamp(38px, 6vw, 54px);
+  padding: 3px 1px;
+}
+
+.keyboard-table-responsive .keyboard-cell > strong {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: clamp(7px, 1.8vw, 11px);
+  white-space: nowrap;
+}
+
+.keyboard-table-responsive .keyboard-cell > small {
+  min-height: 7px;
+  font-size: clamp(6px, 1.4vw, 7px);
+}
+
+.keyboard-octave {
+  margin-left: 1px;
+  font-size: 0.75em;
+}
+
+.keyboard-cell.static {
+  cursor: default;
+}
+
+.keyboard-cell.static:hover {
+  box-shadow: none;
+}
+
+@media (max-width: 600px) {
+  .keyboard-table-responsive .keyboard-octave {
+    display: none;
+  }
+
+  .keyboard-table-responsive .keyboard-cell > strong {
+    font-size: clamp(6px, 2.2vw, 10px);
+  }
+
+  .keyboard-table-responsive tbody th {
+    font-size: 7px;
+  }
+}

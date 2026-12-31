@@ -15,15 +15,17 @@ import {
   type Degree,
   type NoteAnswer,
   type NoteDirection,
-  type NoteJudgment
+  type NoteJudgment,
+  type PositionQuestion
 } from '../lib/training'
+import { CHORD_QUESTIONS, THEORY_POSITION_QUESTIONS } from '../lib/theoryQuiz'
 import { usePitchMonitor } from '../lib/usePitchMonitor'
 import { HarmonicaKeyboardChallenge } from './HarmonicaKeyboardChallenge'
 
 type TrainingSection = 'positions' | 'blues' | 'notes' | 'keyboard' | 'micro'
 
 const sections: { id: TrainingSection; label: string; icon: string }[] = [
-  { id: 'positions', label: 'Positions', icon: '↻' },
+  { id: 'positions', label: 'Accords & positions', icon: '↻' },
   { id: 'blues', label: 'Grille de 12 mesures', icon: '12' },
   { id: 'notes', label: 'Notes & bends', icon: '♭' },
   { id: 'keyboard', label: 'Clavier 10 × 8', icon: '▦' },
@@ -44,12 +46,18 @@ function SolutionList({ target }: { target: number }) {
   )
 }
 
-export function PositionQuiz() {
+interface PositionQuizProps {
+  questions?: PositionQuestion[]
+  title?: string
+  eyebrow?: string
+}
+
+export function PositionQuiz({ questions = POSITION_QUESTIONS, title = 'Quelle tonalité selon ton harmonica ?', eyebrow = 'Quiz à correction immédiate' }: PositionQuizProps) {
   const [index, setIndex] = useState(0)
   const [selected, setSelected] = useState<string | null>(null)
   const [score, setScore] = useState(0)
   const [answered, setAnswered] = useState(0)
-  const question = POSITION_QUESTIONS[index]
+  const question = questions[index]
   const correct = selected === question.answer
 
   const choose = (choice: string) => {
@@ -60,7 +68,7 @@ export function PositionQuiz() {
   }
 
   const next = () => {
-    setIndex(value => (value + 1) % POSITION_QUESTIONS.length)
+    setIndex(value => (value + 1) % questions.length)
     setSelected(null)
   }
 
@@ -73,9 +81,9 @@ export function PositionQuiz() {
 
   return (
     <section className="tool-card training-card" aria-labelledby="position-quiz-title">
-      <div className="section-heading"><div><span className="eyebrow">Quiz à correction immédiate</span><h3 id="position-quiz-title">Quelle tonalité selon ton harmonica ?</h3></div><span className="training-score">Score · {score}/{answered}</span></div>
+      <div className="section-heading"><div><span className="eyebrow">{eyebrow}</span><h3 id="position-quiz-title">{title}</h3></div><span className="training-score">Score · {score}/{answered}</span></div>
       <p>Choisis une réponse. L’appli indique tout de suite si elle est juste et te donne le repère à retenir.</p>
-      <div className="training-progress"><span>Question {index + 1} sur {POSITION_QUESTIONS.length}</span><strong>{question.prompt}</strong></div>
+      <div className="training-progress"><span>Question {index + 1} sur {questions.length}</span><strong>{question.prompt}</strong></div>
       <div className="training-choice-grid">
         {question.choices.map(choice => {
           const state = selected === null ? '' : choice === question.answer ? 'correct' : choice === selected ? 'wrong' : ''
@@ -93,6 +101,23 @@ export function PositionQuiz() {
         <button type="button" className="button secondary" onClick={reset}>Réinitialiser le score</button>
       </div>
     </section>
+  )
+}
+
+type TheoryQuizMode = 'positions' | 'chords'
+
+export function TheoryQuiz({ initialMode = 'positions' }: { initialMode?: TheoryQuizMode }) {
+  const [mode, setMode] = useState<TheoryQuizMode>(initialMode)
+  const chords = mode === 'chords'
+  return (
+    <div className="theory-quiz">
+      <div className="filter-chips" role="group" aria-label="Thème du quiz">
+        <button type="button" className={!chords ? 'chip active' : 'chip'} aria-pressed={!chords} onClick={() => setMode('positions')}>Positions · {THEORY_POSITION_QUESTIONS.length}</button>
+        <button type="button" className={chords ? 'chip active' : 'chip'} aria-pressed={chords} onClick={() => setMode('chords')}>Accords I–IV–V · {CHORD_QUESTIONS.length}</button>
+      </div>
+      {chords && <p className="info-note">Réponds avec les trois notes de l’accord majeur demandé. Les réponses décrivent la théorie des accords, pas uniquement les notes naturelles disponibles sans bend.</p>}
+      <PositionQuiz key={mode} questions={chords ? CHORD_QUESTIONS : THEORY_POSITION_QUESTIONS} title={chords ? 'Quelles notes forment l’accord ?' : 'Tonalités, notes maisons et doigtés'} eyebrow={chords ? 'Accords I–IV–V · correction immédiate' : 'Positions · correction immédiate'} />
+    </div>
   )
 }
 
@@ -316,7 +341,7 @@ export function TrainingView() {
       <nav className="tool-tabs training-tabs" aria-label="Types de défis interactifs">
         {sections.map(item => <button type="button" key={item.id} className={section === item.id ? 'tool-tab active' : 'tool-tab'} aria-pressed={section === item.id} onClick={() => setSection(item.id)}><span aria-hidden="true">{item.icon}</span>{item.label}</button>)}
       </nav>
-      {section === 'positions' && <PositionQuiz />}
+      {section === 'positions' && <TheoryQuiz />}
       {section === 'blues' && <BluesGridChallenge />}
       {section === 'notes' && <NoteFinderChallenge />}
       {section === 'keyboard' && <HarmonicaKeyboardChallenge />}
