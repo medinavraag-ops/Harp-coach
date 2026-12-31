@@ -52,5 +52,7 @@ describe('rendu des écrans', () => {
     expect(settings).toContain('Garder l’écran allumé')
     expect(settings).toContain('L’écran est maintenu allumé')
     expect(settings).toContain('dépôt <strong>privé</strong>')
+    expect(settings).toContain('Version V2 · fonctionnement hors ligne')
+    expect(settings).not.toContain('Version expérimentale')
   })
 })

@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
-import { SONGS } from '../data'
+import { EXERCISES, SONGS } from '../data'
 import { SONG_COURSES, withCourseDefault } from '../data/courses'
+import { exerciseIdsForSong } from '../data/contentLinks'
 import { safeYoutubeUrl, youtubeEmbedUrl, youtubeSearchUrl } from '../lib/youtube'
-import type { AppData, Song } from '../types'
+import type { AppData, Exercise, Song } from '../types'
 import { AudioRecorder } from './AudioRecorder'
 import { SongEditor } from './SongEditor'
 import { StatusBadge, StatusPicker } from './StatusPicker'
@@ -17,13 +18,14 @@ interface SongsViewProps {
   onAddSong: (song: Song) => void
   onUpdateSong: (id: string, updates: Partial<Song>) => void
   onDeleteSong: (id: string) => void
+  onOpenExercise?: (id: string) => void
 }
 
 type EditorMode = 'closed' | 'create' | 'edit'
 
 const levels = ['Tous', 'Débutant', 'Intermédiaire', 'Avancé']
 
-export function SongsView({ data, selectedId, onSelect, onStatusChange, onAddSong, onUpdateSong, onDeleteSong }: SongsViewProps) {
+export function SongsView({ data, selectedId, onSelect, onStatusChange, onAddSong, onUpdateSong, onDeleteSong, onOpenExercise }: SongsViewProps) {
   const [level, setLevel] = useState('Tous')
   const [query, setQuery] = useState('')
   const [editorMode, setEditorMode] = useState<EditorMode>('closed')
@@ -50,6 +52,9 @@ export function SongsView({ data, selectedId, onSelect, onStatusChange, onAddSon
   const matchingCourse = selected ? SONG_COURSES[selected.id] : undefined
   const courseDetails = matchingCourse && youtubeUrl === safeYoutubeUrl(matchingCourse.url) ? matchingCourse : undefined
   const tutorialUrl = selected?.tutoUrl?.startsWith('https://') ? selected.tutoUrl : null
+  const linkedExercises = selected ? exerciseIdsForSong(selected.id)
+    .map(id => EXERCISES.find(exercise => exercise.id === id))
+    .filter((exercise): exercise is Exercise => exercise !== undefined) : []
 
   useEffect(() => {
     setEditorMode('closed')
@@ -142,6 +147,19 @@ export function SongsView({ data, selectedId, onSelect, onStatusChange, onAddSon
           {selected.desc && <p className="detail-description">{selected.desc}</p>}
           {selected.tempoInfo && <p className="info-note">{selected.tempoInfo}</p>}
           {selected.tips && <p className="tip-note"><strong>Conseil :</strong> {selected.tips}</p>}
+          {linkedExercises.length > 0 && onOpenExercise && (
+            <section className="linked-content" aria-label={`Exercices liés à ${selected.title}`}>
+              <span className="eyebrow">Exercices liés</span>
+              <div className="linked-content-list">
+                {linkedExercises.map(exercise => (
+                  <button type="button" className="linked-content-button" key={exercise.id} onClick={() => onOpenExercise(exercise.id)}>
+                    <span aria-hidden="true">↗</span>
+                    <span><strong>{exercise.title}</strong><small>Ouvrir l’exercice associé</small></span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
           <StatusPicker value={data.progress[selected.id]?.status ?? 0} onChange={status => onStatusChange(selected.id, status)} label={`Niveau de maîtrise de ${selected.title}`} />
           <AudioRecorder
             key={selected.id}

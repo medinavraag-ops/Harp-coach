@@ -19,12 +19,12 @@ const chords = [
   },
   {
     degree: 'V',
-    name: 'Ré',
-    holes: [3, 4, 5],
+    name: 'Ré mineur (substitut du V)',
+    holes: [4, 5, 6],
     direction: 'd',
     root: 4,
     role: 'Accord de tension',
-    description: 'Suspendu et tendu, il donne une forte envie de revenir au I.'
+    description: 'Ré–Fa–La. Ce voicing naturel sert de substitut débutant au V ; le vrai Ré majeur demande notamment Fa♯, absent des notes naturelles.'
   }
 ]
 
@@ -54,7 +54,7 @@ const positions = [
     name: 'Position mineure',
     mapping: 'Harmonica en Do → jouer en Ré mineur',
     home: 'Trou 4 aspiré',
-    chord: 'Aspirer les trous 3 à 5',
+    chord: 'Aspirer les trous 4 à 6',
     sound: 'Mineur, mélancolique, sombre',
     genres: 'Blues mineur, soul, gospel mineur',
     tip: 'À choisir lorsque le morceau sonne mineur ou triste. Les phrases peuvent reposer sur le Draw 4.'

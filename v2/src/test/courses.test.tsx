@@ -6,15 +6,27 @@ import { youtubeEmbedUrl, youtubeSearchUrl, youtubeVideoId } from '../lib/youtub
 import { YoutubePlayer } from '../components/YoutubePlayer'
 
 describe('cours YouTube des chansons', () => {
-  it('associe un cours direct unique et intégrable à chacune des 13 chansons', () => {
-    expect(SONGS).toHaveLength(13)
-    expect(Object.keys(SONG_COURSES).sort()).toEqual(SONGS.map(song => song.id).sort())
-    expect(new Set(SONGS.map(song => youtubeVideoId(SONG_COURSES[song.id].url))).size).toBe(13)
-    for (const song of SONGS) {
+  it('associe un cours direct unique et intégrable à chacune des 13 chansons historiques', () => {
+    const coursedSongs = SONGS.filter(song => SONG_COURSES[song.id])
+    expect(coursedSongs).toHaveLength(13)
+    expect(Object.keys(SONG_COURSES).sort()).toEqual(coursedSongs.map(song => song.id).sort())
+    expect(new Set(coursedSongs.map(song => youtubeVideoId(SONG_COURSES[song.id].url))).size).toBe(13)
+    for (const song of coursedSongs) {
       const course = SONG_COURSES[song.id]
       expect(course.title.length).toBeGreaterThan(0)
       expect(course.creator.length).toBeGreaterThan(0)
       expect(youtubeEmbedUrl(course.url)).toBe(`https://www.youtube-nocookie.com/embed/${youtubeVideoId(course.url)}`)
+    }
+  })
+
+  it('laisse les nouvelles comptines avec une recherche externe sans inventer de cours direct', () => {
+    for (const id of ['s14', 's15']) {
+      const song = SONGS.find(item => item.id === id)!
+      expect(SONG_COURSES[id]).toBeUndefined()
+      expect(withCourseDefault(song).youtubeUrl).toBeUndefined()
+      const searchTerm = typeof song.yt === 'string' ? song.yt : ''
+      expect(searchTerm).toBeTruthy()
+      expect(youtubeEmbedUrl(youtubeSearchUrl(searchTerm))).toBeNull()
     }
   })
 

@@ -1,9 +1,13 @@
-import { useEffect, useMemo, useState } from 'react'
-import { PHASES } from '../data'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { EXERCISES, PHASES, SONGS } from '../data'
+import { BOOK_REFERENCES } from '../data/bookContent'
+import { withCourseDefault } from '../data/courses'
+import { songIdsForExercise } from '../data/contentLinks'
 import { getProgressStats } from '../lib/progress'
-import type { AppData, Exercise, Phase } from '../types'
+import type { AppData, Exercise, Phase, Song } from '../types'
 import { GlossaryText } from './GlossaryText'
 import { ImprovisationSection } from './ImprovisationSection'
+import { SongTabModal } from './SongTabModal'
 import { StatusBadge, StatusPicker } from './StatusPicker'
 import { TabList } from './TabList'
 
@@ -13,6 +17,7 @@ interface ExercisesViewProps {
   onSelect: (id: string | null) => void
   onStatusChange: (id: string, status: number) => void
   onNoteChange: (id: string, note: string) => void
+  onOpenSong?: (id: string) => void
 }
 
 type ExerciseSection = 'program' | 'impro'
@@ -23,15 +28,28 @@ const sections: { id: ExerciseSection; label: string; icon: string }[] = [
   { id: 'impro', label: 'Improvisation', icon: '✦' }
 ]
 
-export function ExercisesView({ data, selectedId, onSelect, onStatusChange, onNoteChange }: ExercisesViewProps) {
+export function ExercisesView({ data, selectedId, onSelect, onStatusChange, onNoteChange, onOpenSong }: ExercisesViewProps) {
   const [section, setSection] = useState<ExerciseSection>('program')
   const [level, setLevel] = useState('Tous')
   const [query, setQuery] = useState('')
   const [expandedPhase, setExpandedPhase] = useState<string | null>(PHASES[0]?.id ?? null)
-  const selected = PHASES.flatMap(phase => phase.exercises).find(item => item.id === selectedId) ?? null
+  const [tabSongId, setTabSongId] = useState<string | null>(null)
+  const closeTabModal = useCallback(() => setTabSongId(null), [])
+  const selected = EXERCISES.find(item => item.id === selectedId) ?? null
   const selectedPhase = PHASES.find(phase => phase.exercises.some(item => item.id === selectedId)) ?? null
+  const availableSongs = useMemo(() => [
+    ...SONGS.map(song => withCourseDefault(song, data.songOverrides[song.id])),
+    ...data.customSongs,
+    ...data.customLicks,
+    ...data.customRiffs
+  ], [data.customSongs, data.customLicks, data.customRiffs, data.songOverrides])
+  const linkedSongs = selected ? songIdsForExercise(selected.id)
+    .map(id => availableSongs.find(song => song.id === id))
+    .filter((song): song is Song => song !== undefined) : []
+  const tabSong = tabSongId ? availableSongs.find(song => song.id === tabSongId) ?? null : null
 
   useEffect(() => {
+    setTabSongId(null)
     if (!selectedId) return
     const phase = PHASES.find(item => item.exercises.some(exercise => exercise.id === selectedId))
     if (phase) setExpandedPhase(phase.id)
@@ -50,6 +68,7 @@ export function ExercisesView({ data, selectedId, onSelect, onStatusChange, onNo
 
   const changeSection = (next: ExerciseSection) => {
     setSection(next)
+    setTabSongId(null)
     if (next === 'impro') onSelect(null)
   }
 
@@ -61,6 +80,19 @@ export function ExercisesView({ data, selectedId, onSelect, onStatusChange, onNo
       {exercise.why && <p className="detail-description"><GlossaryText text={exercise.why} /></p>}
       {exercise.steps && exercise.steps.length > 0 && (
         <ol className="steps-list">{exercise.steps.map((step, index) => <li key={index}><GlossaryText text={step} /></li>)}</ol>
+      )}
+      {linkedSongs.length > 0 && (
+        <section className="linked-content" aria-label={`Morceaux liés à ${exercise.title}`}>
+          <span className="eyebrow">Morceaux liés</span>
+          <div className="linked-content-list">
+            {linkedSongs.map(song => (
+              <button type="button" className="linked-content-button" key={song.id} aria-haspopup="dialog" onClick={() => setTabSongId(song.id)}>
+                <span aria-hidden="true">♪</span>
+                <span><strong>{song.title}</strong><small>Voir la tablature dans une fenêtre</small></span>
+              </button>
+            ))}
+          </div>
+        </section>
       )}
       <StatusPicker value={data.progress[exercise.id]?.status ?? 0} onChange={status => onStatusChange(exercise.id, status)} />
       <label className="field">
@@ -74,7 +106,7 @@ export function ExercisesView({ data, selectedId, onSelect, onStatusChange, onNo
   return (
     <div className="view">
       <div className="view-header">
-        <div><span className="eyebrow">Apprendre et improviser</span><h2>Exercices</h2><p>{section === 'program' ? '48 exercices pour construire un son juste, détendu et musical.' : 'Les tonalités, les principes et des exercices avec leur backing track intégré.'}</p></div>
+        <div><span className="eyebrow">Apprendre et improviser</span><h2>Exercices</h2><p>{section === 'program' ? `${EXERCISES.length} exercices pour construire un son juste, détendu et musical.` : 'Les tonalités, les principes et des exercices avec leur backing track intégré.'}</p></div>
       </div>
       <nav className="tool-tabs" aria-label="Sections des exercices">
         {sections.map(item => (
@@ -88,6 +120,11 @@ export function ExercisesView({ data, selectedId, onSelect, onStatusChange, onNo
 
       {section === 'program' && (
         <>
+          <details className="book-source-note">
+            <summary>Source des compléments inspirés du livre</summary>
+            <p>Les exercices marqués « Complément original » sont créés pour l’appli à partir des intitulés publics des chapitres. Ils ne reproduisent ni les exemples ni les tablatures du livre, dont les pages Archive.org sont à accès restreint.</p>
+            <div><a className="text-link" href={BOOK_REFERENCES.contentsUrl} target="_blank" rel="noreferrer">Consulter le sommaire public <span aria-hidden="true">↗</span></a><a className="text-link" href={BOOK_REFERENCES.audioUrl} target="_blank" rel="noreferrer">Ouvrir les ressources audio officielles <span aria-hidden="true">↗</span></a></div>
+          </details>
           <div className="filters">
             <label className="search-field"><span className="sr-only">Rechercher un exercice</span><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Rechercher…" /></label>
             <div className="filter-chips" role="group" aria-label="Filtrer par niveau">
@@ -128,6 +165,7 @@ export function ExercisesView({ data, selectedId, onSelect, onStatusChange, onNo
         </>
       )}
       {section === 'impro' && <ImprovisationSection data={data} onStatusChange={onStatusChange} onNoteChange={onNoteChange} />}
+      <SongTabModal song={tabSong} onClose={closeTabModal} onOpenSong={onOpenSong} />
     </div>
   )
 }
