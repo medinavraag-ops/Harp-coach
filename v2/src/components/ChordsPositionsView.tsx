@@ -1,3 +1,5 @@
+import { POSITION_KEYS } from '../data/positionContent'
+
 const chords = [
   {
     degree: 'I',
@@ -61,17 +63,6 @@ const positions = [
   }
 ]
 
-const keys = [
-  ['Do', 'Do', 'Sol', 'Ré mineur'],
-  ['Sol', 'Sol', 'Ré', 'La mineur'],
-  ['Ré', 'Ré', 'La', 'Mi mineur'],
-  ['La', 'La', 'Mi', 'Si mineur'],
-  ['Mi', 'Mi', 'Si', 'Fa♯ mineur'],
-  ['Fa', 'Fa', 'Do', 'Sol mineur'],
-  ['Si♭', 'Si♭', 'Fa', 'Do mineur'],
-  ['Mi♭', 'Mi♭', 'Si♭', 'Fa mineur']
-]
-
 export function ChordsPositionsView() {
   return (
     <div className="theory-view">
@@ -118,7 +109,7 @@ export function ChordsPositionsView() {
           <table className="key-table">
             <caption>Correspondances courantes entre la tonalité de l’harmonica et les positions</caption>
             <thead><tr><th scope="col">Harmonica</th><th scope="col">1re position</th><th scope="col">2e position</th><th scope="col">3e position</th></tr></thead>
-            <tbody>{keys.map(row => <tr key={row[0]}>{row.map((cell, index) => index === 0 ? <th scope="row" key={`${row[0]}-${index}`}>{cell}</th> : <td key={`${row[0]}-${index}`}>{cell}</td>)}</tr>)}</tbody>
+            <tbody>{POSITION_KEYS.map(row => <tr key={row.harmonica}><th scope="row">{row.harmonica}</th><td>{row.first}</td><td>{row.second}</td><td>{row.third}</td></tr>)}</tbody>
           </table>
         </div>
       </section>

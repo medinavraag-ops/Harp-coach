@@ -1,13 +1,18 @@
 import { describe, expect, it } from 'vitest'
-import { BLUES_BARS, BOOK_SONGS, EXERCISES, HARMONICA, LEXICON, PHASES, SONGS, STATUSES } from '../data'
-import { BOOK_EXERCISES, BOOK_PHASES } from '../data/bookContent'
-import { METHOD_EXERCISES, METHOD_PHASES, METHOD_SONGS } from '../data/methodContent'
+import { BLUES_BARS, BOOK_SONGS, EXERCISES, GELLING_EXERCISES, GELLING_PHASES, HARMONICA, LEXICON, PHASES, PROGRAM_EXERCISES, PROGRAM_PHASES, SONGS, STATUSES } from '../data'
+import { BOOK_EXERCISES } from '../data/bookContent'
+import { PROGRAM_EXERCISE_ASSIGNMENTS } from '../data/contentOrganization'
+import { METHOD_EXERCISES, METHOD_SONGS } from '../data/methodContent'
 import { MUSIC_LEXICON } from '../data/musicLexicon'
 import { TECHNIQUE_LEXICON } from '../data/techniqueLexicon'
 
 describe('contenus V1 et compléments V2', () => {
   it('conserve tout le programme initial et ajoute les compléments sans doublon', () => {
-    expect(PHASES).toHaveLength(13 + BOOK_PHASES.length + METHOD_PHASES.length)
+    expect(PROGRAM_PHASES).toHaveLength(13)
+    expect(GELLING_PHASES).toHaveLength(1)
+    expect(PHASES).toHaveLength(14)
+    expect(PROGRAM_EXERCISES).toHaveLength(62)
+    expect(GELLING_EXERCISES).toHaveLength(10)
     expect(EXERCISES).toHaveLength(48 + BOOK_EXERCISES.length + METHOD_EXERCISES.length)
     expect(BOOK_EXERCISES).toHaveLength(10)
     expect(METHOD_EXERCISES).toHaveLength(14)
@@ -20,6 +25,29 @@ describe('contenus V1 et compléments V2', () => {
     expect(LEXICON.flatMap(category => category.terms)).toHaveLength(27 + MUSIC_LEXICON.terms.length + TECHNIQUE_LEXICON.terms.length)
     expect(new Set(EXERCISES.map(item => item.id)).size).toBe(EXERCISES.length)
     expect(new Set(SONGS.map(item => item.id)).size).toBe(SONGS.length)
+  })
+
+  it('répartit les compléments par thème et isole les leçons de Peter Gelling', () => {
+    const complementary = [...BOOK_EXERCISES, ...METHOD_EXERCISES.filter(item => item.id.startsWith('dummy-'))]
+    expect(complementary).toHaveLength(14)
+    for (const item of complementary) {
+      const containing = PROGRAM_PHASES.filter(phase => phase.exercises.some(exercise => exercise.id === item.id))
+      expect(containing, item.id).toHaveLength(1)
+      expect(containing[0].id, item.id).toBe(PROGRAM_EXERCISE_ASSIGNMENTS[item.id])
+    }
+    expect(PROGRAM_PHASES.some(phase => phase.id.startsWith('book-') || phase.id === 'method-dummies')).toBe(false)
+    expect(PROGRAM_EXERCISE_ASSIGNMENTS).toMatchObject({
+      'dummy-high': 'p1',
+      'dummy-middle': 'p2',
+      'dummy-leaps': 'p3',
+      'book-eight': 'p4',
+      'book-first': 'p11',
+      'book-chromatic': 'p12'
+    })
+    for (const item of GELLING_EXERCISES) {
+      expect(PROGRAM_PHASES.some(phase => phase.exercises.some(exercise => exercise.id === item.id))).toBe(false)
+      expect(GELLING_PHASES[0].exercises.some(exercise => exercise.id === item.id)).toBe(true)
+    }
   })
 
   it('précise la blue note du 2 aspiré bendé dans la V2', () => {

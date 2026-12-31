@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { EXERCISES, PHASES, SONGS } from '../data'
+import { EXERCISES, GELLING_EXERCISES, GELLING_PHASES, PHASES, PROGRAM_EXERCISES, PROGRAM_PHASES, SONGS } from '../data'
 import { BOOK_REFERENCES } from '../data/bookContent'
 import { withCourseDefault } from '../data/courses'
 import { songIdsForExercise } from '../data/contentLinks'
@@ -10,6 +10,7 @@ import { ImprovisationSection } from './ImprovisationSection'
 import { SongTabModal } from './SongTabModal'
 import { StatusBadge, StatusPicker } from './StatusPicker'
 import { TabList } from './TabList'
+import { TrainingView } from './TrainingView'
 
 interface ExercisesViewProps {
   data: AppData
@@ -20,19 +21,21 @@ interface ExercisesViewProps {
   onOpenSong?: (id: string) => void
 }
 
-type ExerciseSection = 'program' | 'impro'
+type ExerciseSection = 'program' | 'training' | 'gelling' | 'impro'
 
 const levels = ['Tous', 'Débutant', 'Intermédiaire', 'Avancé']
 const sections: { id: ExerciseSection; label: string; icon: string }[] = [
   { id: 'program', label: 'Programme', icon: '↗' },
+  { id: 'training', label: 'Entraînement', icon: '✓' },
+  { id: 'gelling', label: 'Peter Gelling', icon: '10' },
   { id: 'impro', label: 'Improvisation', icon: '✦' }
 ]
 
 export function ExercisesView({ data, selectedId, onSelect, onStatusChange, onNoteChange, onOpenSong }: ExercisesViewProps) {
-  const [section, setSection] = useState<ExerciseSection>('program')
+  const [section, setSection] = useState<ExerciseSection>(() => selectedId?.startsWith('gelling-') ? 'gelling' : 'program')
   const [level, setLevel] = useState('Tous')
   const [query, setQuery] = useState('')
-  const [expandedPhase, setExpandedPhase] = useState<string | null>(PHASES[0]?.id ?? null)
+  const [expandedPhase, setExpandedPhase] = useState<string | null>(PROGRAM_PHASES[0]?.id ?? null)
   const [tabSongId, setTabSongId] = useState<string | null>(null)
   const closeTabModal = useCallback(() => setTabSongId(null), [])
   const selected = EXERCISES.find(item => item.id === selectedId) ?? null
@@ -47,29 +50,43 @@ export function ExercisesView({ data, selectedId, onSelect, onStatusChange, onNo
     .map(id => availableSongs.find(song => song.id === id))
     .filter((song): song is Song => song !== undefined) : []
   const tabSong = tabSongId ? availableSongs.find(song => song.id === tabSongId) ?? null : null
+  const sectionDescription = section === 'program'
+    ? `${PROGRAM_EXERCISES.length} exercices répartis par thème, avec les compléments et les repères de Harmonica For Dummies.`
+    : section === 'gelling'
+      ? `${GELLING_EXERCISES.length} leçons progressives de Peter Gelling, isolées dans leur propre onglet.`
+      : section === 'training'
+        ? 'Des défis avec correction immédiate pour retrouver les positions, les 12 mesures, les notes et les bends.'
+        : 'Les tonalités, les principes et des exercices avec leur backing track intégré.'
 
   useEffect(() => {
     setTabSongId(null)
     if (!selectedId) return
     const phase = PHASES.find(item => item.exercises.some(exercise => exercise.id === selectedId))
-    if (phase) setExpandedPhase(phase.id)
+    if (phase) {
+      setExpandedPhase(phase.id)
+      setSection(phase.id === 'method-blues' ? 'gelling' : 'program')
+    }
     document.getElementById('exercise-detail')?.scrollIntoView({ block: 'start' })
   }, [selectedId])
 
-  const visiblePhases = useMemo(() => PHASES.map(phase => ({
-    ...phase,
-    exercises: phase.exercises.filter(exercise => {
-      const matchesLevel = level === 'Tous' || phase.niveau === level
-      const search = query.trim().toLocaleLowerCase('fr')
-      const matchesQuery = !search || `${exercise.title} ${exercise.tag ?? ''}`.toLocaleLowerCase('fr').includes(search)
-      return matchesLevel && matchesQuery
-    })
-  })).filter(phase => phase.exercises.length > 0), [level, query])
+  const visiblePhases = useMemo(() => {
+    const sourcePhases = section === 'gelling' ? GELLING_PHASES : PROGRAM_PHASES
+    return sourcePhases.map(phase => ({
+      ...phase,
+      exercises: phase.exercises.filter(exercise => {
+        const matchesLevel = level === 'Tous' || phase.niveau === level
+        const search = query.trim().toLocaleLowerCase('fr')
+        const matchesQuery = !search || `${exercise.title} ${exercise.tag ?? ''}`.toLocaleLowerCase('fr').includes(search)
+        return matchesLevel && matchesQuery
+      })
+    })).filter(phase => phase.exercises.length > 0)
+  }, [level, query, section])
 
   const changeSection = (next: ExerciseSection) => {
     setSection(next)
     setTabSongId(null)
-    if (next === 'impro') onSelect(null)
+    setExpandedPhase(next === 'gelling' ? GELLING_PHASES[0]?.id ?? null : PROGRAM_PHASES[0]?.id ?? null)
+    onSelect(null)
   }
 
   const renderDetail = (exercise: Exercise, phase: Phase) => (
@@ -106,7 +123,7 @@ export function ExercisesView({ data, selectedId, onSelect, onStatusChange, onNo
   return (
     <div className="view">
       <div className="view-header">
-        <div><span className="eyebrow">Apprendre et improviser</span><h2>Exercices</h2><p>{section === 'program' ? `${EXERCISES.length} exercices pour construire un son juste, détendu et musical.` : 'Les tonalités, les principes et des exercices avec leur backing track intégré.'}</p></div>
+        <div><span className="eyebrow">Apprendre et improviser</span><h2>Exercices</h2><p>{sectionDescription}</p></div>
       </div>
       <nav className="tool-tabs" aria-label="Sections des exercices">
         {sections.map(item => (
@@ -116,9 +133,9 @@ export function ExercisesView({ data, selectedId, onSelect, onStatusChange, onNo
         ))}
       </nav>
 
-      <p className="glossary-help">Dans les consignes, clique sur un mot <strong>souligné</strong> pour afficher sa définition sans quitter la page.</p>
+      {(section === 'program' || section === 'gelling') && <p className="glossary-help">Dans les consignes, clique sur un mot <strong>souligné</strong> pour afficher sa définition sans quitter la page.</p>}
 
-      {section === 'program' && (
+      {(section === 'program' || section === 'gelling') && (
         <>
           <details className="book-source-note">
             <summary>Sources des compléments et adaptations</summary>
@@ -164,6 +181,7 @@ export function ExercisesView({ data, selectedId, onSelect, onStatusChange, onNo
           {visiblePhases.length === 0 && <p className="empty-state">Aucun exercice ne correspond à cette recherche.</p>}
         </>
       )}
+      {section === 'training' && <TrainingView />}
       {section === 'impro' && <ImprovisationSection data={data} onStatusChange={onStatusChange} onNoteChange={onNoteChange} />}
       <SongTabModal song={tabSong} onClose={closeTabModal} onOpenSong={onOpenSong} />
     </div>
