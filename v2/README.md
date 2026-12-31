@@ -12,8 +12,8 @@ Version V2 de HarpCoach, déployée sous `/Harp-coach/v2/`. La version actuelle 
 - Export et import JSON compatibles avec les champs V1, avec en plus les liens personnels `jamLinks`.
 - Outil Rythme dans Outils : prototype indicatif de test de pulsation avec compte d’entrée, clics de référence, détection locale des attaques au micro, retour avance/dans le temps/retard et bilan de régularité, avec retour casque réglable et enregistrement facultatif micro + clics à réécouter ou télécharger. La latence et la détection doivent être validées sur appareil physique.
 - Dans Outils, onglet Jam avec backing tracks, lecteur YouTube intégré, ouverture automatique après l’ajout d’une vidéo directe et liens personnels sauvegardés.
-- Dans Exercices, onglet Entraînement avec cinq défis à correction automatique : 24 questions sur les tonalités et positions, reconstruction d’une grille de 12 mesures standard ou Quick IV, recherche d’une note parmi les 12 hauteurs avec trou/souffle/bend et solutions multiples, clavier harmonica transposable, puis défi micro avec validation après trois mesures stables. Les octaves sont acceptées, les bends impossibles sont expliqués et les scores de session ne sont pas persistés.
-- Le clavier harmonica affiche 10 colonnes et 8 lignes : `↑−3`, `↑−2`, `↑−1`, `↑ naturel`, `↓ naturel`, `↓−1`, `↓−2`, `↓−3`. Il contient 80 cases cliquables, propose Do par défaut avec 12 tonalités et cinq phrases transposables. Les cases impossibles en Richter restent cliquables pour afficher une explication.
+- Dans Exercices, onglet Entraînement avec cinq défis à correction automatique : 48 questions sur les tonalités, notes maisons et doigtés des positions, 24 questions sur les accords I–IV–V, reconstruction d’une grille de 12 mesures standard ou Quick IV, recherche d’une note parmi les 12 hauteurs, clavier harmonica transposable, puis défi micro avec validation après trois mesures stables. Les octaves sont acceptées, les bends impossibles sont expliqués et les scores de session ne sont pas persistés.
+- Le clavier harmonica affiche 10 colonnes et 8 lignes : `↑−3`, `↑−2`, `↑−1`, `↑ naturel`, `↓ naturel`, `↓−1`, `↓−2`, `↓−3`. Dans l’exercice, les 80 cases sont vides et se remplissent après chaque clic. La version remplie remplace l’ancien tableau dans Outils → Notes & bends. Do est proposé par défaut avec 12 tonalités et cinq phrases transposables ; la grille fluide tient dans la largeur de l’écran sans défilement horizontal.
 - Dans Exercices, onglet Improvisation avec tonalités, principes, six exercices suivables et quatre gammes de référence : pentatonique majeure de Sol, pentatonique mineure de Sol, blues de Sol et blues de Ré.
 - Exercices et outil Rythme compatibles avec les mètres 6/8 et 12/8.
 - Lecteur de backing track directement dans chaque exercice d’improvisation, avec lien YouTube externe de secours.
@@ -27,7 +27,7 @@ Version V2 de HarpCoach, déployée sous `/Harp-coach/v2/`. La version actuelle 
 - Définition V2 de la blue note corrigée : 2 aspiré bendé de deux demi-tons du Sol vers Fa, sans modifier la V1.
 - Définitions intégrées dans les exercices : les termes reconnus dans les titres, consignes et tablatures sont soulignés et affichent leur définition sur place, sans changer de page.
 - Accords du blues, positions et table des tonalités. Le Ré mineur naturel des trous 4 à 6 est explicitement présenté comme substitut du V, et non comme un Ré majeur.
-- Carte des notes naturelles et des 12 bends standard, aspirés et soufflés.
+- Clavier de référence 10×8 dans Notes & bends, avec les notes naturelles et les 12 bends standard, transposable dans 12 tonalités.
 - Accordeur et entraîneur de bends avec micro, fréquence détectée, note cible et écart en cents.
 - Manifeste et service worker pour l’installation et le fonctionnement hors ligne après la première visite.
 - Maintien de l’écran allumé dans la V2 avec l’API Screen Wake Lock, réactivation au retour sur l’onglet, indicateur de disponibilité et réglage persistant dans Réglages.
@@ -57,7 +57,7 @@ npm run build
 
 Le script `predev`, `pretest` et `prebuild` génère `src/data/legacy.json` depuis `../public/index.html`. Ce fichier généré ne doit pas être commité.
 
-`npm test` inclut un audit qui rend chaque exercice et chaque chanson, valide les identifiants, les notes, les bends, les sources, les liens, les corrections musicales et les définitions du lexique. Des tests dédiés vérifient aussi la répartition des compléments, les 24 questions de positions, les grilles standard et Quick IV, les solutions de notes et bends, la correction en fréquence du défi micro, ainsi que les 80 cases du clavier et l’existence d’une solution pour chaque phrase dans les 12 tonalités.
+`npm test` inclut un audit qui rend chaque exercice et chaque chanson, valide les identifiants, les notes, les bends, les sources, les liens, les corrections musicales et les définitions du lexique. Des tests dédiés vérifient aussi la répartition des compléments, les 48 questions de positions, les 24 questions et altérations des accords, les grilles standard et Quick IV, les solutions de notes et bends, la correction en fréquence du défi micro, les 80 cases vides de l’exercice, le clavier de référence rempli et l’existence d’une solution pour chaque phrase dans les 12 tonalités.
 
 ## Déploiement GitHub Pages
 

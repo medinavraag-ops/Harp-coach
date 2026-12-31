@@ -12,6 +12,9 @@ describe('affichage des entraînements interactifs', () => {
   it('présente les cinq défis et la première question de positions', () => {
     const html = clean(renderToString(<TrainingView />))
     expect(html).toContain('Positions')
+    expect(html).toContain('Accords &amp; positions')
+    expect(html).toContain('Accords I–IV–V')
+    expect(html).toContain('Question 1 sur 48')
     expect(html).toContain('Grille de 12 mesures')
     expect(html).toContain('Notes &amp; bends')
     expect(html).toContain('Clavier 10 × 8')

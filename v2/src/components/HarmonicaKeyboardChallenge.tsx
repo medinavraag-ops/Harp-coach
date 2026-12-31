@@ -1,20 +1,14 @@
 import { useState } from 'react'
-import { DEFAULT_HARMONICA_KEY, HARMONICA_KEYS, KEYBOARD_EXERCISES, KEYBOARD_ROWS, type KeyboardRow } from '../data/keyboardContent'
-import { getHarmonicaKey, getKeyboardCell, judgeKeyboardCell, keyboardTargetNotes, type KeyboardJudgment } from '../lib/keyboard'
-
-const HOLES = Array.from({ length: 10 }, (_, index) => index + 1)
-
-type CellFeedback = {
-  id: string
-  kind: KeyboardJudgment['kind']
-}
+import { DEFAULT_HARMONICA_KEY, HARMONICA_KEYS, KEYBOARD_EXERCISES, type KeyboardRow } from '../data/keyboardContent'
+import { getHarmonicaKey, getKeyboardCell, judgeKeyboardCell, keyboardTargetNotes } from '../lib/keyboard'
+import { HarmonicaKeyboardTable, type KeyboardCellFeedback } from './HarmonicaKeyboard'
 
 export function HarmonicaKeyboardChallenge() {
   const [keyName, setKeyName] = useState(DEFAULT_HARMONICA_KEY)
   const [exerciseId, setExerciseId] = useState(KEYBOARD_EXERCISES[0].id)
   const [step, setStep] = useState(0)
   const [accepted, setAccepted] = useState<string[]>([])
-  const [lastCell, setLastCell] = useState<CellFeedback | null>(null)
+  const [lastCell, setLastCell] = useState<KeyboardCellFeedback | null>(null)
   const [message, setMessage] = useState('')
   const [attempts, setAttempts] = useState(0)
   const [errors, setErrors] = useState(0)
@@ -64,7 +58,7 @@ export function HarmonicaKeyboardChallenge() {
   return (
     <section className="tool-card training-card keyboard-challenge" aria-labelledby="keyboard-challenge-title">
       <div className="section-heading"><div><span className="eyebrow">10 trous · 8 lignes · correction immédiate</span><h3 id="keyboard-challenge-title">Place les notes sur l’harmonica</h3></div><span className="training-score">Essais · {attempts} · Erreurs · {errors}</span></div>
-      <p>Suis la phrase proposée en cliquant les cases. L’appli accepte n’importe quelle octave et te dit immédiatement si la note est juste.</p>
+      <p>Suis la phrase proposée en cliquant les cases vides. Après chaque clic, l’appli révèle la note et te dit immédiatement si elle est juste. Toutes les octaves sont acceptées.</p>
       <div className="keyboard-controls">
         <label className="field"><span>Tonalité de l’harmonica</span><select value={keyName} onChange={event => reset(event.target.value, exerciseId)}>{HARMONICA_KEYS.map(item => <option key={item.name} value={item.name}>{item.name}</option>)}</select></label>
         <label className="field"><span>Phrase à travailler</span><select value={exerciseId} onChange={event => reset(keyName, event.target.value)}>{KEYBOARD_EXERCISES.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}</select></label>
@@ -75,29 +69,8 @@ export function HarmonicaKeyboardChallenge() {
         <p>{exercise.description}</p>
         <strong>{complete ? 'Phrase terminée : toutes les notes sont justes !' : `Note ${step + 1} sur ${targets.length} : joue ${targets[step]}`}</strong>
       </div>
-      <p className="keyboard-legend"><strong>Lecture :</strong> les 3 lignes du haut sont les bends soufflés, les 2 du milieu les notes naturelles, les 3 du bas les bends aspirés. Les cases « — » sont impossibles en Richter standard, mais restent cliquables pour afficher l’explication.</p>
-      <div className="keyboard-scroll">
-        <table className="keyboard-table">
-          <caption>Harmonica en {key.name} · 10 colonnes · 8 lignes</caption>
-          <thead><tr><th scope="col">Ligne</th>{HOLES.map(hole => <th scope="col" key={hole}>{hole}</th>)}</tr></thead>
-          <tbody>{KEYBOARD_ROWS.map(row => (
-            <tr key={row.id} className={`keyboard-row group-${row.group}`}><th scope="row">{row.label}</th>{HOLES.map(hole => {
-              const cell = getKeyboardCell(key, row, hole)
-              const isAccepted = accepted.includes(cell.id)
-              const isLast = lastCell?.id === cell.id
-              const state = isLast ? lastCell?.kind ?? '' : isAccepted ? 'correct' : ''
-              return (
-                <td key={cell.id}>
-                  <button type="button" className={`keyboard-cell group-${row.group} ${cell.valid ? '' : 'invalid'} ${isAccepted ? 'accepted' : ''} ${isLast ? `last-${lastCell?.kind ?? ''}` : ''}`} aria-label={`Trou ${hole}, ${row.label} : ${cell.note ?? 'bend impossible'}`} aria-pressed={isAccepted} disabled={complete} onClick={() => choose(row, hole)}>
-                    <strong>{cell.note ?? '—'}</strong>
-                    <small>{isLast && state !== 'correct' ? 'Erreur' : isAccepted ? '✓' : cell.valid ? '' : 'Impossible'}</small>
-                  </button>
-                </td>
-              )
-            })}</tr>
-          ))}</tbody>
-        </table>
-      </div>
+      <p className="keyboard-legend"><strong>À toi de remplir la grille :</strong> les cases sont vides au départ. Les 3 lignes du haut sont les bends soufflés, les 2 du milieu les notes naturelles et les 3 du bas les bends aspirés. Clique une case pour révéler sa note et recevoir la correction.</p>
+      <HarmonicaKeyboardTable harmonicaKey={key} showNotes={false} accepted={accepted} lastCell={lastCell} disabled={complete} onCellClick={choose} />
       <div className={`training-feedback ${lastCell?.kind === 'correct' ? 'correct' : lastCell ? 'wrong' : ''}`} role="status"><strong>{message || `À toi de jouer : trouve ${targets[0]} pour commencer.`}</strong></div>
       <div className="training-actions">
         <button type="button" className="button secondary" onClick={() => reset()}>Recommencer</button>
