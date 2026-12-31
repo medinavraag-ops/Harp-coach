@@ -121,8 +121,8 @@ export function ExercisesView({ data, selectedId, onSelect, onStatusChange, onNo
       {section === 'program' && (
         <>
           <details className="book-source-note">
-            <summary>Source des compléments inspirés du livre</summary>
-            <p>Les exercices marqués « Complément original » sont créés pour l’appli à partir des intitulés publics des chapitres. Ils ne reproduisent ni les exemples ni les tablatures du livre, dont les pages Archive.org sont à accès restreint.</p>
+            <summary>Sources des compléments et adaptations</summary>
+            <p>Les exercices et arrangements sont des créations originales. Les repères viennent des sommaires publics et des PDF fournis : <em>Harmonica For Dummies</em> (2e édition) et <em>Teach Yourself Blues Harmonica — 10 Easy Lessons</em>. Les tablatures simplifiées ne reproduisent pas les exemples complets des livres.</p>
             <div><a className="text-link" href={BOOK_REFERENCES.contentsUrl} target="_blank" rel="noreferrer">Consulter le sommaire public <span aria-hidden="true">↗</span></a><a className="text-link" href={BOOK_REFERENCES.audioUrl} target="_blank" rel="noreferrer">Ouvrir les ressources audio officielles <span aria-hidden="true">↗</span></a></div>
           </details>
           <div className="filters">

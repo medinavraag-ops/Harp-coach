@@ -21,6 +21,13 @@ describe('analyse rythmique', () => {
     expect(schedule.endTime).toBe(16)
   })
 
+  it('construit douze subdivisions pour le 12/8', () => {
+    const schedule = createBeatSchedule(0, 120, 12, 1, 0)
+    expect(schedule.performanceTimes).toHaveLength(12)
+    expect(schedule.performanceTimes[11]).toBe(5.5)
+    expect(schedule.endTime).toBe(6)
+  })
+
   it('classe les écarts avec la tolérance choisie', () => {
     expect(classifyTiming(-50)).toBe('on-time')
     expect(classifyTiming(50)).toBe('on-time')

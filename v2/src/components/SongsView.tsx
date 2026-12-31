@@ -142,6 +142,7 @@ export function SongsView({ data, selectedId, onSelect, onStatusChange, onAddSon
           <div className="song-meta">
             {selected.niveau && <span className="tag">{selected.niveau}</span>}
             {selected.position && <span className="tag">{selected.position} position</span>}
+            {typeof selected.meter === 'string' && <span className="tag">{selected.meter}</span>}
             {selected.suggestedBpm && <span className="tag">{selected.suggestedBpm} BPM</span>}
           </div>
           {selected.desc && <p className="detail-description">{selected.desc}</p>}

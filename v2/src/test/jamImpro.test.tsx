@@ -4,6 +4,7 @@ import { ImprovisationSection } from '../components/ImprovisationSection'
 import { JamCard, JamSection } from '../components/JamSection'
 import { JAM_TRACKS } from '../data/jam'
 import { IMPROVISATION_EXERCISES } from '../data/improvisation'
+import { BLUES_SCALES } from '../data/scaleContent'
 import { normalizeBackup } from '../lib/backup'
 import { safeYoutubeUrl, youtubeEmbedUrl, youtubeSearchUrl } from '../lib/youtube'
 
@@ -69,6 +70,12 @@ describe('sections Jam et Improvisation', () => {
     expect(html).toContain('Sol blues')
     expect(html).toContain('Ré mineur')
     expect(html).toContain('Mixolydien')
+    expect(BLUES_SCALES).toHaveLength(4)
+    expect(html).toContain('Sol pentatonique majeure')
+    expect(html).toContain('Sol pentatonique mineure')
+    expect(html).toContain('Gamme de Sol blues')
+    expect(html).toContain('Gamme de Ré blues')
+    expect(html).toContain('1–♭3–4–♭5–5–♭7–8')
     expect(html).toContain('Choisis une maison')
     expect(html.match(/class="impro-exercise"/g)).toHaveLength(6)
     expect(html.match(/class="button secondary exercise-jam-toggle"/g)).toHaveLength(6)

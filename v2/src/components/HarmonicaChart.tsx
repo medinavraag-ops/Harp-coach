@@ -34,7 +34,7 @@ export function HarmonicaChart() {
           </tbody>
         </table>
       </div>
-      <p className="info-note"><strong>Repères :</strong> bends aspirés aux trous 1 à 4 et 6 ; bends soufflés aux trous 8 à 10. Les trous 5 et 7 n’ont pas de bend standard d’un demi-ton en accordage Richter.</p>
+      <p className="info-note"><strong>Repères :</strong> bends aspirés aux trous 1 à 4 et 6 ; bends soufflés aux trous 8 à 10. Les trous 5 et 7 ne permettent pas de bend standard en accordage Richter : ne cherche pas de bend sur le 5 aspiré.</p>
     </div>
   )
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { JAM_TRACKS } from '../data/jam'
+import { BLUES_SCALES } from '../data/scaleContent'
 import { IMPROVISATION_EXERCISES, IMPROVISATION_HARMONICA_KEYS, IMPROVISATION_KEYS, IMPROVISATION_PRINCIPLES } from '../data/improvisation'
 import { getProgressStats } from '../lib/progress'
 import type { AppData } from '../types'
@@ -36,6 +37,20 @@ export function ImprovisationSection({ data, onStatusChange, onNoteChange }: Imp
                 <div><dt>Gamme</dt><dd>{item.notes}</dd></div>
                 <div><dt>Note maison</dt><dd>{item.home}</dd></div>
                 <div><dt>À utiliser pour</dt><dd>{item.use}</dd></div>
+              </dl>
+            </article>
+          ))}
+        </div>
+        <div className="section-heading scale-subheading"><div><span className="eyebrow">Repères des méthodes analysées</span><h3>Gammes pentatoniques et blues</h3></div></div>
+        <div className="impro-key-grid">
+          {BLUES_SCALES.map(scale => (
+            <article className="impro-key-card" key={scale.id}>
+              <span className="eyebrow">{scale.position}</span>
+              <h3>{scale.name}</h3>
+              <strong>{scale.degrees}</strong>
+              <dl>
+                <div><dt>Notes</dt><dd>{scale.notes}</dd></div>
+                <div><dt>À utiliser pour</dt><dd>{scale.use}</dd></div>
               </dl>
             </article>
           ))}

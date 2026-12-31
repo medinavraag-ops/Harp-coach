@@ -1,6 +1,7 @@
 import legacy from './data/legacy.json'
 import { BOOK_PHASES, createBookSongs } from './data/bookContent'
-import { correctPhases } from './data/contentCorrections'
+import { correctPhases, correctSongs } from './data/contentCorrections'
+import { METHOD_PHASES, METHOD_SONGS } from './data/methodContent'
 import { MUSIC_LEXICON } from './data/musicLexicon'
 import { TECHNIQUE_LEXICON } from './data/techniqueLexicon'
 import type { BluesBar, HarmonicaData, LexiconCategory, Phase, Song, Status } from './types'
@@ -13,9 +14,10 @@ export const LEXICON = [...legacy.lexicon as LexiconCategory[], MUSIC_LEXICON, T
 }))
 export const GLOSSARY_TERMS = LEXICON.flatMap(category => category.terms)
 const LEGACY_PHASES = correctPhases(legacy.phases as Phase[])
-export const PHASES = [...LEGACY_PHASES, ...BOOK_PHASES]
+const LEGACY_SONGS = correctSongs(legacy.songs as Song[])
+export const PHASES = [...LEGACY_PHASES, ...BOOK_PHASES, ...METHOD_PHASES]
 export const BOOK_SONGS = createBookSongs(PHASES)
-export const SONGS = [...legacy.songs as Song[], ...BOOK_SONGS]
+export const SONGS = [...LEGACY_SONGS, ...BOOK_SONGS, ...METHOD_SONGS]
 export const STATUSES = legacy.statuses as Status[]
 export const BLUES_BARS = legacy.blues as BluesBar[]
 export const HARMONICA = legacy.harmonica as HarmonicaData
