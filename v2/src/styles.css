@@ -5288,3 +5288,256 @@ p {
     display: none !important;
   }
 }
+
+.keyboard-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.keyboard-target {
+  padding: 16px;
+  margin: 16px 0;
+  background: #f3f5ee;
+  border: 1px solid #d4ddcf;
+  border-radius: 12px;
+}
+
+.keyboard-target > span {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.keyboard-target-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 11px 0;
+}
+
+.keyboard-target-notes > span {
+  min-width: 46px;
+  padding: 7px 9px;
+  color: var(--forest);
+  background: var(--paper);
+  border: 2px solid #ccd5ca;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.keyboard-target-notes > span.done {
+  color: #185b3a;
+  background: #dff1e4;
+  border-color: #3c8460;
+}
+
+.keyboard-target-notes > span.current {
+  color: #7a3c16;
+  background: #fff0df;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 2px rgba(214, 107, 63, 0.14);
+}
+
+.keyboard-target > p {
+  margin: 8px 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.keyboard-target > strong {
+  color: var(--forest);
+  font-size: 14px;
+}
+
+.keyboard-legend {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.keyboard-scroll {
+  max-width: 100%;
+  padding: 4px 4px 10px;
+  overflow-x: auto;
+}
+
+.keyboard-table {
+  width: 100%;
+  min-width: 760px;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 4px;
+}
+
+.keyboard-table caption {
+  padding: 0 0 8px;
+  color: var(--forest);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: left;
+}
+
+.keyboard-table th,
+.keyboard-table td {
+  padding: 0;
+}
+
+.keyboard-table thead th {
+  height: 34px;
+  color: white;
+  background: var(--forest);
+  border-radius: 6px;
+  font-size: 11px;
+  text-align: center;
+}
+
+.keyboard-table thead th:first-child,
+.keyboard-table tbody th {
+  width: 76px;
+}
+
+.keyboard-table tbody th {
+  padding: 5px;
+  border-radius: 6px;
+  font-size: 9px;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.keyboard-row.group-blow > th {
+  color: #8b4426;
+  background: #fbe7dc;
+}
+
+.keyboard-row.group-natural > th {
+  color: #245c42;
+  background: #e1f1e6;
+}
+
+.keyboard-row.group-draw > th {
+  color: #405d8a;
+  background: #e7edf8;
+}
+
+.keyboard-cell {
+  display: flex;
+  width: 100%;
+  min-height: 54px;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 2px;
+  color: var(--forest);
+  border: 2px solid;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.keyboard-cell > strong {
+  font-size: 11px;
+  line-height: 1.1;
+}
+
+.keyboard-cell > small {
+  min-height: 9px;
+  font-size: 7px;
+  line-height: 1.1;
+}
+
+.keyboard-cell.group-blow {
+  background: #fff8f3;
+  border-color: #e7c4ae;
+}
+
+.keyboard-cell.group-natural {
+  background: #f4faf5;
+  border-color: #b7d4c0;
+}
+
+.keyboard-cell.group-draw {
+  background: #f5f7fc;
+  border-color: #bdc9df;
+}
+
+.keyboard-cell.invalid {
+  color: #8f827b;
+  background: #eeeae6;
+  border-color: #c9bdb5;
+  border-style: dashed;
+}
+
+.keyboard-cell.accepted,
+.keyboard-cell.last-correct {
+  color: #185b3a;
+  background: #dff1e4;
+  border-color: #3c8460;
+}
+
+.keyboard-cell.last-wrong-note,
+.keyboard-cell.last-invalid-bend {
+  color: #8b352d;
+  background: #fbe4df;
+  border-color: #c86b5d;
+}
+
+.keyboard-cell:hover:not(:disabled) {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 2px rgba(214, 107, 63, 0.13);
+}
+
+.keyboard-cell:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid var(--orange);
+  outline-offset: 1px;
+}
+
+.keyboard-cell:disabled {
+  cursor: default;
+  opacity: 0.78;
+}
+
+@media (max-width: 760px) {
+  .keyboard-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .keyboard-table {
+    min-width: 700px;
+  }
+
+  .keyboard-cell {
+    min-height: 50px;
+  }
+}
+
+@media (max-width: 480px) {
+  .keyboard-target-notes > span {
+    min-width: 40px;
+    padding: 6px 7px;
+    font-size: 12px;
+  }
+}
+
+@media print {
+  .keyboard-controls,
+  .keyboard-challenge .training-actions,
+  .keyboard-challenge .training-hint {
+    display: none !important;
+  }
+
+  .keyboard-scroll {
+    overflow: visible;
+  }
+
+  .keyboard-table {
+    min-width: 0;
+  }
+}

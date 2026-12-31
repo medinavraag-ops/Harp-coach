@@ -18,13 +18,15 @@ import {
   type NoteJudgment
 } from '../lib/training'
 import { usePitchMonitor } from '../lib/usePitchMonitor'
+import { HarmonicaKeyboardChallenge } from './HarmonicaKeyboardChallenge'
 
-type TrainingSection = 'positions' | 'blues' | 'notes' | 'micro'
+type TrainingSection = 'positions' | 'blues' | 'notes' | 'keyboard' | 'micro'
 
 const sections: { id: TrainingSection; label: string; icon: string }[] = [
   { id: 'positions', label: 'Positions', icon: '↻' },
   { id: 'blues', label: 'Grille de 12 mesures', icon: '12' },
   { id: 'notes', label: 'Notes & bends', icon: '♭' },
+  { id: 'keyboard', label: 'Clavier 10 × 8', icon: '▦' },
   { id: 'micro', label: 'Défi micro', icon: '🎤' }
 ]
 
@@ -317,6 +319,7 @@ export function TrainingView() {
       {section === 'positions' && <PositionQuiz />}
       {section === 'blues' && <BluesGridChallenge />}
       {section === 'notes' && <NoteFinderChallenge />}
+      {section === 'keyboard' && <HarmonicaKeyboardChallenge />}
       {section === 'micro' && <MicroNoteChallenge />}
     </div>
   )

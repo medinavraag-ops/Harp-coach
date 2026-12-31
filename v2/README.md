@@ -12,7 +12,8 @@ Version V2 de HarpCoach, déployée sous `/Harp-coach/v2/`. La version actuelle 
 - Export et import JSON compatibles avec les champs V1, avec en plus les liens personnels `jamLinks`.
 - Outil Rythme dans Outils : prototype indicatif de test de pulsation avec compte d’entrée, clics de référence, détection locale des attaques au micro, retour avance/dans le temps/retard et bilan de régularité, avec retour casque réglable et enregistrement facultatif micro + clics à réécouter ou télécharger. La latence et la détection doivent être validées sur appareil physique.
 - Dans Outils, onglet Jam avec backing tracks, lecteur YouTube intégré, ouverture automatique après l’ajout d’une vidéo directe et liens personnels sauvegardés.
-- Dans Exercices, onglet Entraînement avec quatre défis à correction automatique : 24 questions sur les tonalités et positions, reconstruction d’une grille de 12 mesures standard ou Quick IV, recherche d’une note parmi les 12 hauteurs avec trou/souffle/bend et solutions multiples, puis défi micro avec validation après trois mesures stables. Les octaves sont acceptées, les bends impossibles sont expliqués et les scores de session ne sont pas persistés.
+- Dans Exercices, onglet Entraînement avec cinq défis à correction automatique : 24 questions sur les tonalités et positions, reconstruction d’une grille de 12 mesures standard ou Quick IV, recherche d’une note parmi les 12 hauteurs avec trou/souffle/bend et solutions multiples, clavier harmonica transposable, puis défi micro avec validation après trois mesures stables. Les octaves sont acceptées, les bends impossibles sont expliqués et les scores de session ne sont pas persistés.
+- Le clavier harmonica affiche 10 colonnes et 8 lignes : `↑−3`, `↑−2`, `↑−1`, `↑ naturel`, `↓ naturel`, `↓−1`, `↓−2`, `↓−3`. Il contient 80 cases cliquables, propose Do par défaut avec 12 tonalités et cinq phrases transposables. Les cases impossibles en Richter restent cliquables pour afficher une explication.
 - Dans Exercices, onglet Improvisation avec tonalités, principes, six exercices suivables et quatre gammes de référence : pentatonique majeure de Sol, pentatonique mineure de Sol, blues de Sol et blues de Ré.
 - Exercices et outil Rythme compatibles avec les mètres 6/8 et 12/8.
 - Lecteur de backing track directement dans chaque exercice d’improvisation, avec lien YouTube externe de secours.
@@ -56,7 +57,7 @@ npm run build
 
 Le script `predev`, `pretest` et `prebuild` génère `src/data/legacy.json` depuis `../public/index.html`. Ce fichier généré ne doit pas être commité.
 
-`npm test` inclut un audit qui rend chaque exercice et chaque chanson, valide les identifiants, les notes, les bends, les sources, les liens, les corrections musicales et les définitions du lexique. Des tests dédiés vérifient aussi la répartition des compléments, les 24 questions de positions, les grilles standard et Quick IV, les solutions de notes et bends, ainsi que la correction en fréquence du défi micro.
+`npm test` inclut un audit qui rend chaque exercice et chaque chanson, valide les identifiants, les notes, les bends, les sources, les liens, les corrections musicales et les définitions du lexique. Des tests dédiés vérifient aussi la répartition des compléments, les 24 questions de positions, les grilles standard et Quick IV, les solutions de notes et bends, la correction en fréquence du défi micro, ainsi que les 80 cases du clavier et l’existence d’une solution pour chaque phrase dans les 12 tonalités.
 
 ## Déploiement GitHub Pages
 
