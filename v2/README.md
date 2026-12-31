@@ -4,7 +4,7 @@ Version V2 de HarpCoach, déployée sous `/Harp-coach/v2/`. La version actuelle 
 
 ## Fonctions
 
-- Les 13 phases, 48 exercices et 13 chansons de la V1 sont conservés avec des surcharges V2. Les compléments et les deux méthodes ajoutées portent le total à 20 phases, 72 exercices et 18 chansons.
+- Les 13 thèmes et 48 exercices de la V1 sont conservés avec des surcharges V2. Les compléments et les quatre exercices de *Harmonica For Dummies* sont répartis dans ces thèmes ; les dix leçons de Peter Gelling ont leur onglet séparé. L’ensemble compte 14 phases affichées, 72 exercices et 18 chansons.
 - Audit de contenu V2 : blue note harmonisée dans le lexique, les exercices et l’improvisation ; split octave corrigé sur les trous 1 et 4 ; voicings de Ré mineur corrigés sur les trous 4 à 6 ; *House of the Rising Sun* passé en 6/8 dans son arrangement en 1re position ; coquilles pédagogiques corrigées sans modifier la V1.
 - Liens bidirectionnels entre exercices et chansons. Depuis un exercice, une fenêtre accessible affiche la tablature du morceau lié avec fermeture par Échap, piège de focus et retour du focus à la fermeture. La fiche chanson renvoie vers les exercices associés.
 - Progression et notes personnelles stockées dans IndexedDB, avec repli local.
@@ -12,6 +12,7 @@ Version V2 de HarpCoach, déployée sous `/Harp-coach/v2/`. La version actuelle 
 - Export et import JSON compatibles avec les champs V1, avec en plus les liens personnels `jamLinks`.
 - Outil Rythme dans Outils : prototype indicatif de test de pulsation avec compte d’entrée, clics de référence, détection locale des attaques au micro, retour avance/dans le temps/retard et bilan de régularité, avec retour casque réglable et enregistrement facultatif micro + clics à réécouter ou télécharger. La latence et la détection doivent être validées sur appareil physique.
 - Dans Outils, onglet Jam avec backing tracks, lecteur YouTube intégré, ouverture automatique après l’ajout d’une vidéo directe et liens personnels sauvegardés.
+- Dans Exercices, onglet Entraînement avec quatre défis à correction automatique : 24 questions sur les tonalités et positions, reconstruction d’une grille de 12 mesures standard ou Quick IV, recherche d’une note parmi les 12 hauteurs avec trou/souffle/bend et solutions multiples, puis défi micro avec validation après trois mesures stables. Les octaves sont acceptées, les bends impossibles sont expliqués et les scores de session ne sont pas persistés.
 - Dans Exercices, onglet Improvisation avec tonalités, principes, six exercices suivables et quatre gammes de référence : pentatonique majeure de Sol, pentatonique mineure de Sol, blues de Sol et blues de Ré.
 - Exercices et outil Rythme compatibles avec les mètres 6/8 et 12/8.
 - Lecteur de backing track directement dans chaque exercice d’improvisation, avec lien YouTube externe de secours.
@@ -32,7 +33,7 @@ Version V2 de HarpCoach, déployée sous `/Harp-coach/v2/`. La version actuelle 
 
 ## Méthodes *Harmonica For Dummies* et *Teach Yourself Blues Harmonica*
 
-Les PDF fournis de Winslow Yerxa (*Harmonica For Dummies*, 2e édition) et Peter Gelling (*Teach Yourself Blues Harmonica — 10 Easy Lessons*) ont servi de références pédagogiques. La V2 ajoute 14 exercices originaux et simplifiés répartis en deux phases : quatre repères de lecture, registres et phrasé, puis dix leçons de blues couvrant notamment le cross harp, les croches, les triolets, le shuffle, les bends, les gammes, la 3e position et le 12/8.
+Les PDF fournis de Winslow Yerxa (*Harmonica For Dummies*, 2e édition) et Peter Gelling (*Teach Yourself Blues Harmonica — 10 Easy Lessons*) ont servi de références pédagogiques. La V2 ajoute 14 exercices originaux et simplifiés : quatre repères de lecture, registres et phrasé intégrés aux thèmes du programme, puis dix leçons de blues dans l’onglet Peter Gelling, couvrant notamment le cross harp, les croches, les triolets, le shuffle, les bends, les gammes, la 3e position et le 12/8.
 
 Trois arrangements simplifiés de mélodies traditionnelles du domaine public complètent les fiches : *Good Night, Ladies*, *Michael, Row the Boat Ashore* et *Twinkle, Twinkle, Little Star*. Ils ne contiennent pas de paroles et ne sont pas présentés comme des transcriptions intégrales des livres. Les exercices, consignes et tablatures de cette mise à jour sont des créations pédagogiques originales qui s’inspirent des notions des méthodes sans recopier leurs leçons, riffs ou solos.
 
@@ -40,7 +41,7 @@ Les divergences des sources sont signalées plutôt que reproduites : pas de ben
 
 ## Référence à *Blues Harmonica For Dummies*
 
-Les dix compléments sont des créations originales associées aux intitulés publics des chapitres : lecture de tablature, création de lick, registres, positions, blues mineur, chromatique et formes alternatives. Ils ne reproduisent ni les exercices ni les tablatures du livre.
+Les dix compléments sont des créations originales associées aux intitulés publics des chapitres : lecture de tablature, création de lick, registres, positions, blues mineur, chromatique et formes alternatives. Ils sont répartis dans les thèmes correspondants du programme et ne reproduisent ni les exercices ni les tablatures du livre.
 
 Sources publiques consultées : [sommaire de l’édition](https://www.prestomusic.com/books/products/8716145--blues-harmonica-for-dummies), [centre de ressources audio officiel](https://www.dummies.com/book-companion/blues-harmonica-for-dummies-resource-center-267793/) et [notice Archive.org](https://archive.org/details/bluesharmonicafo0000yerx/bluesharmonicafo0000yerx). Archive.org signale le livre comme `Access-restricted-item`. Les métadonnées et les noms des 93 pistes publiques ne donnent pas les titres des chansons. Les fiches exactes du livre nécessitent donc une liste de titres ou des pages fournies par l’utilisateur ; les deux comptines ajoutées sont traditionnelles et ne sont pas présentées comme des transcriptions du livre.
 
@@ -55,7 +56,7 @@ npm run build
 
 Le script `predev`, `pretest` et `prebuild` génère `src/data/legacy.json` depuis `../public/index.html`. Ce fichier généré ne doit pas être commité.
 
-`npm test` inclut un audit qui rend chaque exercice et chaque chanson, valide les identifiants, les notes, les bends, les sources, les liens, les corrections musicales et les définitions du lexique.
+`npm test` inclut un audit qui rend chaque exercice et chaque chanson, valide les identifiants, les notes, les bends, les sources, les liens, les corrections musicales et les définitions du lexique. Des tests dédiés vérifient aussi la répartition des compléments, les 24 questions de positions, les grilles standard et Quick IV, les solutions de notes et bends, ainsi que la correction en fréquence du défi micro.
 
 ## Déploiement GitHub Pages
 

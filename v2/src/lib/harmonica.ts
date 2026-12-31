@@ -25,10 +25,18 @@ export interface BendStatus {
 
 const noteNames = ['Do', 'Ré♭', 'Ré', 'Mi♭', 'Mi', 'Fa', 'Sol♭', 'Sol', 'La♭', 'La', 'Si♭', 'Si']
 
+export function midiToPitchClass(midi: number): number {
+  const rounded = Math.round(midi)
+  return ((rounded % 12) + 12) % 12
+}
+
+export function pitchClassToNote(pitchClass: number): string {
+  return noteNames[midiToPitchClass(pitchClass)]
+}
+
 export function midiToNote(midi: number): string {
   const rounded = Math.round(midi)
-  const name = noteNames[((rounded % 12) + 12) % 12]
-  return `${name}${Math.floor(rounded / 12) - 1}`
+  return `${pitchClassToNote(rounded)}${Math.floor(rounded / 12) - 1}`
 }
 
 export function midiToFrequency(midi: number): number {
