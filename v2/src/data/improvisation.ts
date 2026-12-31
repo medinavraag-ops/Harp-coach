@@ -108,7 +108,7 @@ export const IMPROVISATION_EXERCISES: ImproExercise[] = [
     position: '2e position',
     objective: 'Utiliser un bend comme tension, puis le résoudre.',
     steps: [
-      'Joue ↓2, descends vers ↓2♭ sans forcer, puis reviens à ↓2.',
+      'Joue ↓2, descends de deux demi-tons vers ↓2♭♭ (Sol → Fa) sans forcer, puis reviens à ↓2.',
       'Essaie ↓3♭ et résous vers ↓3 ou ↓2.',
       'Place seulement deux bends dans ton solo d’une minute.'
     ]

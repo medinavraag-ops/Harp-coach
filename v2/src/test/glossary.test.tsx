@@ -6,6 +6,7 @@ import { ImprovisationSection } from '../components/ImprovisationSection'
 import { TabList } from '../components/TabList'
 import { GLOSSARY_TERMS } from '../data'
 import { MUSIC_LEXICON } from '../data/musicLexicon'
+import { TECHNIQUE_LEXICON } from '../data/techniqueLexicon'
 import { normalizeBackup } from '../lib/backup'
 import { findGlossaryMatches, foldGlossaryText } from '../lib/glossary'
 import type { LexiconTerm } from '../types'
@@ -14,12 +15,22 @@ const noop = () => undefined
 const data = normalizeBackup({})
 
 describe('lexique de musique générale et définitions intégrées', () => {
-  it('ajoute 32 termes uniques aux 27 termes harmonica existants', () => {
+  it('ajoute les termes généraux et techniques sans doublon', () => {
     expect(MUSIC_LEXICON.cat).toBe('Musique générale')
-    expect(MUSIC_LEXICON.terms).toHaveLength(32)
-    expect(GLOSSARY_TERMS).toHaveLength(59)
+    expect(MUSIC_LEXICON.terms).toHaveLength(33)
+    expect(TECHNIQUE_LEXICON.terms.length).toBeGreaterThanOrEqual(19)
+    expect(GLOSSARY_TERMS).toHaveLength(27 + MUSIC_LEXICON.terms.length + TECHNIQUE_LEXICON.terms.length)
     expect(new Set(GLOSSARY_TERMS.map(term => foldGlossaryText(term.word))).size).toBe(GLOSSARY_TERMS.length)
     expect(MUSIC_LEXICON.terms.find(term => term.word === 'Staccato')?.def).toContain('courtes et détachées')
+  })
+
+  it('distingue la mesure de la barre de mesure et documente le split octave correct', () => {
+    const measure = MUSIC_LEXICON.terms.find(term => term.word === 'Mesure')!
+    const barline = MUSIC_LEXICON.terms.find(term => term.word === 'Barre de mesure')!
+    expect(measure.aliases).not.toContain('Barre de mesure')
+    expect(barline.def).toContain('Trait vertical')
+    expect(barline.def).toContain('pas synonyme de la mesure')
+    expect(TECHNIQUE_LEXICON.terms.find(term => term.word === 'Locked split')?.def).toContain('trous 1 et 4')
   })
 
   it('reconnaît les majuscules, pluriels, accents et alias sans chevauchement', () => {
@@ -60,6 +71,14 @@ describe('lexique de musique générale et définitions intégrées', () => {
     expect(html).toContain('aria-label="staccato : afficher la définition"')
     expect(html).toContain('aria-label="arpège : afficher la définition"')
     expect(html).not.toContain('notes courtes et détachées')
+  })
+
+  it('rend les techniques corrigées cliquables dans leurs exercices', () => {
+    const doubleTonguing = renderToString(<ExercisesView data={data} selectedId="p5e4" onSelect={noop} onStatusChange={noop} onNoteChange={noop} />)
+    expect(doubleTonguing).toContain('Double tonguing : afficher la définition')
+    const shake = renderToString(<ExercisesView data={data} selectedId="pflair1" onSelect={noop} onStatusChange={noop} onNoteChange={noop} />)
+    expect(shake).toContain('Shake : afficher la définition')
+    expect(shake).toContain('Ornements et vitesse')
   })
 
   it('active le lexique dans les tablatures seulement lorsque demandé', () => {

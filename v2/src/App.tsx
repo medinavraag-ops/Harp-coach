@@ -97,6 +97,11 @@ export default function App() {
     setSelectedExercise(id)
   }
 
+  const openSong = (id: string) => {
+    navigate('songs')
+    setSelectedSong(id)
+  }
+
   const updateStatus = (id: string, status: number) => {
     commit(current => ({
       ...current,
@@ -233,7 +238,7 @@ export default function App() {
             onChange={wakeLock => commit(current => ({ ...current, settings: { ...current.settings, wakeLock } }))}
           />
           <span className={online ? 'connection online' : 'connection offline'}><span aria-hidden="true" />{online ? 'En ligne' : 'Hors ligne'}</span>
-          <span className="beta-badge">Version expérimentale</span>
+          <span className="beta-badge">Version V2</span>
           <a className="v1-link" href="../">Ouvrir la V1 <span aria-hidden="true">↗</span></a>
         </div>
       </header>
@@ -266,6 +271,7 @@ export default function App() {
               onSelect={setSelectedExercise}
               onStatusChange={updateStatus}
               onNoteChange={updateNote}
+              onOpenSong={openSong}
             />
           )}
           {view === 'songs' && (
@@ -277,6 +283,7 @@ export default function App() {
               onAddSong={addSong}
               onUpdateSong={updateSong}
               onDeleteSong={deleteSong}
+              onOpenExercise={openExercise}
             />
           )}
           {view === 'tools' && (

@@ -86,7 +86,7 @@ export function SettingsView({ data, notice, wakeLockStatus, onNameChange, onWak
         <button type="button" className="button danger" onClick={onReset}>Réinitialiser la V2</button>
       </section>
 
-      <section className="about-card"><strong>HarpCoach V2 Vibe</strong><span>Version expérimentale · fonctionnement hors ligne · sauvegarde manuelle</span><a href="../">Ouvrir la version actuelle fonctionnelle</a></section>
+      <section className="about-card"><strong>HarpCoach V2 Vibe</strong><span>Version V2 · fonctionnement hors ligne · sauvegarde manuelle</span><a href="../">Ouvrir la version actuelle fonctionnelle</a></section>
     </div>
   )
 }
