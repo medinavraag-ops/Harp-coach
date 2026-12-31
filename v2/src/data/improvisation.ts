@@ -22,7 +22,7 @@ export const IMPROVISATION_KEYS = [
     key: 'Ré mineur',
     mode: 'Dorien',
     notes: 'Ré Mi Fa Sol La Si Do',
-    home: '↓4 · Ré',
+    home: '↓1, ↓4, ↓8 · Ré',
     use: 'Blues mineur et ambiances sombres'
   }
 ]

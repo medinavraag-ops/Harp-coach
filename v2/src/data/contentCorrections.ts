@@ -1,4 +1,4 @@
-import type { Exercise, Phase, Tab } from '../types'
+import type { Exercise, Phase, Song, Tab } from '../types'
 
 const PHASE_CORRECTIONS: Record<string, Partial<Phase>> = {
   p_flair: { title: 'Ornements — flair et vélocité', subtitle: 'Ornements et vitesse' },
@@ -161,4 +161,17 @@ export function correctPhases(phases: Phase[]): Phase[] {
       }
     })
   }))
+}
+
+const SONG_CORRECTIONS: Record<string, Partial<Song>> = {
+  s10: {
+    timeSignature: 6,
+    meter: '6/8',
+    tempoInfo: 'Mesure 6/8 : six croches par mesure, souvent ressenties en deux groupes de trois. Cette adaptation de l’appli est en 1re position ; le PDF de Peter Gelling propose un arrangement différent en 3e position.',
+    desc: 'Ballade folk traditionnelle rendue célèbre par The Animals (1964). Dans cette adaptation simplifiée de l’appli, elle est jouée en 1re position et monte jusqu’au trou 8. Le rythme de référence est une ballade en 6/8, sombre et intense, et non une valse à trois temps.'
+  }
+}
+
+export function correctSongs(songs: Song[]): Song[] {
+  return songs.map(song => ({ ...song, ...SONG_CORRECTIONS[song.id] }))
 }

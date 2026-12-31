@@ -18,7 +18,7 @@ describe('lexique de musique générale et définitions intégrées', () => {
   it('ajoute les termes généraux et techniques sans doublon', () => {
     expect(MUSIC_LEXICON.cat).toBe('Musique générale')
     expect(MUSIC_LEXICON.terms).toHaveLength(33)
-    expect(TECHNIQUE_LEXICON.terms.length).toBeGreaterThanOrEqual(19)
+    expect(TECHNIQUE_LEXICON.terms).toHaveLength(25)
     expect(GLOSSARY_TERMS).toHaveLength(27 + MUSIC_LEXICON.terms.length + TECHNIQUE_LEXICON.terms.length)
     expect(new Set(GLOSSARY_TERMS.map(term => foldGlossaryText(term.word))).size).toBe(GLOSSARY_TERMS.length)
     expect(MUSIC_LEXICON.terms.find(term => term.word === 'Staccato')?.def).toContain('courtes et détachées')
@@ -31,6 +31,9 @@ describe('lexique de musique générale et définitions intégrées', () => {
     expect(barline.def).toContain('Trait vertical')
     expect(barline.def).toContain('pas synonyme de la mesure')
     expect(TECHNIQUE_LEXICON.terms.find(term => term.word === 'Locked split')?.def).toContain('trous 1 et 4')
+    expect(TECHNIQUE_LEXICON.terms.find(term => term.word === 'Quick IV')?.def).toContain('mesure 2')
+    expect(TECHNIQUE_LEXICON.terms.find(term => term.word === 'Pentatonique')?.def).toContain('cinq notes')
+    expect(TECHNIQUE_LEXICON.terms.find(term => term.word === 'Gamme blues')?.def).toContain('♭5')
   })
 
   it('reconnaît les majuscules, pluriels, accents et alias sans chevauchement', () => {

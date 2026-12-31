@@ -53,7 +53,7 @@ const positions = [
     num: '3e',
     name: 'Position mineure',
     mapping: 'Harmonica en Do → jouer en Ré mineur',
-    home: 'Trou 4 aspiré',
+    home: 'Trous 1, 4 et 8 aspirés · Ré',
     chord: 'Aspirer les trous 4 à 6',
     sound: 'Mineur, mélancolique, sombre',
     genres: 'Blues mineur, soul, gospel mineur',

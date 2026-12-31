@@ -82,4 +82,15 @@ describe('outils de fiche chanson', () => {
     expect(custom).toContain('aria-label="Ouvrir l’enregistreur de Mon morceau"')
     expect(custom).not.toContain('<audio')
   })
+
+  it('affiche le mètre 6/8 corrigé de House of the Rising Sun', () => {
+    const html = renderToString(
+      <SongsView data={normalizeBackup({})} selectedId="s10" onSelect={noop} onStatusChange={noop} onAddSong={noop} onUpdateSong={noop} onDeleteSong={noop} />
+    )
+    expect(html).toContain('6/8')
+    expect(html).toContain('deux groupes de trois')
+    expect(html).not.toContain('Valse a 3 temps')
+    expect(html).not.toContain('Une valse (3 temps)')
+  })
+
 })

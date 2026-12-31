@@ -4,23 +4,24 @@ Version V2 de HarpCoach, déployée sous `/Harp-coach/v2/`. La version actuelle 
 
 ## Fonctions
 
-- Les 13 phases, 48 exercices et 13 chansons de la V1 sont conservés avec des surcharges V2. Dix exercices originaux et deux comptines traditionnelles portent le total à 18 phases, 58 exercices et 15 chansons.
-- Audit de contenu V2 : blue note harmonisée dans le lexique, les exercices et l’improvisation ; split octave corrigé sur les trous 1 et 4 ; voicings de Ré mineur corrigés sur les trous 4 à 6 ; coquilles pédagogiques corrigées sans modifier la V1.
+- Les 13 phases, 48 exercices et 13 chansons de la V1 sont conservés avec des surcharges V2. Les compléments et les deux méthodes ajoutées portent le total à 20 phases, 72 exercices et 18 chansons.
+- Audit de contenu V2 : blue note harmonisée dans le lexique, les exercices et l’improvisation ; split octave corrigé sur les trous 1 et 4 ; voicings de Ré mineur corrigés sur les trous 4 à 6 ; *House of the Rising Sun* passé en 6/8 dans son arrangement en 1re position ; coquilles pédagogiques corrigées sans modifier la V1.
 - Liens bidirectionnels entre exercices et chansons. Depuis un exercice, une fenêtre accessible affiche la tablature du morceau lié avec fermeture par Échap, piège de focus et retour du focus à la fermeture. La fiche chanson renvoie vers les exercices associés.
 - Progression et notes personnelles stockées dans IndexedDB, avec repli local.
 - Import automatique des données V1 du même navigateur au premier lancement.
 - Export et import JSON compatibles avec les champs V1, avec en plus les liens personnels `jamLinks`.
 - Outil Rythme dans Outils : prototype indicatif de test de pulsation avec compte d’entrée, clics de référence, détection locale des attaques au micro, retour avance/dans le temps/retard et bilan de régularité, avec retour casque réglable et enregistrement facultatif micro + clics à réécouter ou télécharger. La latence et la détection doivent être validées sur appareil physique.
 - Dans Outils, onglet Jam avec backing tracks, lecteur YouTube intégré, ouverture automatique après l’ajout d’une vidéo directe et liens personnels sauvegardés.
-- Dans Exercices, onglet Improvisation avec tonalités, gammes, principes et six exercices suivables.
+- Dans Exercices, onglet Improvisation avec tonalités, principes, six exercices suivables et quatre gammes de référence : pentatonique majeure de Sol, pentatonique mineure de Sol, blues de Sol et blues de Ré.
+- Exercices et outil Rythme compatibles avec les mètres 6/8 et 12/8.
 - Lecteur de backing track directement dans chaque exercice d’improvisation, avec lien YouTube externe de secours.
 - Enregistreur micro dans chaque exercice et chaque fiche chanson, avec des prises séparées par contenu, réécoute, téléchargement et stockage IndexedDB séparé des sauvegardes JSON.
 - Création et modification de morceaux avec tablatures, paroles, tempo et lien YouTube validé.
-- Cours YouTube intégré dans chaque fiche chanson : 13 cours directs historiques proposés avec titre et auteur, bouton pour afficher/masquer le lecteur, lien externe de secours et lien modifiable ou effaçable dans l’éditeur. Les deux nouvelles comptines utilisent une recherche externe, sans cours direct inventé.
+- Cours YouTube intégré dans chaque fiche chanson : 13 cours directs historiques proposés avec titre et auteur, bouton pour afficher/masquer le lecteur, lien externe de secours et lien modifiable ou effaçable dans l’éditeur. Les comptines sans cours direct confirmé utilisent une recherche externe, sans cours inventé ni lecture automatique promise.
 - Tablatures colorées par souffle et technique, signes de bends, accords condensés et durées en exposant.
 - Métronome Web Audio compact dans le bandeau persistant, accessible sur tous les écrans, avec tempo global sauvegardé.
-- Grille de blues colorée en 3 lignes × 4 colonnes.
-- Lexique de 79 termes : 27 termes harmonica, 33 termes de musique générale et 19 termes d’ornements, textures et répertoire, avec recherche insensible aux accents et aux alias. La mesure et la barre de mesure ont désormais des définitions distinctes.
+- Grille de blues colorée en 3 lignes × 4 colonnes, avec variante Quick IV.
+- Lexique de 85 termes : 27 termes harmonica, 33 termes de musique générale et 25 termes d’ornements, textures et répertoire, avec recherche insensible aux accents et aux alias. La mesure et la barre de mesure ont désormais des définitions distinctes.
 - Définition V2 de la blue note corrigée : 2 aspiré bendé de deux demi-tons du Sol vers Fa, sans modifier la V1.
 - Définitions intégrées dans les exercices : les termes reconnus dans les titres, consignes et tablatures sont soulignés et affichent leur définition sur place, sans changer de page.
 - Accords du blues, positions et table des tonalités. Le Ré mineur naturel des trous 4 à 6 est explicitement présenté comme substitut du V, et non comme un Ré majeur.
@@ -28,6 +29,14 @@ Version V2 de HarpCoach, déployée sous `/Harp-coach/v2/`. La version actuelle 
 - Accordeur et entraîneur de bends avec micro, fréquence détectée, note cible et écart en cents.
 - Manifeste et service worker pour l’installation et le fonctionnement hors ligne après la première visite.
 - Maintien de l’écran allumé dans la V2 avec l’API Screen Wake Lock, réactivation au retour sur l’onglet, indicateur de disponibilité et réglage persistant dans Réglages.
+
+## Méthodes *Harmonica For Dummies* et *Teach Yourself Blues Harmonica*
+
+Les PDF fournis de Winslow Yerxa (*Harmonica For Dummies*, 2e édition) et Peter Gelling (*Teach Yourself Blues Harmonica — 10 Easy Lessons*) ont servi de références pédagogiques. La V2 ajoute 14 exercices originaux et simplifiés répartis en deux phases : quatre repères de lecture, registres et phrasé, puis dix leçons de blues couvrant notamment le cross harp, les croches, les triolets, le shuffle, les bends, les gammes, la 3e position et le 12/8.
+
+Trois arrangements simplifiés de mélodies traditionnelles du domaine public complètent les fiches : *Good Night, Ladies*, *Michael, Row the Boat Ashore* et *Twinkle, Twinkle, Little Star*. Ils ne contiennent pas de paroles et ne sont pas présentés comme des transcriptions intégrales des livres. Les exercices, consignes et tablatures de cette mise à jour sont des créations pédagogiques originales qui s’inspirent des notions des méthodes sans recopier leurs leçons, riffs ou solos.
+
+Les divergences des sources sont signalées plutôt que reproduites : pas de bend standard sur le 5 aspiré en Richter, Ré aux trous 1, 4 et 8 aspirés en 3e position, et distinction entre l’arrangement de *House of the Rising Sun* en 6/8 à la 1re position et la version en 3e position de la méthode.
 
 ## Référence à *Blues Harmonica For Dummies*
 

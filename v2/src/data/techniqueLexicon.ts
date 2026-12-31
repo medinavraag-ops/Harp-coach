@@ -22,6 +22,12 @@ export const TECHNIQUE_LEXICON: LexiconCategory = {
     { word: 'Draw chord', def: 'Accord obtenu en aspirant plusieurs trous. Sur un harmonica en Do, les trous 1 à 4 aspirés donnent les notes de Sol majeur, accord maison en 2e position.', aliases: ['Draw chords', 'Accord aspiré', 'Accords aspirés'] },
     { word: 'Turnaround', def: 'Passage de fin de grille qui crée une tension et ramène vers le début. Dans un blues de 12 mesures, il occupe souvent la dernière mesure.', aliases: ['Turnarounds'] },
     { word: 'Groove', def: 'Sensation de pulsation et de mouvement produite par le placement rythmique des notes, des accents et des silences.', aliases: ['Grooves'] },
-    { word: 'Riff', def: 'Motif court et reconnaissable répété pendant un morceau, souvent pour porter son rythme ou son identité. Il se distingue du lick, plus libre et réutilisable dans une improvisation.', aliases: ['Riffs'] }
+    { word: 'Riff', def: 'Motif court et reconnaissable répété pendant un morceau, souvent pour porter son rythme ou son identité. Il se distingue du lick, plus libre et réutilisable dans une improvisation.', aliases: ['Riffs'] },
+    { word: 'Pentatonique', def: 'Gamme de cinq notes. La pentatonique majeure utilise les degrés 1, 2, 3, 5 et 6 ; la mineure utilise 1, ♭3, 4, 5 et ♭7.', aliases: ['Pentatoniques', 'Pentatonic'] },
+    { word: 'Gamme blues', def: 'Gamme de six notes formée par les degrés 1, ♭3, 4, ♭5, 5 et ♭7. La quinte baissée (♭5) s’ajoute à la pentatonique mineure pour créer la tension blues.', aliases: ['Gammes blues', 'Blues scale'] },
+    { word: 'Quick IV', def: 'Variante d’un blues de 12 mesures où la mesure 2 passe rapidement à l’accord IV avant de revenir au I en mesure 3.', aliases: ['Quick 4'] },
+    { word: 'Call and response', def: 'Dialogue musical entre une phrase et sa réponse, souvent entre chanteur et instrument ou entre deux musiciens. Les silences laissés à l’autre font partie de l’exercice.', aliases: ['Call & response', 'Appel et réponse'] },
+    { word: 'Swing', def: 'Placement rythmique qui allonge la première subdivision et raccourcit la suivante, souvent en jouant les positions 1 et 3 d’un triolet.', aliases: ['Swingué', 'Swinguée'] },
+    { word: 'Shuffle', def: 'Rythme continu fondé sur des croches swinguées, avec une sensation long-court régulière qui porte le blues et le rock.', aliases: ['Shuffles'] }
   ]
 }

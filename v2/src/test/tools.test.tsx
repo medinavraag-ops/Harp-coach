@@ -1,7 +1,7 @@
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { BendTrainer } from '../components/BendTrainer'
-import { BluesGrid } from '../components/BluesGrid'
+import { BluesGrid, bluesBarsForVariant } from '../components/BluesGrid'
 import { ChordsPositionsView } from '../components/ChordsPositionsView'
 import { HarmonicaChart } from '../components/HarmonicaChart'
 import { LexiconView } from '../components/LexiconView'
@@ -22,6 +22,17 @@ describe('nouveaux outils', () => {
     expect(html.match(/class="degree-v"/g)).toHaveLength(1)
     expect(html).toContain('class="degree-v turnaround"')
     expect(html).toContain('blues-legend')
+  })
+
+  it('applique Quick IV uniquement à la mesure 2', () => {
+    const standard = bluesBarsForVariant('standard')
+    const quick = bluesBarsForVariant('quick-iv')
+    expect(standard.map(bar => bar.degree).join(' ')).toBe('I I I I IV IV I I V IV I V')
+    expect(quick.map(bar => bar.degree).join(' ')).toBe('I IV I I IV IV I I V IV I V')
+    expect(quick[1]).toMatchObject({ n: 2, degree: 'IV', chord: 'Do', key: 'C', home: 'Blow 4' })
+    expect(quick[0]).toBe(standard[0])
+    expect(quick[2]).toBe(standard[2])
+    expect(renderToString(<BluesGrid />)).toContain('Variante Quick IV')
   })
 
   it('affiche le lexique, les accords et les positions', () => {

@@ -449,10 +449,11 @@ export function RhythmTrainer({ initialBpm = 80, onBpmChange }: RhythmTrainerPro
 
       <div className="rhythm-settings">
         <label className="field"><span>Tempo du test</span><select value={bpm} disabled={optionsLocked} onChange={event => { const next = Number(event.target.value); setBpm(next); onBpmChange?.(next) }}>{tempoChoices.map(value => <option key={value} value={value}>{value} BPM</option>)}</select></label>
-        <label className="field"><span>Temps par mesure</span><select value={beats} disabled={optionsLocked} onChange={event => setBeats(Number(event.target.value))}>{[2, 3, 4, 5, 6].map(value => <option key={value} value={value}>{value}</option>)}</select></label>
+        <label className="field"><span>Temps par mesure</span><select value={beats} disabled={optionsLocked} onChange={event => setBeats(Number(event.target.value))}>{[2, 3, 4, 5, 6, 12].map(value => <option key={value} value={value}>{value}</option>)}</select></label>
         <label className="field"><span>Mesures</span><select value={measures} disabled={optionsLocked} onChange={event => setMeasures(Number(event.target.value))}>{[4, 8, 12].map(value => <option key={value} value={value}>{value}</option>)}</select></label>
         <label className="field"><span>Tolérance</span><select value={tolerance} disabled={optionsLocked} onChange={event => setTolerance(Number(event.target.value))}>{[40, 50, 75, 100].map(value => <option key={value} value={value}>± {value} ms</option>)}</select></label>
       </div>
+      <p className="info-note">Pour le 6/8, choisis 6 temps ; pour le 12/8, choisis 12. Ici, le BPM correspond au nombre de clics par minute dans la subdivision choisie, pas nécessairement à la noire.</p>
 
       <div className="rhythm-audio-options">
         <label className="rhythm-check"><input type="checkbox" checked={monitorEnabled} disabled={optionsLocked} onChange={event => setMonitorEnabled(event.target.checked)} /><span>M’entendre dans le casque</span></label>

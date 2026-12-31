@@ -20,7 +20,7 @@ describe('cours YouTube des chansons', () => {
   })
 
   it('laisse les nouvelles comptines avec une recherche externe sans inventer de cours direct', () => {
-    for (const id of ['s14', 's15']) {
+    for (const id of ['s14', 's15', 's16', 's17', 's18']) {
       const song = SONGS.find(item => item.id === id)!
       expect(SONG_COURSES[id]).toBeUndefined()
       expect(withCourseDefault(song).youtubeUrl).toBeUndefined()

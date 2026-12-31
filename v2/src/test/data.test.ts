@@ -1,16 +1,19 @@
 import { describe, expect, it } from 'vitest'
 import { BLUES_BARS, BOOK_SONGS, EXERCISES, HARMONICA, LEXICON, PHASES, SONGS, STATUSES } from '../data'
 import { BOOK_EXERCISES, BOOK_PHASES } from '../data/bookContent'
+import { METHOD_EXERCISES, METHOD_PHASES, METHOD_SONGS } from '../data/methodContent'
 import { MUSIC_LEXICON } from '../data/musicLexicon'
 import { TECHNIQUE_LEXICON } from '../data/techniqueLexicon'
 
 describe('contenus V1 et compléments V2', () => {
   it('conserve tout le programme initial et ajoute les compléments sans doublon', () => {
-    expect(PHASES).toHaveLength(13 + BOOK_PHASES.length)
-    expect(EXERCISES).toHaveLength(48 + BOOK_EXERCISES.length)
+    expect(PHASES).toHaveLength(13 + BOOK_PHASES.length + METHOD_PHASES.length)
+    expect(EXERCISES).toHaveLength(48 + BOOK_EXERCISES.length + METHOD_EXERCISES.length)
     expect(BOOK_EXERCISES).toHaveLength(10)
-    expect(SONGS).toHaveLength(13 + BOOK_SONGS.length)
+    expect(METHOD_EXERCISES).toHaveLength(14)
+    expect(SONGS).toHaveLength(13 + BOOK_SONGS.length + METHOD_SONGS.length)
     expect(BOOK_SONGS.map(song => song.id)).toEqual(['s14', 's15'])
+    expect(METHOD_SONGS.map(song => song.id)).toEqual(['s16', 's17', 's18'])
     expect(STATUSES).toHaveLength(5)
     expect(LEXICON).toHaveLength(7)
     expect(LEXICON.slice(0, 5).flatMap(category => category.terms)).toHaveLength(27)

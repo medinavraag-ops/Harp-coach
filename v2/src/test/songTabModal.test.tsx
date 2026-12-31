@@ -43,7 +43,7 @@ describe('liens et fenêtre de tablature entre exercices et chansons', () => {
     expect(html).toContain('Exercices liés')
     expect(html).toContain('Lire une tablature et compter les mesures')
     expect(html).toContain('Ouvrir l’exercice associé')
-    expect(exerciseIdsForSong('s14')).toEqual(['p3e2', 'book-tabs'])
+    expect(exerciseIdsForSong('s14')).toEqual(['p3e2', 'book-tabs', 'dummy-leaps'])
   })
 
   it('utilise aussi les liens pour les compléments sans dupliquer de tablature', () => {
