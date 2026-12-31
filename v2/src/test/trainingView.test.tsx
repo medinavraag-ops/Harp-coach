@@ -9,11 +9,12 @@ const data = normalizeBackup({})
 const clean = (html: string) => html.replace(/<!-- -->/g, '')
 
 describe('affichage des entraînements interactifs', () => {
-  it('présente les quatre défis et la première question de positions', () => {
+  it('présente les cinq défis et la première question de positions', () => {
     const html = clean(renderToString(<TrainingView />))
     expect(html).toContain('Positions')
     expect(html).toContain('Grille de 12 mesures')
     expect(html).toContain('Notes &amp; bends')
+    expect(html).toContain('Clavier 10 × 8')
     expect(html).toContain('Défi micro')
     expect(html).toContain('Sur un harmonica en Do, quelle tonalité utilises-tu en 1re position')
     expect(html).toContain('Score · 0/0')
