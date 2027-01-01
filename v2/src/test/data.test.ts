@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { BLUES_BARS, BOOK_SONGS, EXERCISES, GELLING_EXERCISES, GELLING_PHASES, HARMONICA, LEXICON, PHASES, PROGRAM_EXERCISES, PROGRAM_PHASES, SONGS, STATUSES } from '../data'
 import { BOOK_EXERCISES } from '../data/bookContent'
+import { CHORD_LEXICON } from '../data/chordLexicon'
 import { PROGRAM_EXERCISE_ASSIGNMENTS } from '../data/contentOrganization'
 import { METHOD_EXERCISES, METHOD_SONGS } from '../data/methodContent'
 import { MUSIC_LEXICON } from '../data/musicLexicon'
@@ -20,9 +21,9 @@ describe('contenus V1 et compléments V2', () => {
     expect(BOOK_SONGS.map(song => song.id)).toEqual(['s14', 's15'])
     expect(METHOD_SONGS.map(song => song.id)).toEqual(['s16', 's17', 's18'])
     expect(STATUSES).toHaveLength(5)
-    expect(LEXICON).toHaveLength(7)
+    expect(LEXICON).toHaveLength(8)
     expect(LEXICON.slice(0, 5).flatMap(category => category.terms)).toHaveLength(27)
-    expect(LEXICON.flatMap(category => category.terms)).toHaveLength(27 + MUSIC_LEXICON.terms.length + TECHNIQUE_LEXICON.terms.length)
+    expect(LEXICON.flatMap(category => category.terms)).toHaveLength(27 + MUSIC_LEXICON.terms.length + CHORD_LEXICON.terms.length + TECHNIQUE_LEXICON.terms.length)
     expect(new Set(EXERCISES.map(item => item.id)).size).toBe(EXERCISES.length)
     expect(new Set(SONGS.map(item => item.id)).size).toBe(SONGS.length)
   })

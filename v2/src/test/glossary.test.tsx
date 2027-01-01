@@ -5,6 +5,7 @@ import { GlossaryText } from '../components/GlossaryText'
 import { ImprovisationSection } from '../components/ImprovisationSection'
 import { TabList } from '../components/TabList'
 import { GLOSSARY_TERMS } from '../data'
+import { CHORD_LEXICON } from '../data/chordLexicon'
 import { MUSIC_LEXICON } from '../data/musicLexicon'
 import { TECHNIQUE_LEXICON } from '../data/techniqueLexicon'
 import { normalizeBackup } from '../lib/backup'
@@ -19,7 +20,8 @@ describe('lexique de musique générale et définitions intégrées', () => {
     expect(MUSIC_LEXICON.cat).toBe('Musique générale')
     expect(MUSIC_LEXICON.terms).toHaveLength(33)
     expect(TECHNIQUE_LEXICON.terms).toHaveLength(25)
-    expect(GLOSSARY_TERMS).toHaveLength(27 + MUSIC_LEXICON.terms.length + TECHNIQUE_LEXICON.terms.length)
+    expect(CHORD_LEXICON.terms).toHaveLength(20)
+    expect(GLOSSARY_TERMS).toHaveLength(27 + MUSIC_LEXICON.terms.length + CHORD_LEXICON.terms.length + TECHNIQUE_LEXICON.terms.length)
     expect(new Set(GLOSSARY_TERMS.map(term => foldGlossaryText(term.word))).size).toBe(GLOSSARY_TERMS.length)
     expect(MUSIC_LEXICON.terms.find(term => term.word === 'Staccato')?.def).toContain('courtes et détachées')
   })
