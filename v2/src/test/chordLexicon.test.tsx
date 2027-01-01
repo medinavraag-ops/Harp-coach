@@ -4,59 +4,55 @@ import { GlossaryText } from '../components/GlossaryText'
 import { LexiconView } from '../components/LexiconView'
 import { GLOSSARY_TERMS, LEXICON } from '../data'
 import { CHORD_LEXICON } from '../data/chordLexicon'
-import { POSITION_KEYS } from '../data/positionContent'
 import { findGlossaryMatches, foldGlossaryText } from '../lib/glossary'
-import { CHORD_SPELLINGS } from '../lib/theoryQuiz'
 
-const clean = (html: string) => html.replace(/<!-- -->/g, '')
-
-describe('lexique des accords et tonalités', () => {
-  it('documente majeur, mineur et notamment Ré mineur et Ré majeur', () => {
-    expect(CHORD_LEXICON.cat).toBe('Accords & tonalités')
-    expect(CHORD_LEXICON.terms).toHaveLength(20)
-    expect(new Set(CHORD_LEXICON.terms.map(term => foldGlossaryText(term.word))).size).toBe(20)
-    expect(CHORD_LEXICON.terms.find(term => term.word === 'Majeur')?.def).toContain('quatre demi-tons')
-    expect(CHORD_LEXICON.terms.find(term => term.word === 'Mineur')?.def).toContain('trois demi-tons')
-    expect(CHORD_LEXICON.terms.find(term => term.word === 'Ré mineur')?.def).toContain('Ré–Fa–La')
-    expect(CHORD_LEXICON.terms.find(term => term.word === 'Ré mineur')?.def).toContain('trous 4 à 6 aspirés')
-    expect(CHORD_LEXICON.terms.find(term => term.word === 'Ré majeur')?.def).toContain('Ré–Fa♯–La')
-    expect(CHORD_LEXICON.terms.find(term => term.word === 'Ré majeur')?.def).toContain('Fa♯ n’est pas naturel')
+describe('lexique simplifié des accords', () => {
+  it('contient seulement Majeur et Mineur, sans fiche par accord', () => {
+    expect(CHORD_LEXICON.cat).toBe('Accords')
+    expect(CHORD_LEXICON.terms).toHaveLength(2)
+    expect(CHORD_LEXICON.terms.map(term => term.word)).toEqual(['Majeur', 'Mineur'])
+    expect(new Set(CHORD_LEXICON.terms.map(term => foldGlossaryText(term.word))).size).toBe(2)
+    expect(CHORD_LEXICON.terms.some(term => term.word === 'Ré mineur')).toBe(false)
+    expect(CHORD_LEXICON.terms.some(term => term.word === 'Ré majeur')).toBe(false)
   })
 
-  it('couvre tous les accords majeurs du quiz et toutes les positions mineures', () => {
-    expect(Object.entries(CHORD_SPELLINGS)).toHaveLength(10)
-    for (const [root, spelling] of Object.entries(CHORD_SPELLINGS)) {
-      const term = CHORD_LEXICON.terms.find(item => item.word === `${root} majeur`)
-      expect(term, root).toBeDefined()
-      expect(term?.def, root).toContain(spelling)
-    }
-    const minorPositions = new Set(POSITION_KEYS.map(row => row.third))
-    expect(minorPositions.size).toBe(8)
-    for (const position of minorPositions) {
-      expect(CHORD_LEXICON.terms.some(term => term.word === position), position).toBe(true)
+  it('explique la fondamentale et les intervalles sans jargon de tierce ou quinte', () => {
+    const major = CHORD_LEXICON.terms.find(term => term.word === 'Majeur')!
+    const minor = CHORD_LEXICON.terms.find(term => term.word === 'Mineur')!
+    expect(major.def).toContain('note de départ qui donne son nom à l’accord')
+    expect(major.def).toContain('4 demi-tons')
+    expect(major.def).toContain('7 demi-tons')
+    expect(major.def).toContain('Do–Mi–Sol')
+    expect(minor.def).toContain('note de départ qui donne son nom à l’accord')
+    expect(minor.def).toContain('3 demi-tons')
+    expect(minor.def).toContain('7 demi-tons')
+    expect(minor.def).toContain('Do–Mi♭–Sol')
+    for (const term of CHORD_LEXICON.terms) {
+      expect(term.def).not.toMatch(/tierce|quinte/i)
     }
   })
 
-  it('affiche la nouvelle catégorie et les 105 termes dans le Lexique', () => {
-    const html = clean(renderToString(<LexiconView />))
+  it('affiche 87 termes et retire les anciens détails du Lexique', () => {
+    const html = renderToString(<LexiconView />).replace(/<!-- -->/g, '')
     expect(LEXICON).toHaveLength(8)
-    expect(GLOSSARY_TERMS).toHaveLength(105)
-    expect(html).toContain('Accords &amp; tonalités')
-    expect(html).toContain('Ré mineur')
-    expect(html).toContain('Ré majeur')
-    expect(html).toContain('105 termes')
+    expect(GLOSSARY_TERMS).toHaveLength(87)
+    expect(html).toContain('87 termes')
+    expect(html).toContain('Majeur')
+    expect(html).toContain('Mineur')
+    expect(html).not.toContain('Accords &amp; tonalités')
+    expect(html).not.toContain('Ré mineur')
+    expect(html).not.toContain('Ré majeur')
   })
 
-  it('reconnaît les accords complets sans chevauchement avec majeur ou mineur', () => {
-    const text = 'Ré mineur et Ré majeur'
+  it('reconnaît seulement les qualités dans Do majeur et Do mineur', () => {
+    const text = 'Do majeur et Do mineur'
     const matches = findGlossaryMatches(text, GLOSSARY_TERMS)
-    expect(matches.map(match => match.term.word)).toEqual(['Ré mineur', 'Ré majeur'])
-    expect(matches.map(match => text.slice(match.start, match.end))).toEqual(['Ré mineur', 'Ré majeur'])
+    expect(matches.map(match => match.term.word)).toEqual(['Majeur', 'Mineur'])
+    expect(matches.map(match => text.slice(match.start, match.end))).toEqual(['majeur', 'mineur'])
     const html = renderToString(<GlossaryText text={text} />)
     expect(html.match(/glossary-term-button/g)).toHaveLength(2)
-    expect(html).toContain('aria-label="Ré mineur : afficher la définition"')
-    expect(html).toContain('aria-label="Ré majeur : afficher la définition"')
-    expect(html).not.toContain('Accord mineur composé')
-    expect(html).not.toContain('Accord majeur composé')
+    expect(html).toContain('aria-label="majeur : afficher la définition"')
+    expect(html).toContain('aria-label="mineur : afficher la définition"')
+    expect(html).not.toContain('Type d’accord')
   })
 })
