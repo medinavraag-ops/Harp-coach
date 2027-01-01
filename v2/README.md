@@ -23,7 +23,7 @@ Version V2 de HarpCoach, déployée sous `/Harp-coach/v2/`. La version actuelle 
 - Tablatures colorées par souffle et technique, signes de bends, accords condensés et durées en exposant.
 - Métronome Web Audio compact dans le bandeau persistant, accessible sur tous les écrans, avec tempo global sauvegardé.
 - Grille de blues colorée en 3 lignes × 4 colonnes, avec variante Quick IV.
-- Lexique de 85 termes : 27 termes harmonica, 33 termes de musique générale et 25 termes d’ornements, textures et répertoire, avec recherche insensible aux accents et aux alias. La mesure et la barre de mesure ont désormais des définitions distinctes.
+- Lexique de 105 termes : 27 termes harmonica, 33 termes de musique générale, 20 termes d’accords et tonalités et 25 termes d’ornements, textures et répertoire, avec recherche insensible aux accents et aux alias. La catégorie Accords & tonalités documente notamment Ré mineur (Ré–Fa–La) et Ré majeur (Ré–Fa♯–La), ainsi que tous les accords du quiz et des positions. La mesure et la barre de mesure ont désormais des définitions distinctes.
 - Définition V2 de la blue note corrigée : 2 aspiré bendé de deux demi-tons du Sol vers Fa, sans modifier la V1.
 - Définitions intégrées dans les exercices : les termes reconnus dans les titres, consignes et tablatures sont soulignés et affichent leur définition sur place, sans changer de page.
 - Accords du blues, positions et table des tonalités. Le Ré mineur naturel des trous 4 à 6 est explicitement présenté comme substitut du V, et non comme un Ré majeur.
@@ -57,7 +57,7 @@ npm run build
 
 Le script `predev`, `pretest` et `prebuild` génère `src/data/legacy.json` depuis `../public/index.html`. Ce fichier généré ne doit pas être commité.
 
-`npm test` inclut un audit qui rend chaque exercice et chaque chanson, valide les identifiants, les notes, les bends, les sources, les liens, les corrections musicales et les définitions du lexique. Des tests dédiés vérifient aussi la répartition des compléments, les 48 questions de positions, les 24 questions et altérations des accords, les grilles standard et Quick IV, les solutions de notes et bends, la correction en fréquence du défi micro, les 80 cases vides de l’exercice, le clavier de référence rempli et l’existence d’une solution pour chaque phrase dans les 12 tonalités.
+`npm test` inclut un audit qui rend chaque exercice et chaque chanson, valide les identifiants, les notes, les bends, les sources, les liens, les corrections musicales et les définitions du lexique. Des tests dédiés vérifient aussi la répartition des compléments, les 48 questions de positions, les 24 questions et altérations des accords, les 20 définitions de la catégorie Accords & tonalités, les grilles standard et Quick IV, les solutions de notes et bends, la correction en fréquence du défi micro, les 80 cases vides de l’exercice, le clavier de référence rempli et l’existence d’une solution pour chaque phrase dans les 12 tonalités.
 
 ## Déploiement GitHub Pages
 
