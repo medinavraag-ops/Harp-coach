@@ -7,6 +7,7 @@ export interface TabNote {
   beats?: number
   sep?: boolean
   gliss?: boolean
+  tie?: 'start' | 'stop'
 }
 
 export interface Tab {

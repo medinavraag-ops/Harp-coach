@@ -6,6 +6,7 @@ Version V2 de HarpCoach, déployée sous `/Harp-coach/v2/`. La version actuelle 
 
 - Les 13 thèmes et 48 exercices de la V1 sont conservés avec des surcharges V2. Les compléments et les quatre exercices de *Harmonica For Dummies* sont répartis dans ces thèmes ; les dix leçons de Peter Gelling ont leur onglet séparé. L’ensemble compte 14 phases affichées, 72 exercices et 18 chansons.
 - Audit de contenu V2 : blue note harmonisée dans le lexique, les exercices et l’improvisation ; split octave corrigé sur les trous 1 et 4 ; voicings de Ré mineur corrigés sur les trous 4 à 6 ; *House of the Rising Sun* passé en 6/8 dans son arrangement en 1re position ; coquilles pédagogiques corrigées sans modifier la V1.
+- *Blowin’ in the Wind* (`s9`) aligné dans la V2 sur les 24 mesures de la partition fournie : six groupes de quatre mesures, durées, barres, trois liaisons `‿` et tempo de référence à 140 BPM. La V1 reste inchangée.
 - Liens bidirectionnels entre exercices et chansons. Depuis un exercice, une fenêtre accessible affiche la tablature du morceau lié avec fermeture par Échap, piège de focus et retour du focus à la fermeture. La fiche chanson renvoie vers les exercices associés.
 - Progression et notes personnelles stockées dans IndexedDB, avec repli local.
 - Import automatique des données V1 du même navigateur au premier lancement.
@@ -20,7 +21,7 @@ Version V2 de HarpCoach, déployée sous `/Harp-coach/v2/`. La version actuelle 
 - Enregistreur micro dans chaque exercice et chaque fiche chanson, avec des prises séparées par contenu, réécoute, téléchargement et stockage IndexedDB séparé des sauvegardes JSON.
 - Création et modification de morceaux avec tablatures, paroles, tempo et lien YouTube validé.
 - Cours YouTube intégré dans chaque fiche chanson : 13 cours directs historiques proposés avec titre et auteur, bouton pour afficher/masquer le lecteur, lien externe de secours et lien modifiable ou effaçable dans l’éditeur. Les comptines sans cours direct confirmé utilisent une recherche externe, sans cours inventé ni lecture automatique promise.
-- Tablatures colorées par souffle et technique, signes de bends, accords condensés et durées en exposant.
+- Tablatures colorées par souffle et technique, signes de bends, accords condensés, durées en exposant et liaisons `‿` avec consigne de ne pas réattaquer.
 - Métronome Web Audio compact dans le bandeau persistant, accessible sur tous les écrans, avec tempo global sauvegardé.
 - Grille de blues colorée en 3 lignes × 4 colonnes, avec variante Quick IV.
 - Lexique de 87 termes : 27 termes harmonica, 33 termes de musique générale, 2 termes d’accords et 25 termes d’ornements, textures et répertoire, avec recherche insensible aux accents et aux alias. La catégorie Accords se limite à Majeur et Mineur, explique la fondamentale comme la note de départ et utilise des exemples en demi-tons sans fiches détaillées par accord. La mesure et la barre de mesure ont désormais des définitions distinctes.
@@ -46,6 +47,10 @@ Les dix compléments sont des créations originales associées aux intitulés pu
 
 Sources publiques consultées : [sommaire de l’édition](https://www.prestomusic.com/books/products/8716145--blues-harmonica-for-dummies), [centre de ressources audio officiel](https://www.dummies.com/book-companion/blues-harmonica-for-dummies-resource-center-267793/) et [notice Archive.org](https://archive.org/details/bluesharmonicafo0000yerx/bluesharmonicafo0000yerx). Archive.org signale le livre comme `Access-restricted-item`. Les métadonnées et les noms des 93 pistes publiques ne donnent pas les titres des chansons. Les fiches exactes du livre nécessitent donc une liste de titres ou des pages fournies par l’utilisateur ; les deux comptines ajoutées sont traditionnelles et ne sont pas présentées comme des transcriptions du livre.
 
+## Partition fournie pour *Blowin’ in the Wind*
+
+La page fournie par l’utilisateur sert de base à la correction V2 de `s9`. Les 24 mesures sont regroupées en six tablatures de quatre mesures, avec quatre temps par mesure et le tempo de référence ♩ = 140. Les liaisons 7→8, 15→16 et 23→24 sont conservées avec le symbole `‿` afin d’éviter une fausse réattaque. L’image de la page n’est pas republiée dans le dépôt et `public/index.html` reste strictement inchangé.
+
 ## Développement
 
 ```bash
@@ -57,7 +62,7 @@ npm run build
 
 Le script `predev`, `pretest` et `prebuild` génère `src/data/legacy.json` depuis `../public/index.html`. Ce fichier généré ne doit pas être commité.
 
-`npm test` inclut un audit qui rend chaque exercice et chaque chanson, valide les identifiants, les notes, les bends, les sources, les liens, les corrections musicales et les définitions du lexique. Des tests dédiés vérifient aussi la répartition des compléments, les 48 questions de positions, les 24 questions et altérations des accords, les 2 définitions simplifiées Majeur/Mineur, les grilles standard et Quick IV, les solutions de notes et bends, la correction en fréquence du défi micro, les 80 cases vides de l’exercice, le clavier de référence rempli et l’existence d’une solution pour chaque phrase dans les 12 tonalités.
+`npm test` inclut un audit qui rend chaque exercice et chaque chanson, valide les identifiants, les notes, les bends, les sources, les liens, les corrections musicales et les définitions du lexique. Des tests dédiés vérifient aussi la répartition des compléments, les 48 questions de positions, les 24 questions et altérations des accords, les 24 mesures et les trois liaisons de `s9`, les 2 définitions simplifiées Majeur/Mineur, les grilles standard et Quick IV, les solutions de notes et bends, la correction en fréquence du défi micro, les 80 cases vides de l’exercice, le clavier de référence rempli et l’existence d’une solution pour chaque phrase dans les 12 tonalités.
 
 ## Déploiement GitHub Pages
 

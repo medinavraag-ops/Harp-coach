@@ -102,6 +102,16 @@ export function parseTab(text: string, lyricText = ''): { tabs: Tab[]; errors: T
         .replace(/°/g, 'o')
         .replace(/−/g, '-')
 
+      let tie: TabNote['tie']
+      if (value.startsWith('‿')) {
+        tie = 'stop'
+        value = value.slice(1)
+      }
+      if (value.endsWith('‿')) {
+        tie = 'start'
+        value = value.slice(0, -1)
+      }
+
       let beats = 1
       const superscript = value.match(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+$/)
       if (superscript) {
@@ -143,6 +153,7 @@ export function parseTab(text: string, lyricText = ''): { tabs: Tab[]; errors: T
       } else direction = draw ? 'd' : 'b'
       note.d = direction
       if (beats > 1) note.beats = beats
+      if (tie) note.tie = tie
       notes.push(note)
     }
 
@@ -165,7 +176,10 @@ export function formatNote(note: TabNote): string {
     ? '♭'.repeat(note.b ?? 1)
     : note.d === 'ob' || note.d === 'od' ? '°' : ''
   const beats = note.beats && note.beats > 1 ? toSuperscript(note.beats) : ''
-  return `${arrow}${formatHoles(note.h)}${technique}${beats}`
+  const formatted = `${arrow}${formatHoles(note.h)}${technique}${beats}`
+  if (note.tie === 'start') return `${formatted}‿`
+  if (note.tie === 'stop') return `‿${formatted}`
+  return formatted
 }
 
 export function noteToInput(note: TabNote): string {
@@ -177,7 +191,10 @@ export function noteToInput(note: TabNote): string {
     ? "'".repeat(note.b ?? 1)
     : note.d === 'ob' || note.d === 'od' ? 'o' : ''
   const beats = note.beats && note.beats > 1 ? `x${note.beats}` : ''
-  return `${prefix}${holes}${suffix}${beats}`
+  const input = `${prefix}${holes}${suffix}${beats}`
+  if (note.tie === 'start') return `${input}‿`
+  if (note.tie === 'stop') return `‿${input}`
+  return input
 }
 
 export function tabsToText(tabs: Tab[]): string {
@@ -212,5 +229,6 @@ export function noteDescription(note: TabNote): string {
   const chord = Array.isArray(note.h) && note.h.length > 1 ? 'accord · ' : ''
   const bend = note.b ? ` · ${note.b} demi-ton${note.b > 1 ? 's' : ''}` : ''
   const beats = note.beats && note.beats > 1 ? ` · ${note.beats} temps` : ''
-  return `${directions[note.d ?? 'b']} · ${chord}trou ${holes}${bend}${beats}`
+  const tie = note.tie === 'start' ? ' · liée à la note suivante' : note.tie === 'stop' ? ' · liée à la note précédente' : ''
+  return `${directions[note.d ?? 'b']} · ${chord}trou ${holes}${bend}${beats}${tie}`
 }
