@@ -17,6 +17,7 @@ export function TabList({ tabs, glossary = false }: { tabs: Tab[]; glossary?: bo
         <span className="legend-over">° Overblow / overdraw</span>
         <span className="legend-chord">1-3 Accord</span>
         <span className="legend-duration">² Temps long</span>
+        <span className="legend-duration">‿ Liaison : ne pas réattaquer</span>
       </div>
       {tabs.map((tab, tabIndex) => (
         <section className="tab-card" key={`${tab.label}-${tabIndex}`}>

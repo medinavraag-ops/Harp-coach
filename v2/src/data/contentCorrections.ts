@@ -1,4 +1,5 @@
 import type { Exercise, Phase, Song, Tab } from '../types'
+import { BLOWIN_SONG_CORRECTION } from './blowinContent'
 
 const PHASE_CORRECTIONS: Record<string, Partial<Phase>> = {
   p_flair: { title: 'Ornements — flair et vélocité', subtitle: 'Ornements et vitesse' },
@@ -164,6 +165,7 @@ export function correctPhases(phases: Phase[]): Phase[] {
 }
 
 const SONG_CORRECTIONS: Record<string, Partial<Song>> = {
+  s9: BLOWIN_SONG_CORRECTION,
   s10: {
     timeSignature: 6,
     meter: '6/8',
