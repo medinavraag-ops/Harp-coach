@@ -29,7 +29,7 @@ function song(id: string) {
 
 function naturalMidis(tab: Tab): number[] {
   return tab.notes.flatMap((note: TabNote) => {
-    if (note.sep || note.gliss) return []
+    if (note.sep || note.gliss || note.rest) return []
     if (note.d !== 'b' && note.d !== 'd') throw new Error(`Note non naturelle dans ${tab.label}`)
     const holes = Array.isArray(note.h) ? note.h : [note.h]
     return holes.map(hole => {
@@ -64,7 +64,7 @@ describe('audit complet des contenus V2', () => {
         expect(tab.notes.length, `${item.id} · ${tab.label}`).toBeGreaterThan(0)
         if (tab.sourceUrl) expect(tab.sourceUrl, item.id).toMatch(/^https:\/\//)
         for (const note of tab.notes) {
-          if (note.sep || note.gliss) continue
+          if (note.sep || note.gliss || note.rest) continue
           const holes = Array.isArray(note.h) ? note.h : [note.h]
           expect(holes.length, item.id).toBeGreaterThan(0)
           for (const hole of holes) {

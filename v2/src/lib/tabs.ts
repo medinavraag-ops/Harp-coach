@@ -42,7 +42,7 @@ export function formatHoles(holes: number | number[] | undefined): string {
 }
 
 export function noteTone(note: TabNote): NoteTone {
-  if (note.sep) return 'separator'
+  if (note.sep || note.rest) return 'separator'
   if (note.gliss) return 'gliss'
   if (note.d === 'd') return 'draw'
   if (note.d === 'bd') return 'bend-draw'
@@ -92,6 +92,13 @@ export function parseTab(text: string, lyricText = ''): { tabs: Tab[]; errors: T
         notes.push({ gliss: true })
         continue
       }
+      const rest = token.match(/^(?:r|𝄽)(x\d+(?:\.\d+)?|[⁰¹²³⁴⁵⁶⁷⁸⁹]+|ᵉ|¹˙)?$/)
+      if (rest) {
+        const suffix = rest[1] ?? ''
+        const beats = suffix === 'ᵉ' ? 0.5 : suffix === '¹˙' ? 1.5 : suffix.startsWith('x') ? Number(suffix.slice(1)) : suffix ? fromSuperscript(suffix) : 1
+        notes.push({ rest: true, ...(beats !== 1 ? { beats } : {}) })
+        continue
+      }
 
       let value = token
         .replace(/↑/g, '+')
@@ -114,14 +121,20 @@ export function parseTab(text: string, lyricText = ''): { tabs: Tab[]; errors: T
 
       let beats = 1
       const superscript = value.match(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+$/)
-      if (superscript) {
+      if (value.endsWith('ᵉ')) {
+        beats = 0.5
+        value = value.slice(0, -1)
+      } else if (value.endsWith('¹˙')) {
+        beats = 1.5
+        value = value.slice(0, -2)
+      } else if (superscript) {
         beats = fromSuperscript(superscript[0])
         value = value.slice(0, -superscript[0].length)
       } else {
-        const repeat = value.match(/x([1-9]\d*)$/)
+        const repeat = value.match(/x(\d+(?:\.\d+)?)$/)
         if (repeat) {
           beats = Number(repeat[1])
-          value = value.replace(/x[1-9]\d*$/, '')
+          value = value.replace(/x\d+(?:\.\d+)?$/, '')
         }
       }
 
@@ -152,7 +165,7 @@ export function parseTab(text: string, lyricText = ''): { tabs: Tab[]; errors: T
         note.b = bend
       } else direction = draw ? 'd' : 'b'
       note.d = direction
-      if (beats > 1) note.beats = beats
+      if (beats !== 1) note.beats = beats
       if (tie) note.tie = tie
       notes.push(note)
     }
@@ -168,15 +181,26 @@ export function parseTab(text: string, lyricText = ''): { tabs: Tab[]; errors: T
   return { tabs, errors }
 }
 
+function displayDuration(beats: number | undefined): string {
+  if (!beats || beats === 1) return ''
+  if (beats === 0.5) return 'ᵉ'
+  if (beats === 1.5) return '¹˙'
+  return toSuperscript(beats)
+}
+
+function inputDuration(beats: number | undefined): string {
+  return beats && beats !== 1 ? `x${beats}` : ''
+}
+
 export function formatNote(note: TabNote): string {
   if (note.sep) return '|'
   if (note.gliss) return '↝'
+  if (note.rest) return `𝄽${displayDuration(note.beats)}`
   const arrow = note.d === 'd' || note.d === 'bd' || note.d === 'od' ? '↓' : '↑'
   const technique = note.d === 'bd' || note.d === 'bb'
     ? '♭'.repeat(note.b ?? 1)
     : note.d === 'ob' || note.d === 'od' ? '°' : ''
-  const beats = note.beats && note.beats > 1 ? toSuperscript(note.beats) : ''
-  const formatted = `${arrow}${formatHoles(note.h)}${technique}${beats}`
+  const formatted = `${arrow}${formatHoles(note.h)}${technique}${displayDuration(note.beats)}`
   if (note.tie === 'start') return `${formatted}‿`
   if (note.tie === 'stop') return `‿${formatted}`
   return formatted
@@ -185,13 +209,13 @@ export function formatNote(note: TabNote): string {
 export function noteToInput(note: TabNote): string {
   if (note.sep) return '|'
   if (note.gliss) return '~'
+  if (note.rest) return `r${inputDuration(note.beats)}`
   const holes = Array.isArray(note.h) ? note.h.join(',') : String(note.h ?? '?')
   const prefix = note.d === 'd' || note.d === 'bd' || note.d === 'od' ? '-' : ''
   const suffix = note.d === 'bd' || note.d === 'bb'
     ? "'".repeat(note.b ?? 1)
     : note.d === 'ob' || note.d === 'od' ? 'o' : ''
-  const beats = note.beats && note.beats > 1 ? `x${note.beats}` : ''
-  const input = `${prefix}${holes}${suffix}${beats}`
+  const input = `${prefix}${holes}${suffix}${inputDuration(note.beats)}`
   if (note.tie === 'start') return `${input}‿`
   if (note.tie === 'stop') return `‿${input}`
   return input
@@ -217,6 +241,7 @@ export function mergeTabs(original: Tab[], parsed: Tab[]): Tab[] {
 export function noteDescription(note: TabNote): string {
   if (note.sep) return 'Barre de mesure'
   if (note.gliss) return 'Glissé'
+  if (note.rest) return `Silence${note.beats && note.beats !== 1 ? ` · ${note.beats} temps` : ''}`
   const holes = Array.isArray(note.h) ? note.h.join(', ') : note.h
   const directions: Record<Direction, string> = {
     b: 'souffler',
@@ -228,7 +253,7 @@ export function noteDescription(note: TabNote): string {
   }
   const chord = Array.isArray(note.h) && note.h.length > 1 ? 'accord · ' : ''
   const bend = note.b ? ` · ${note.b} demi-ton${note.b > 1 ? 's' : ''}` : ''
-  const beats = note.beats && note.beats > 1 ? ` · ${note.beats} temps` : ''
+  const beats = note.beats && note.beats !== 1 ? ` · ${note.beats} temps` : ''
   const tie = note.tie === 'start' ? ' · liée à la note suivante' : note.tie === 'stop' ? ' · liée à la note précédente' : ''
   return `${directions[note.d ?? 'b']} · ${chord}trou ${holes}${bend}${beats}${tie}`
 }

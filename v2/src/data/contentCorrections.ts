@@ -169,8 +169,11 @@ const SONG_CORRECTIONS: Record<string, Partial<Song>> = {
   s10: {
     timeSignature: 6,
     meter: '6/8',
-    tempoInfo: 'Mesure 6/8 : six croches par mesure, souvent ressenties en deux groupes de trois. Cette adaptation de l’appli est en 1re position ; le PDF de Peter Gelling propose un arrangement différent en 3e position.',
-    desc: 'Ballade folk traditionnelle rendue célèbre par The Animals (1964). Dans cette adaptation simplifiée de l’appli, elle est jouée en 1re position et monte jusqu’au trou 8. Le rythme de référence est une ballade en 6/8, sombre et intense, et non une valse à trois temps.'
+    position: '3e',
+    bends: false,
+    tempoInfo: 'Mesure 6/8 : six croches par mesure, souvent ressenties en deux groupes de trois. Anacrus d’un temps ; arrangement traditionnel simplifié en 3e position.',
+    desc: 'Mélodie traditionnelle en ré mineur, adaptation simplifiée et originale en 6/8 pour harmonica en Do en 3e position. L’arrangement des Animals (1964) n’est pas reproduit.',
+    tips: 'Commence sur le Ré du 4 aspiré. Travaille les groupes de trois croches sans reproduire l’arpége de guitare des Animals.'
   }
 }
 

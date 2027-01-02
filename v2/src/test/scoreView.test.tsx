@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { ScoreView } from '../components/ScoreView'
@@ -5,7 +6,7 @@ import { SongsView } from '../components/SongsView'
 import { SONGS } from '../data'
 import { BLOWIN_CHORDS, BLOWIN_MEASURES } from '../data/blowinContent'
 import { normalizeBackup } from '../lib/backup'
-import { ledgerSteps, pitchForMidi, scorePitch, scoreY } from '../lib/score'
+import { ledgerSteps, parseMeter, pitchForMidi, scorePitch, scoreY } from '../lib/score'
 
 const noop = () => undefined
 const clean = (html: string) => html.replace(/<!-- -->/g, '')
@@ -25,8 +26,13 @@ describe('moteur de partition', () => {
     expect(ledgerSteps(12)).toEqual([10, 12])
     expect(ledgerSteps(-2)).toEqual([-2])
     expect(ledgerSteps(-4)).toEqual([-2, -4])
-    expect(() => scorePitch({ h: [4, 5], d: 'b' })).toThrow('note naturelle unique')
-    expect(() => scorePitch({ h: 2, d: 'bd', b: 1 })).toThrow('note naturelle unique')
+    expect(scorePitch({ h: 3, d: 'bd', b: 2 })).toMatchObject({ midi: 69, name: 'A', octave: 4 })
+    expect(scorePitch({ h: 2, d: 'bd', b: 2 })).toMatchObject({ midi: 65, name: 'F', octave: 4 })
+    expect(() => scorePitch({ h: [4, 5], d: 'b' })).toThrow('note unique')
+    expect(() => scorePitch({ h: 5, d: 'bd', b: 1 })).toThrow('Bend invalide')
+    expect(parseMeter('6/8')).toEqual({ numerator: 6, unit: 8, beats: 3 })
+    expect(parseMeter('3/4')).toEqual({ numerator: 3, unit: 4, beats: 3 })
+    expect(() => parseMeter('4/5')).toThrow('Mètre invalide')
   })
 
   it('rend six systèmes, 60 notes, les durées et les trois liaisons', () => {
@@ -89,5 +95,49 @@ describe('moteur de partition', () => {
     expect(html).toContain('Partition de référence')
     expect(html).toContain('Ta tablature personnelle reste affichée plus bas')
     expect(html).toContain('Ma tablature personnelle')
+  })
+
+  it('passe à deux mesures par système sur petit écran sans largeur minimale', () => {
+    const html = clean(renderToString(
+      <ScoreView measures={BLOWIN_MEASURES} chords={BLOWIN_CHORDS} bpm={140} title="Blowin’ in the Wind" measuresPerSystem={2} />
+    ))
+    expect(html.match(/class="score-system"/g)).toHaveLength(12)
+    expect(html).toContain('data-measures-per-system="2"')
+    const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8')
+    expect(css).toMatch(/\.score-scroll\s*\{[^}]*overflow-x:\s*hidden/)
+    expect(css).not.toMatch(/\.score-svg\s*\{[^}]*min-width:\s*[1-9]/)
+  })
+
+  it('dessine les croches, les notes pointées et les silences', () => {
+    const html = clean(renderToString(
+      <ScoreView
+        measures={[[
+          { h: 4, d: 'b', beats: 0.5 },
+          { rest: true, beats: 0.5 },
+          { h: 4, d: 'd', beats: 1.5 },
+          { h: 4, d: 'b', beats: 1.5 }
+        ]]}
+        meter="4/4"
+        title="Rythme"
+      />
+    ))
+    expect(html.match(/class="score-flag"/g)).toHaveLength(1)
+    expect(html.match(/class="score-rest"/g)).toHaveLength(1)
+    expect(html.match(/class="score-dot"/g)).toHaveLength(2)
+    expect(html).toContain('data-meter="4/4"')
+    expect(html).toContain('Silence · 0.5 temps')
+  })
+
+  it('prolonge une liaison entre deux systèmes', () => {
+    const whole = (tie?: 'start' | 'stop') => ({ h: 6, d: 'b' as const, beats: 4, ...(tie ? { tie } : {}) })
+    const html = clean(renderToString(
+      <ScoreView
+        measures={[[whole()], [whole('start')], [whole('stop')], [whole()]]}
+        measuresPerSystem={2}
+        title="Liaison"
+      />
+    ))
+    expect(html).toContain('data-from="2" data-to="3" data-continuation="start"')
+    expect(html).toContain('data-from="2" data-to="3" data-continuation="end"')
   })
 })

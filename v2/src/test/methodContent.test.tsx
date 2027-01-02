@@ -28,7 +28,7 @@ function song(id: string) {
 
 function midis(tab: Tab): number[] {
   return tab.notes.flatMap((note: TabNote) => {
-    if (note.sep || note.gliss) return []
+    if (note.sep || note.gliss || note.rest) return []
     const holes = Array.isArray(note.h) ? note.h : [note.h]
     return holes.map(hole => {
       if (hole === undefined) throw new Error(`Trou absent dans ${tab.label}`)
@@ -49,6 +49,7 @@ describe('méthodes Harmonica For Dummies et 10 Easy Lessons', () => {
       'gelling-06', 'gelling-07', 'gelling-08', 'gelling-09', 'gelling-10'
     ])
     expect(METHOD_SONGS.map(item => item.id)).toEqual(['s16', 's17', 's18'])
+    expect(METHOD_SONGS.find(item => item.id === 's16')?.meter).toBe('4/4')
     for (const item of METHOD_EXERCISES) {
       expect(item.why?.length, item.id).toBeGreaterThan(20)
       expect(item.steps?.length, item.id).toBeGreaterThanOrEqual(3)
@@ -114,16 +115,17 @@ describe('méthodes Harmonica For Dummies et 10 Easy Lessons', () => {
     expect(twinkle.tips).toContain('1–2–1')
     expect(midis(twinkle.tabs![0])).toEqual([72, 72, 79, 79, 81, 81, 79, 77, 77, 76, 76, 74, 74, 72])
     expect(midis(twinkle.tabs![1])).toEqual([79, 79, 77, 77, 76, 76, 74, 79, 79, 77, 77, 76, 76, 74])
-    expect(song('s16').meter).toBe('3/4')
+    expect(song('s16').meter).toBe('4/4')
     expect(song('s17').meter).toBe('4/4')
 
     const risingSun = song('s10')
     expect(risingSun.meter).toBe('6/8')
     expect(risingSun.timeSignature).toBe(6)
+    expect(risingSun.position).toBe('3e')
     expect(risingSun.desc).toContain('6/8')
     expect(risingSun.desc).not.toContain('Une valse (3 temps)')
-    expect(risingSun.tempoInfo).toContain('1re position')
     expect(risingSun.tempoInfo).toContain('3e position')
+    expect(risingSun.tempoInfo).not.toContain('1re position')
     const html = renderToString(<SongsView data={data} selectedId="s10" onSelect={noop} onStatusChange={noop} onAddSong={noop} onUpdateSong={noop} onDeleteSong={noop} />)
     expect(html).toContain('6/8')
     expect(html).not.toContain('Valse a 3 temps')

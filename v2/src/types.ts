@@ -7,6 +7,7 @@ export interface TabNote {
   beats?: number
   sep?: boolean
   gliss?: boolean
+  rest?: boolean
   tie?: 'start' | 'stop'
 }
 
@@ -56,11 +57,17 @@ export interface Song {
   tips?: string
   tempoInfo?: string
   suggestedBpm?: number
+  timeSignature?: number
   tutoUrl?: string
   youtubeUrl?: string
   tabs?: Tab[]
   scoreMeasures?: TabNote[][]
+  scoreMeasureOffsets?: number[]
   scoreChords?: string[]
+  scoreSourceUrl?: string
+  scoreSourceLabel?: string
+  scoreLicense?: string
+  scoreLicenseUrl?: string
   [key: string]: unknown
 }
 
