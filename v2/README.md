@@ -44,7 +44,9 @@ Les divergences des sources sont signalées plutôt que reproduites : pas de ben
 
 Les dix compléments sont des créations originales associées aux intitulés publics des chapitres : lecture de tablature, création de lick, registres, positions, blues mineur, chromatique et formes alternatives. Ils sont répartis dans les thèmes correspondants du programme et ne reproduisent ni les exercices ni les tablatures du livre.
 
-Sources publiques consultées : [sommaire de l’édition](https://www.prestomusic.com/books/products/8716145--blues-harmonica-for-dummies), [centre de ressources audio officiel](https://www.dummies.com/book-companion/blues-harmonica-for-dummies-resource-center-267793/) et [notice Archive.org](https://archive.org/details/bluesharmonicafo0000yerx/bluesharmonicafo0000yerx). Archive.org signale le livre comme `Access-restricted-item`. Les métadonnées et les noms des 93 pistes publiques ne donnent pas les titres des chansons. Les fiches exactes du livre nécessitent donc une liste de titres ou des pages fournies par l’utilisateur ; les deux comptines ajoutées sont traditionnelles et ne sont pas présentées comme des transcriptions du livre.
+Le DOCX complet fourni par l’utilisateur sert désormais de référence de travail pour les corrections. Le [sommaire public](https://www.prestomusic.com/books/products/8716145--blues-harmonica-for-dummies), le [centre de ressources audio officiel](https://www.dummies.com/book-companion/blues-harmonica-for-dummies-resource-center-267793/) et la [notice Archive.org](https://archive.org/details/bluesharmonicafo0000yerx/bluesharmonicafo0000yerx) restent des références secondaires ; aucune piste audio n’a été téléchargée.
+
+Pour le chapitre 17, la grille `book-eight` suit le schéma 17-1 : `I | I7 | IV | IV7 | I | V | I→IV | I→V`, avec une variante V en mesure 2 et des changements à mi-mesure. Seules des racines originales sont jouées, sans transcription du livre. Pour Saints, le texte annonce 8 mesures alors que le schéma 17-2 et *High Water Strut* en présentent 16 ; `book-saints` reste donc inchangé et aucune grille n’est déduite de cette contradiction.
 
 ## Développement
 
@@ -57,7 +59,7 @@ npm run build
 
 Le script `predev`, `pretest` et `prebuild` génère `src/data/legacy.json` depuis `../public/index.html`. Ce fichier généré ne doit pas être commité.
 
-`npm test` inclut un audit qui rend chaque exercice et chaque chanson, valide les identifiants, les notes, les bends, les sources, les liens, les corrections musicales et les définitions du lexique. Des tests dédiés vérifient aussi la répartition des compléments, les 48 questions de positions, les 24 questions et altérations des accords, les 2 définitions simplifiées Majeur/Mineur, les grilles standard et Quick IV, les solutions de notes et bends, la correction en fréquence du défi micro, les 80 cases vides de l’exercice, le clavier de référence rempli et l’existence d’une solution pour chaque phrase dans les 12 tonalités.
+`npm test` inclut un audit qui rend chaque exercice et chaque chanson, valide les identifiants, les notes, les bends, les sources, les liens, les corrections musicales et les définitions du lexique. Des tests dédiés vérifient aussi la répartition des compléments, les 48 questions de positions, les 24 questions et altérations des accords, la forme de 8 mesures corrigée d’après le schéma 17-1, les 2 définitions simplifiées Majeur/Mineur, les grilles standard et Quick IV, les solutions de notes et bends, la correction en fréquence du défi micro, les 80 cases vides de l’exercice, le clavier de référence rempli et l’existence d’une solution pour chaque phrase dans les 12 tonalités.
 
 ## Déploiement GitHub Pages
 

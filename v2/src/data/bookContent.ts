@@ -175,17 +175,17 @@ export const BOOK_PHASES: Phase[] = [
     exercises: [
       {
         id: 'book-eight',
-        title: 'Compter une grille originale de 8 mesures',
+        title: 'Compter la forme de base en 8 mesures',
         icon: '8',
-        tag: 'Chapitre 17 · complément original',
-        why: 'Une forme de travail créée pour l’appli afin de comparer une grille de 8 mesures avec le blues de 12 mesures, sans recopier un exemple du livre.',
+        tag: 'Chapitre 17 · complément original corrigé',
+        why: 'Une grille de travail originale corrigée à partir du schéma 17-1 du document fourni : quatre phrases de deux mesures et des changements à mi-mesure dans le turnaround.',
         steps: [
-          'Compte chaque groupe comme une mesure de quatre temps.',
-          'Joue seulement la note racine indiquée, puis ajoute un rythme régulier.',
-          'Compare cette forme I–I–IV–IV–I–V–IV–I avec la grille de 12 mesures dans Outils.'
+          'Compte quatre phrases de deux mesures : I–I7, IV–IV7, I–V, puis I→IV–I→V.',
+          'Joue seulement la note racine indiquée. Dans les mesures 7 et 8, change d’accord à mi-mesure : I puis IV, puis I puis V.',
+          'En variante, remplace le I7 de la mesure 2 par V. Compare avec la grille de 12 mesures dans Outils : ici, IV ne suit pas immédiatement V.'
         ],
         tabs: [
-          tab('Forme originale en 8 mesures', [draw(2), bar(), draw(2), bar(), blow(4), bar(), blow(4), bar(), draw(2), bar(), draw(4), bar(), blow(4), bar(), draw(2), bar()], 'Racines : Sol–Sol–Do–Do–Sol–Ré–Do–Sol. Exercice original, pas une transcription du livre.')
+          tab('Forme de base en 8 mesures · racines originales', [draw(2), bar(), draw(2), bar(), blow(4), bar(), blow(4), bar(), draw(2), bar(), draw(4), bar(), draw(2), blow(4), bar(), draw(2), draw(4), bar()], 'Accords : I | I7 | IV | IV7 | I | V | I→IV | I→V. Variante : V en mesure 2. Les flèches indiquent un changement à mi-mesure. Création originale d’après le schéma 17-1, pas une transcription.')
         ]
       },
       {
