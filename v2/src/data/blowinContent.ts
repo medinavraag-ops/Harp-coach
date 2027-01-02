@@ -36,6 +36,15 @@ export const BLOWIN_MEASURES: TabNote[][] = [
   [blow(6, 3, 'stop'), blow(5)]
 ]
 
+export const BLOWIN_CHORDS = [
+  'C', 'F', 'C', 'C',
+  'C', 'F', 'C', 'C',
+  'C', 'F', 'C', 'C',
+  'C', 'F', 'G', 'G',
+  'C', 'F', 'C', 'C',
+  'C', 'F', 'C', 'C'
+]
+
 function measuresTab(start: number, label: string, hint: string): Tab {
   return {
     label,
@@ -69,5 +78,7 @@ export const BLOWIN_SONG_CORRECTION: Partial<Song> = {
     'Joue les 24 mesures fluides à 140 BPM',
     'Joue de mémoire en respectant les durées'
   ],
-  tabs: BLOWIN_TABS
+  tabs: BLOWIN_TABS,
+  scoreMeasures: BLOWIN_MEASURES,
+  scoreChords: BLOWIN_CHORDS
 }

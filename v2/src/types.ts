@@ -59,6 +59,8 @@ export interface Song {
   tutoUrl?: string
   youtubeUrl?: string
   tabs?: Tab[]
+  scoreMeasures?: TabNote[][]
+  scoreChords?: string[]
   [key: string]: unknown
 }
 

@@ -7,6 +7,7 @@ Version V2 de HarpCoach, déployée sous `/Harp-coach/v2/`. La version actuelle 
 - Les 13 thèmes et 48 exercices de la V1 sont conservés avec des surcharges V2. Les compléments et les quatre exercices de *Harmonica For Dummies* sont répartis dans ces thèmes ; les dix leçons de Peter Gelling ont leur onglet séparé. L’ensemble compte 14 phases affichées, 72 exercices et 18 chansons.
 - Audit de contenu V2 : blue note harmonisée dans le lexique, les exercices et l’improvisation ; split octave corrigé sur les trous 1 et 4 ; voicings de Ré mineur corrigés sur les trous 4 à 6 ; *House of the Rising Sun* passé en 6/8 dans son arrangement en 1re position ; coquilles pédagogiques corrigées sans modifier la V1.
 - *Blowin’ in the Wind* (`s9`) aligné dans la V2 sur les 24 mesures de la partition fournie : six groupes de quatre mesures, durées, barres, trois liaisons `‿` et tempo de référence à 140 BPM. La V1 reste inchangée.
+- Partition SVG dans la fiche `s9` : six portées avec clave de sol, hauteurs calculées depuis l’harmonica, durées, accords, lignes supplémentaires et arcs de liaison, affichées avant la tablature et adaptées aux petits écrans.
 - Liens bidirectionnels entre exercices et chansons. Depuis un exercice, une fenêtre accessible affiche la tablature du morceau lié avec fermeture par Échap, piège de focus et retour du focus à la fermeture. La fiche chanson renvoie vers les exercices associés.
 - Progression et notes personnelles stockées dans IndexedDB, avec repli local.
 - Import automatique des données V1 du même navigateur au premier lancement.
@@ -49,7 +50,7 @@ Sources publiques consultées : [sommaire de l’édition](https://www.prestomus
 
 ## Partition fournie pour *Blowin’ in the Wind*
 
-La page fournie par l’utilisateur sert de base à la correction V2 de `s9`. Les 24 mesures sont regroupées en six tablatures de quatre mesures, avec quatre temps par mesure et le tempo de référence ♩ = 140. Les liaisons 7→8, 15→16 et 23→24 sont conservées avec le symbole `‿` afin d’éviter une fausse réattaque. L’image de la page n’est pas republiée dans le dépôt et `public/index.html` reste strictement inchangé.
+La page fournie par l’utilisateur sert de base à la correction V2 de `s9`. Les 24 mesures sont regroupées en six tablatures de quatre mesures, avec quatre temps par mesure et le tempo de référence ♩ = 140. Les liaisons 7→8, 15→16 et 23→24 sont conservées avec le symbole `‿` afin d’éviter une fausse réattaque. La fiche affiche aussi une partition SVG générée depuis ces mêmes données, avec les hauteurs, durées, accords et arcs de liaison. L’image de la page n’est pas republiée dans le dépôt et `public/index.html` reste strictement inchangé.
 
 ## Développement
 
@@ -62,7 +63,7 @@ npm run build
 
 Le script `predev`, `pretest` et `prebuild` génère `src/data/legacy.json` depuis `../public/index.html`. Ce fichier généré ne doit pas être commité.
 
-`npm test` inclut un audit qui rend chaque exercice et chaque chanson, valide les identifiants, les notes, les bends, les sources, les liens, les corrections musicales et les définitions du lexique. Des tests dédiés vérifient aussi la répartition des compléments, les 48 questions de positions, les 24 questions et altérations des accords, les 24 mesures et les trois liaisons de `s9`, les 2 définitions simplifiées Majeur/Mineur, les grilles standard et Quick IV, les solutions de notes et bends, la correction en fréquence du défi micro, les 80 cases vides de l’exercice, le clavier de référence rempli et l’existence d’une solution pour chaque phrase dans les 12 tonalités.
+`npm test` inclut un audit qui rend chaque exercice et chaque chanson, valide les identifiants, les notes, les bends, les sources, les liens, les corrections musicales et les définitions du lexique. Des tests dédiés vérifient aussi la répartition des compléments, les 48 questions de positions, les 24 questions et altérations des accords, les 24 mesures et les trois liaisons de `s9`, le rendu SVG de sa partition, les 2 définitions simplifiées Majeur/Mineur, les grilles standard et Quick IV, les solutions de notes et bends, la correction en fréquence du défi micro, les 80 cases vides de l’exercice, le clavier de référence rempli et l’existence d’une solution pour chaque phrase dans les 12 tonalités.
 
 ## Déploiement GitHub Pages
 
