@@ -5,6 +5,7 @@ import { exerciseIdsForSong } from '../data/contentLinks'
 import { safeYoutubeUrl, youtubeEmbedUrl, youtubeSearchUrl } from '../lib/youtube'
 import type { AppData, Exercise, Song } from '../types'
 import { AudioRecorder } from './AudioRecorder'
+import { ScoreView } from './ScoreView'
 import { SongEditor } from './SongEditor'
 import { StatusBadge, StatusPicker } from './StatusPicker'
 import { TabList } from './TabList'
@@ -51,6 +52,9 @@ export function SongsView({ data, selectedId, onSelect, onStatusChange, onAddSon
   const courseEmbed = courseUrl ? youtubeEmbedUrl(courseUrl) : null
   const matchingCourse = selected ? SONG_COURSES[selected.id] : undefined
   const courseDetails = matchingCourse && youtubeUrl === safeYoutubeUrl(matchingCourse.url) ? matchingCourse : undefined
+  const scoreOverride = selected ? data.songOverrides[selected.id] : undefined
+  const scoreMeasures = scoreOverride?.scoreMeasures ?? (scoreOverride && 'tabs' in scoreOverride ? undefined : selected?.scoreMeasures)
+  const scoreChords = scoreOverride?.scoreChords ?? selected?.scoreChords
   const tutorialUrl = selected?.tutoUrl?.startsWith('https://') ? selected.tutoUrl : null
   const linkedExercises = selected ? exerciseIdsForSong(selected.id)
     .map(id => EXERCISES.find(exercise => exercise.id === id))
@@ -148,6 +152,14 @@ export function SongsView({ data, selectedId, onSelect, onStatusChange, onAddSon
           {selected.desc && <p className="detail-description">{selected.desc}</p>}
           {selected.tempoInfo && <p className="info-note">{selected.tempoInfo}</p>}
           {selected.tips && <p className="tip-note"><strong>Conseil :</strong> {selected.tips}</p>}
+          {scoreMeasures && (
+            <ScoreView
+              measures={scoreMeasures}
+              chords={scoreChords ?? []}
+              bpm={selected.suggestedBpm}
+              title={selected.title}
+            />
+          )}
           {linkedExercises.length > 0 && onOpenExercise && (
             <section className="linked-content" aria-label={`Exercices liés à ${selected.title}`}>
               <span className="eyebrow">Exercices liés</span>

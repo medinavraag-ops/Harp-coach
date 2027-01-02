@@ -3659,6 +3659,129 @@ p {
   }
 }
 
+.score-view {
+  margin: 18px 0;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid #dde2d8;
+  border-radius: 12px;
+}
+
+.score-view-header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.score-view-header h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.score-system {
+  margin: 0 0 14px;
+}
+
+.score-system:last-child {
+  margin-bottom: 0;
+}
+
+.score-system figcaption {
+  margin-bottom: 4px;
+  color: var(--forest);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.score-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.score-svg {
+  display: block;
+  width: 100%;
+  min-width: 760px;
+  height: auto;
+}
+
+.score-staff-line {
+  stroke: #172033;
+  stroke-width: 1.4;
+}
+
+.score-barline {
+  stroke: #172033;
+  stroke-width: 2;
+}
+
+.score-final-barline {
+  stroke-width: 5;
+}
+
+.score-clef {
+  fill: #172033;
+  font-family: "Bravura", "Noto Music", "Segoe UI Symbol", serif;
+  font-size: 110px;
+}
+
+.score-time {
+  fill: #172033;
+  font-size: 34px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.score-tempo {
+  fill: #172033;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.score-chord {
+  fill: #172033;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.score-measure-number {
+  fill: #5b6472;
+  font-size: 12px;
+}
+
+.score-ledger,
+.score-stem {
+  stroke: #172033;
+  stroke-width: 2;
+}
+
+.score-stem {
+  stroke-width: 2.5;
+}
+
+.score-accidental {
+  fill: #172033;
+  font-size: 22px;
+}
+
+.score-tie {
+  fill: none;
+  stroke: #172033;
+  stroke-linecap: round;
+  stroke-width: 2.5;
+}
+
+@media (max-width: 600px) {
+  .score-view {
+    padding: 8px;
+  }
+
+  .score-svg {
+    min-width: 700px;
+  }
+}
+
 .tab-legend {
   display: flex;
   flex-wrap: wrap;
