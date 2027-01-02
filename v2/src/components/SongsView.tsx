@@ -55,6 +55,7 @@ export function SongsView({ data, selectedId, onSelect, onStatusChange, onAddSon
   const scoreOverride = selected ? data.songOverrides[selected.id] : undefined
   const hasPersonalTabOverride = Boolean(scoreOverride && 'tabs' in scoreOverride && !scoreOverride.scoreMeasures)
   const scoreMeasures = scoreOverride?.scoreMeasures ?? selected?.scoreMeasures
+  const scoreMeasureOffsets = scoreOverride?.scoreMeasureOffsets ?? selected?.scoreMeasureOffsets
   const scoreChords = scoreOverride?.scoreChords ?? selected?.scoreChords
   const tutorialUrl = selected?.tutoUrl?.startsWith('https://') ? selected.tutoUrl : null
   const linkedExercises = selected ? exerciseIdsForSong(selected.id)
@@ -162,6 +163,12 @@ export function SongsView({ data, selectedId, onSelect, onStatusChange, onAddSon
               chords={scoreChords ?? []}
               bpm={selected.suggestedBpm}
               title={selected.title}
+              meter={typeof selected.meter === 'string' ? selected.meter : '4/4'}
+              measureOffsets={scoreMeasureOffsets}
+              sourceUrl={selected.scoreSourceUrl}
+              sourceLabel={selected.scoreSourceLabel}
+              license={selected.scoreLicense}
+              licenseUrl={selected.scoreLicenseUrl}
             />
           )}
           {linkedExercises.length > 0 && onOpenExercise && (

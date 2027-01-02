@@ -100,6 +100,27 @@ describe('tablatures', () => {
     expect(tabs[0].lyric).toBe('Do ré')
   })
 
+  it('conserve les croches, les notes pointées et les silences dans l’éditeur', () => {
+    const original: Tab[] = [{
+      label: 'Rythme',
+      notes: [
+        { h: 4, d: 'b', beats: 0.5 },
+        { rest: true, beats: 0.5 },
+        { h: 4, d: 'd', beats: 1.5 },
+        { rest: true, beats: 2 }
+      ]
+    }]
+    const text = tabsToText(original)
+    expect(text).toBe('4x0.5 rx0.5 -4x1.5 rx2')
+    const { tabs, errors } = parseTab(text)
+    expect(errors).toEqual([])
+    expect(tabs[0].notes).toEqual(original[0].notes)
+    expect(tabs[0].notes.map(formatNote)).toEqual(['↑4ᵉ', '𝄽ᵉ', '↓4¹˙', '𝄽²'])
+    const displayed = parseTab('↑4ᵉ 𝄽ᵉ ↓4¹˙ 𝄽²')
+    expect(displayed.errors).toEqual([])
+    expect(displayed.tabs[0].notes).toEqual(original[0].notes)
+  })
+
   it('conserve les métadonnées et permet de retirer une parole', () => {
     const original: Tab[] = [{
       label: 'Phrase originale',

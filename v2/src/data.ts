@@ -5,6 +5,7 @@ import { correctPhases, correctSongs } from './data/contentCorrections'
 import { organizeProgramPhases } from './data/contentOrganization'
 import { METHOD_PHASES, METHOD_SONGS } from './data/methodContent'
 import { MUSIC_LEXICON } from './data/musicLexicon'
+import { applyScoreContent } from './data/scoreContent'
 import { TECHNIQUE_LEXICON } from './data/techniqueLexicon'
 import type { BluesBar, HarmonicaData, LexiconCategory, Phase, Song, Status } from './types'
 
@@ -22,7 +23,7 @@ export const GELLING_PHASES = METHOD_PHASES.filter(phase => phase.id === 'method
 export const PROGRAM_PHASES = organizeProgramPhases(LEGACY_PHASES, [...BOOK_PHASES, ...DUMMY_PHASES])
 export const PHASES = [...PROGRAM_PHASES, ...GELLING_PHASES]
 export const BOOK_SONGS = createBookSongs(PHASES)
-export const SONGS = [...LEGACY_SONGS, ...BOOK_SONGS, ...METHOD_SONGS]
+export const SONGS = applyScoreContent([...LEGACY_SONGS, ...BOOK_SONGS, ...METHOD_SONGS])
 export const STATUSES = legacy.statuses as Status[]
 export const BLUES_BARS = legacy.blues as BluesBar[]
 export const HARMONICA = legacy.harmonica as HarmonicaData

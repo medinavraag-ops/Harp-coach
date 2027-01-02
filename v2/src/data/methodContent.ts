@@ -271,7 +271,7 @@ export const METHOD_PHASES: Phase[] = [
         [
           'Dans Outils → Rythme, choisis 6 temps pour le 6/8 ou 12 temps pour le 12/8 ; le BPM correspond à chaque clic.',
           'Compte le 6/8 en six subdivisions et le 12/8 en quatre groupes de trois, puis joue les accents sans précipiter.',
-          'Ouvre House of the Rising Sun : cette adaptation de l’appli est en 1re position et 6/8, tandis que le PDF propose un arrangement en 3e position.',
+          'Ouvre House of the Rising Sun : cette adaptation de l’appli est en 3e position et 6/8, sans reproduire l’arrangement des Animals.',
           'Termine par ton propre turnaround I–V avant de rejouer la grille depuis le début.'
         ],
         [
@@ -301,8 +301,8 @@ export const METHOD_SONGS: Song[] = [
     niveau: 'Débutant',
     position: '1re',
     suggestedBpm: 92,
-    meter: '3/4',
-    timeSignature: 3,
+    meter: '4/4',
+    timeSignature: 4,
     desc: 'Mélodie traditionnelle citée dans Harmonica For Dummies, chapitre 5. Arrangement simplifié créé pour l’appli, sans paroles et sans reproduction de la tablature du livre.',
     tips: 'Travaille d’abord les glissements sur un même souffle, puis les changements de direction entre les phrases.',
     yt: 'Good Night Ladies harmonica tutorial',

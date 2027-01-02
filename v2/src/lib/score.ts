@@ -25,6 +25,21 @@ export interface ScorePitch {
   step: number
 }
 
+export interface ScoreMeter {
+  numerator: number
+  unit: number
+  beats: number
+}
+
+export function parseMeter(meter = '4/4'): ScoreMeter {
+  const match = meter.match(/^(\d+)\/(\d+)$/)
+  if (!match) throw new Error(`Mètre invalide : ${meter}`)
+  const numerator = Number(match[1])
+  const unit = Number(match[2])
+  if (![1, 2, 4, 8, 16].includes(unit) || numerator < 1) throw new Error(`Mètre invalide : ${meter}`)
+  return { numerator, unit, beats: numerator * 4 / unit }
+}
+
 export function pitchForMidi(midi: number): ScorePitch {
   const pitch = PITCHES[((midi % 12) + 12) % 12]
   const octave = Math.floor(midi / 12) - 1
@@ -33,12 +48,18 @@ export function pitchForMidi(midi: number): ScorePitch {
 }
 
 export function scorePitch(note: TabNote): ScorePitch {
-  if (note.sep || note.gliss || note.h === undefined || Array.isArray(note.h) || (note.d !== 'b' && note.d !== 'd')) {
-    throw new Error('La portée prend actuellement en charge une note naturelle unique, soufflée ou aspirée.')
+  const directions = ['b', 'd', 'bd', 'bb']
+  if (note.rest || note.sep || note.gliss || note.h === undefined || Array.isArray(note.h) || !directions.includes(note.d ?? '')) {
+    throw new Error('La portée prend en charge une note unique, soufflée, aspirée ou bendée.')
   }
-  const midi = note.d === 'd' ? HARMONICA.drawMidi[note.h - 1] : HARMONICA.blowMidi[note.h - 1]
-  if (midi === undefined) throw new Error(`Trou harmonica invalide : ${note.h}`)
-  return pitchForMidi(midi)
+  const hole = note.h
+  const baseMidi = note.d === 'd' || note.d === 'bd' ? HARMONICA.drawMidi[hole - 1] : HARMONICA.blowMidi[hole - 1]
+  if (baseMidi === undefined) throw new Error(`Trou harmonica invalide : ${hole}`)
+  if (note.d !== 'bd' && note.d !== 'bb') return pitchForMidi(baseMidi)
+  const bend = note.b ?? 1
+  const maximum = HARMONICA.maxBendSemitones[note.d][hole - 1]
+  if (!Number.isInteger(bend) || bend < 1 || bend > maximum) throw new Error(`Bend invalide sur le trou ${hole}`)
+  return pitchForMidi(baseMidi + (note.d === 'bd' ? -bend : bend))
 }
 
 export function scoreY(step: number, bottomLine = 174, halfGap = 8): number {
