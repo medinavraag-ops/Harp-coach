@@ -9,3 +9,9 @@ Cet aperçu utilise le thème A de *Twinkle, Twinkle, Little Star* déjà prése
 - les notes noires durent un temps et les blanches deux temps.
 
 Ce document est une démonstration visuelle uniquement. Il ne modifie pas le fonctionnement de l’application.
+
+## Exemple avec des croches
+
+![Huit croches regroupées par quatre avec leur tablature harmonica](./notation-croches-preview.png)
+
+Contrairement au premier extrait, cet exemple contient uniquement des **croches**. Chaque croche vaut **un demi-temps** : deux croches font un temps et huit croches remplissent une mesure de 4/4. Les deux groupes de quatre notes sont reliés par une poutre.
