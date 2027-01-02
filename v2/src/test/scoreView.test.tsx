@@ -68,10 +68,14 @@ describe('moteur de partition', () => {
     expect(html.indexOf('class="score-view"')).toBeLessThan(html.indexOf('class="tab-list"'))
   })
 
-  it('masque la partition si une ancienne tablature personnelle la remplace', () => {
-    const html = renderToString(
+  it('garde la partition de référence visible avec une ancienne tablature personnelle', () => {
+    const html = clean(renderToString(
       <SongsView
-        data={normalizeBackup({ songOverrides: { s9: { tabs: [] } } })}
+        data={normalizeBackup({
+          songOverrides: {
+            s9: { tabs: [{ label: 'Ma tablature personnelle', notes: [{ h: 4, d: 'b' }] }] }
+          }
+        })}
         selectedId="s9"
         onSelect={noop}
         onStatusChange={noop}
@@ -79,7 +83,11 @@ describe('moteur de partition', () => {
         onUpdateSong={noop}
         onDeleteSong={noop}
       />
-    )
-    expect(html).not.toContain('class="score-view"')
+    ))
+    expect(html).toContain('class="score-view"')
+    expect(html.match(/class="score-svg"/g)).toHaveLength(6)
+    expect(html).toContain('Partition de référence')
+    expect(html).toContain('Ta tablature personnelle reste affichée plus bas')
+    expect(html).toContain('Ma tablature personnelle')
   })
 })
