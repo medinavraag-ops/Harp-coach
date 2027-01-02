@@ -53,7 +53,8 @@ export function SongsView({ data, selectedId, onSelect, onStatusChange, onAddSon
   const matchingCourse = selected ? SONG_COURSES[selected.id] : undefined
   const courseDetails = matchingCourse && youtubeUrl === safeYoutubeUrl(matchingCourse.url) ? matchingCourse : undefined
   const scoreOverride = selected ? data.songOverrides[selected.id] : undefined
-  const scoreMeasures = scoreOverride?.scoreMeasures ?? (scoreOverride && 'tabs' in scoreOverride ? undefined : selected?.scoreMeasures)
+  const hasPersonalTabOverride = Boolean(scoreOverride && 'tabs' in scoreOverride && !scoreOverride.scoreMeasures)
+  const scoreMeasures = scoreOverride?.scoreMeasures ?? selected?.scoreMeasures
   const scoreChords = scoreOverride?.scoreChords ?? selected?.scoreChords
   const tutorialUrl = selected?.tutoUrl?.startsWith('https://') ? selected.tutoUrl : null
   const linkedExercises = selected ? exerciseIdsForSong(selected.id)
@@ -152,6 +153,9 @@ export function SongsView({ data, selectedId, onSelect, onStatusChange, onAddSon
           {selected.desc && <p className="detail-description">{selected.desc}</p>}
           {selected.tempoInfo && <p className="info-note">{selected.tempoInfo}</p>}
           {selected.tips && <p className="tip-note"><strong>Conseil :</strong> {selected.tips}</p>}
+          {hasPersonalTabOverride && scoreMeasures && (
+            <p className="info-note"><strong>Partition de référence :</strong> elle correspond à la version intégrée de l’application. Ta tablature personnelle reste affichée plus bas et peut être différente.</p>
+          )}
           {scoreMeasures && (
             <ScoreView
               measures={scoreMeasures}
